@@ -1,0 +1,79 @@
+{
+  "scope": "Round 2 second reading of 6 revised rules in cc-appeals-indictable-procedure: CC-679-7, CC-679-7.1-JUDGE, CC-679-8, CC-683-3, CC-685-1-REFER, CC-685-1-DISMISS (Criminal Code ss. 679(7), 679(7.1), 679(8), 683(3), 685(1)), read against the official English and French texts, docs/rule-shape.md and the error-patterns checklist.",
+  "rules_judged": 6,
+  "fields_judged": 54,
+  "findings": [
+    {
+      "id": "CC-685-1-REFER",
+      "field": "statement",
+      "verdict": "wrong",
+      "reason": "The statement limits the rule to 'a notice of appeal against a conviction'. That limit is in the French text only ('un avis d'appel d'une condamnation'). The English text says 'a notice of appeal, which purports to be on a ground of appeal that involves a question of law alone', with no conviction limit; read alone it also reaches, for example, an Attorney General's appeal against an acquittal on a question of law alone (s. 676(1)(a)). The rule silently encodes the French limb and records the divergence nowhere (error patterns 24 and 76; brief checklist item on bilingual divergences).",
+      "suggested_fix": "Keep the shared (narrower) meaning if that is the drafting choice, but record it, for example: '... a notice of appeal (French: an appeal from a conviction, \"avis d'appel d'une condamnation\"; the English text has no conviction limit and would also cover other appeals on a question of law alone; encoded on the narrower shared meaning, divergence recorded) ...'."
+    },
+    {
+      "id": "CC-685-1-REFER",
+      "field": "conditions",
+      "verdict": "wrong",
+      "reason": "Condition 'the appeal is against a conviction' is drawn from the French text alone and is stated as if both versions carried it. The affected condition must record the bilingual divergence (error pattern 24: record in the statement and the affected conditions).",
+      "suggested_fix": "Reword to 'the appeal is against a conviction (French text only, \"avis d'appel d'une condamnation\"; the English text has no such limit)' or drop it and record the French limit as a divergence note."
+    },
+    {
+      "id": "CC-685-1-DISMISS",
+      "field": "statement",
+      "verdict": "wrong",
+      "reason": "Same defect as CC-685-1-REFER: 'an appeal against a conviction' is French-only wording carried without recording that the English text has no conviction limit. Secondary point (defensible on its own): the statement says 'referred under s. 685(1)' where both texts say 'this section' / 'en vertu du présent article'; reading it as the s. 685(1) referral is supported by the French 'renvoyé devant la cour d'appel' (s. 685(2) referrals go to a judge, not the court), but the narrowing from 'this section' is not stated.",
+      "suggested_fix": "Record the divergence as in CC-685-1-REFER, and say: 'referred under s. 685 (\"this section\"; read as the s. 685(1) referral to the court of appeal, since s. 685(2) referrals go to a judge, French \"renvoyé devant la cour d'appel\")'."
+    },
+    {
+      "id": "CC-685-1-DISMISS",
+      "field": "conditions",
+      "verdict": "wrong",
+      "reason": "Condition 'the appeal is against a conviction' is French-only and unflagged (error pattern 24). Condition 'the appeal is referred under s. 685(1)' narrows the texts' 'this section' without saying so (defensible reading, see statement finding).",
+      "suggested_fix": "Flag the conviction condition as French-only (as in CC-685-1-REFER) and word the referral condition 'the appeal is referred to the court of appeal under s. 685 (the s. 685(1) referral)'."
+    },
+    {
+      "id": "CC-679-7.1-JUDGE",
+      "field": "statement",
+      "verdict": "defensible",
+      "reason": "The statutory trigger is that 'the court of appeal or the Supreme Court of Canada orders a new trial'. The statement rephrases it as 'a new trial or new hearing ordered on appeal', which drops the two named courts and reads 'new hearing' into the trigger (in the text, 'new hearing' only describes what is pending). The reference to s. 679(7.1) keeps the meaning right, so it is not wrong.",
+      "suggested_fix": "'When the court of appeal or the Supreme Court of Canada orders a new trial with respect to a person and s. 515 or s. 522 applies under s. 679(7.1) to the person's release or detention pending the new trial or new hearing, the powers of a justice under s. 515 or of a judge under s. 522 are exercised by a judge of the court of appeal.'"
+    },
+    {
+      "id": "CC-679-7.1-JUDGE",
+      "field": "conditions",
+      "verdict": "defensible",
+      "reason": "The single condition depends on the gate rule ('s. 515 or s. 522 applies under s. 679(7.1)') and restates the trigger as 'a new trial or new hearing ordered on appeal'. The statutory trigger (an order for a new trial by the court of appeal or the Supreme Court of Canada) is not stated in its own words in the structured field (error patterns 31/90).",
+      "suggested_fix": "Two conditions: 'the court of appeal or the Supreme Court of Canada orders a new trial with respect to the person'; 'the release or detention of the person pending the new trial or new hearing is governed by s. 515 or s. 522, as the case may be, under s. 679(7.1)'."
+    },
+    {
+      "id": "CC-679-7.1-JUDGE",
+      "field": "overrides",
+      "verdict": "defensible",
+      "reason": "The exception edge targets '679(7.1)', the rule's own provision, so at provision level it resolves to both CC-679-7.1 and this rule itself; the intended target (the gate's 'as though ... charged with the offence for the first time' application of ss. 515/522) is clear only from the note. The words are verbatim and the exception reading is sound. The edges to 515 and 522 are kind subjectTo; since the clause displaces the decision-maker those sections name (a justice, a judge), exception edges to 515 and 522 would also be a fair reading. Both choices are allowed under the contract.",
+      "suggested_fix": "Optional: say in the 679(7.1) edge note that the target is the gate rule CC-679-7.1, not this rule; optionally note on the 515/522 edges that the clause substitutes the judge of the court of appeal for the justice/judge those sections name."
+    },
+    {
+      "id": "CC-683-3",
+      "field": "conditions",
+      "verdict": "defensible",
+      "reason": "The rule bundles two limbs (exercise of civil-appeal powers not mentioned in s. 683(1); issue of process to enforce the court's orders or sentences) and lists limb-specific conditions as a flat list. 'in relation to proceedings in the court' and 'not mentioned in s. 683(1) ... appeals in civil matters' belong to the first limb only; 'the process issued is necessary ...' to the second only. Each string names its own subject ('the powers', 'the process issued'), so a careful reader will not misapply them, but read as conjuncts they would narrow each limb (error pattern 67). The costs carve-out as a condition is correct (an in-provision carve-out).",
+      "suggested_fix": "Prefix limb labels ('first limb (civil-appeal powers): ...', 'second limb (process): ...'), or split the process limb into its own rule (CC-683-3-PROCESS)."
+    },
+    {
+      "id": "CC-683-3",
+      "field": "quote",
+      "verdict": "defensible",
+      "reason": "The quote is verbatim and covers both operative limbs, but stops before ', but no costs shall be allowed ...', which the rule's fourth condition restates. Those words are quoted in CC-683-3-COSTS, so they are covered in the slice, but this rule's own quote does not back its fourth condition (error pattern 79).",
+      "suggested_fix": "Optional: extend the quote to the end of s. 683(3) ('... preliminary or incidental thereto.')."
+    }
+  ],
+  "coverage_gaps": [],
+  "french_notes": [
+    "s. 685(1): the French text limits the referral to 'un avis d'appel d'une condamnation' (appeal from a conviction); the English text has no conviction limit. Both CC-685-1 rules carry the French limit unrecorded (findings above).",
+    "s. 685(1): both versions say the court may dismiss an appeal referred 'under this section' / 'en vertu du présent article'; the French adds 'renvoyé devant la cour d'appel', which supports reading it as the s. 685(1) referral (s. 685(2) referrals go to a judge).",
+    "s. 679(7.1): the French text has no exception wording; it says the release/detention regime of 'les articles 515 et 522' applies and that the judge of the court of appeal 'dispose pour l'appliquer des pouvoirs conférés au juge de paix et au juge par ces articles'. This supports kind power for CC-679-7.1-JUDGE and is recorded in its edge note. The French also says '515 et 522' without 'as the case may be', and has no operative counterpart of 'pending the new trial or new hearing' (only the marginal note and 'détention provisoire'); no change in meaning found, but the statement's 'pending a new trial or new hearing' rests on the English.",
+    "s. 679(7): English 'gives a direction or makes a reference' / French 'prend une ordonnance ou fait un renvoi'; English 'an appellant in an appeal described in paragraph (1)(a)' / French 'l'appelant visé à l'alinéa (1)a)'. Same meaning; CC-679-7 reads the same in both.",
+    "s. 679(8) and s. 683(3): French matches the English; no divergence affecting CC-679-8 or CC-683-3."
+  ],
+  "summary": "6 rules, 54 fields judged. 4 wrong, 5 defensible, the rest right. The 4 wrong fields are one defect: CC-685-1-REFER and CC-685-1-DISMISS (statement and conditions each) limit s. 685(1) to appeals against a conviction, a limit found only in the French ('avis d'appel d'une condamnation'), without recording that the English has no such limit (error patterns 24/76). Defensible: CC-679-7.1-JUDGE statement and conditions (trigger rephrased as 'new trial or new hearing ordered on appeal' instead of the court of appeal or SCC ordering a new trial), CC-679-7.1-JUDGE overrides (exception edge targets its own provision 679(7.1); 515/522 edges could be exception), CC-683-3 conditions (limb-specific conditions in a flat list), CC-683-3 quote (stops before the costs proviso its fourth condition restates). CC-679-7 and CC-679-8 are right in every field. Kinds, actors, amounts, formulas (none expected, none present) and defLinks (none expected) are right throughout. No coverage gaps in scope."
+}

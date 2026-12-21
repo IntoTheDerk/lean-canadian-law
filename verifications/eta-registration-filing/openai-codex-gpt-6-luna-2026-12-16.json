@@ -1,0 +1,113 @@
+{
+  "run": {
+    "agentRole": "Layer 5 adversarial and bilingual parity reviewer",
+    "modelFamilyAndVersion": "OpenAI Codex GPT-6-Luna",
+    "date": "2026-12-16",
+    "sourceVersion": "Excise Tax Act (E-15), Justice Canada laws-lois-xml snapshot 855cdfc65207a6906c414e09a77d7f93267c5356; consolidation 2026-10-29 (lims:pit-date and current-date); EN SHA-256 a7177f17c66f30b37dc47c9bc38f672540840dd3fb86714b90cecaf49c9fbbac; FR SHA-256 442c23e426c2eba8989870e11078136c0960f623043de1c950cb065cbe192c61",
+    "packetPath": "results/eta-registration-filing-rules.json; src-data/laws-lois-xml/{eng/acts,fra/lois}/E-15.xml",
+    "layer": "adversarial",
+    "scope": "172 records in the generated rules JSON (registry notes 171); adversarial and bilingual screening across the block. Field verdicts below record the confirmed non-ok findings.",
+    "priorRuns": ["Anthropic Claude Fable 5.2, second-reading, 2026-12-10; registry reports its identified defects fixed"],
+    "mechanicalChecks": {
+      "golden": "GOLDEN CHECK PASSED: every golden expectation reproduced (0 fault(s) moved to the table class)",
+      "counts": "COUNTS CHECK PASSED: counts.json agrees with every recountable CSV",
+      "generator": "E-15 eta-registration-filing: 172 rules; all quote, override-words and section checks pass",
+      "accounting": "172 rules, 121 unaccounted items (113 D1, 7 T1, 1 T3, 0 N1); flags are not automatically adjudicated findings",
+      "comparators": "15 formula rules, 0 unaccounted items (English and French)",
+      "boundary": "30 theorems over 15 formula rules generated; Lean evaluation/full build did not complete because the LeanLawBar serialized build slot remained occupied by another checkout"
+    },
+    "defectCounts": {"statement": {"wrong": 1}, "conditions": {"wrong": 3}, "quote": {"wrong": 1}},
+    "rules": [
+      {
+        "rule": "RF-123-RES-COMPLEX",
+        "fields": {
+          "kind": {"verdict": "ok", "reason": "This subsection fixes the meaning of “residential complex”; it is a definition."},
+          "actor": {"verdict": "ok", "reason": "The definition is stated by the Act and does not impose an individual duty."},
+          "statement": {"verdict": "wrong", "reason": "The statement compresses distinct land tests and attributions. EN distinguishes common/contiguous land reasonably necessary for the building, a proportion of subjacent land, and separate building-versus-premises additions in (c); FR likewise distinguishes the attributable land and additions in (a), (b), and (c). The paraphrase’s grouped “subjacent/contiguous land” does not preserve those differences. EN: “that proportion of the land subjacent to the building that that part of the building is of the whole building”; FR: “la proportion du fonds sous-jacent au bâtiment correspondant au rapport entre cette partie constitutive et l’ensemble du bâtiment”."},
+          "conditions": {"verdict": "wrong", "reason": "The grouped condition labels (a)–(e) omit the separate (c)(i)/(ii) inclusion tests and the unit-attribution requirements in both official texts. The statutory (b) test also makes the separate-parcel character of (i) conjunctive with a residential unit in (ii), which the shortened “semi-detached/rowhouse/condo unit” label does not fully state. EN: “that part of a building that is (i) … a separate parcel … and (ii) a residential unit”; FR: “la partie d’un bâtiment … qui constitue : (i) … une parcelle séparée … (ii) d’autre part, une habitation”."},
+          "amounts": {"verdict": "ok", "reason": "No numerical amount is part of this definition; the 60-day limit is stated in the conditions and statement."},
+          "formula": {"verdict": "ok", "reason": "This is a prose definition, not a computation rule."},
+          "overrides": {"verdict": "ok", "reason": "The definition contains no priority, exception, or deeming rule directed at another encoded provision."},
+          "defLinks": {"verdict": "ok", "reason": "The rule links the encoded terms it uses, including individual, property, real property, sale, and supply; out-of-block terms are named in its statement."}
+        },
+        "gapCalls": [],
+        "escalations": [],
+        "guidanceNotes": []
+      },
+      {
+        "rule": "RF-225-5",
+        "fields": {
+          "kind": {"verdict": "ok", "reason": "The provision prohibits an ITC claim in the specified return: “shall not claim an input tax credit”."},
+          "actor": {"verdict": "ok", "reason": "The text places the restriction on the registrant making the exempt sale."},
+          "statement": {"verdict": "ok", "reason": "The statement captures the exempt-sale trigger, the two ITC classes, and the post-transfer return timing stated in subsection (5)."},
+          "conditions": {"verdict": "wrong", "reason": "The rule leaves conditions empty although the prohibition is expressly limited to an exempt sale and to a return filed on or after transfer. EN: “Where a registrant makes an exempt supply by way of sale of a residential complex” and “in a return filed on or after the day the registrant transfers ownership or possession”; FR: “L’inscrit qui effectue par vente la fourniture exonérée d’un immeuble d’habitation” and “dans une déclaration produite au plus tôt le jour où il transfère la propriété ou la possession”. The explanatory statement does not supply the structured conditions field (error patterns 32 and 45)."},
+          "amounts": {"verdict": "ok", "reason": "No threshold or amount is specified in subsection (5)."},
+          "formula": {"verdict": "ok", "reason": "The prohibition contains no computation formula."},
+          "overrides": {"verdict": "ok", "reason": "The exception edge is on subsection (5), quotes its operative restriction, and points to the otherwise applicable subsection 225(1)."},
+          "defLinks": {"verdict": "ok", "reason": "The linked terms cover the statutory registrant, exempt supply, sale, residential complex, improvement, import, participating province, recipient, and supply terms."}
+        },
+        "gapCalls": [],
+        "escalations": [],
+        "guidanceNotes": []
+      },
+      {
+        "rule": "RF-247-2",
+        "fields": {
+          "kind": {"verdict": "ok", "reason": "Subsection 247(2) determines when the election ceases to apply, an application gate."},
+          "actor": {"verdict": "ok", "reason": "The provision gives the duration of an election under the Act and identifies the person whose threshold applies."},
+          "statement": {"verdict": "ok", "reason": "The statement lists the earliest-ending events and captures the non-charity and $6,000,000 threshold limbs."},
+          "conditions": {"verdict": "wrong", "reason": "Conditions is empty despite express event and threshold triggers in paragraphs (b) and (c). EN: “where the person is not a charity” and “the threshold amount … exceeds $6,000,000”; FR: “si elle n’est pas un organisme de bienfaisance” and “le montant déterminant … dépasse 6 000 000 $”. These remain absent from the structured conditions field (error patterns 31 and 45)."},
+          "amounts": {"verdict": "ok", "reason": "The $6,000,000 threshold appears in the rule’s amounts field and statement."},
+          "formula": {"verdict": "ok", "reason": "The threshold is not a typed formula in this provision."},
+          "overrides": {"verdict": "ok", "reason": "No override or deeming language in the rule requires an edge."},
+          "defLinks": {"verdict": "ok", "reason": "The rule links the person, charity, fiscal-quarter/year, and threshold computations in sections 249(1) and (2)."}
+        },
+        "gapCalls": [],
+        "escalations": [],
+        "guidanceNotes": []
+      },
+      {
+        "rule": "RF-248-2",
+        "fields": {
+          "kind": {"verdict": "ok", "reason": "Subsection 248(2) determines when the election ceases to apply, an application gate."},
+          "actor": {"verdict": "ok", "reason": "The provision gives the duration of a person’s election under the Act."},
+          "statement": {"verdict": "ok", "reason": "The statement captures the non-charity, fiscal-quarter, fiscal-year, and $1,500,000 limbs."},
+          "conditions": {"verdict": "wrong", "reason": "Conditions is empty despite express non-charity, quarter/year, and threshold triggers. EN: “if the person is not a charity and the threshold amount … for the second or third fiscal quarter … exceeds $1,500,000”; FR: “si la personne n’est pas un organisme de bienfaisance et si le montant déterminant … pour les deuxième ou troisième trimestres … dépasse 1 500 000 $”. The statement does not replace the structured conditions field (error patterns 31 and 45)."},
+          "amounts": {"verdict": "ok", "reason": "The $1,500,000 threshold is carried in the amounts field and statement."},
+          "formula": {"verdict": "ok", "reason": "The threshold is not a typed formula in this provision."},
+          "overrides": {"verdict": "ok", "reason": "No override or deeming language in the rule requires an edge."},
+          "defLinks": {"verdict": "ok", "reason": "The rule links the person, charity, fiscal-quarter/year, and threshold computations in sections 249(1) and (2)."}
+        },
+        "gapCalls": [],
+        "escalations": [],
+        "guidanceNotes": []
+      },
+      {
+        "rule": "RF-238-3B",
+        "fields": {
+          "kind": {"verdict": "ok", "reason": "Paragraph 238(3)(b) imposes a remittance duty: “remit all amounts”."},
+          "actor": {"verdict": "ok", "reason": "The duty is borne by the non-resident person described by subsection (3)."},
+          "statement": {"verdict": "ok", "reason": "The statement preserves the earlier deadline and the gross Division II tax collection scope."},
+          "conditions": {"verdict": "ok", "reason": "The condition captures the non-resident’s taxable supply in Canada of an admission during the reporting period."},
+          "amounts": {"verdict": "ok", "reason": "The provision sets no numeric threshold or amount."},
+          "formula": {"verdict": "ok", "reason": "The duty is not computed by a typed formula."},
+          "overrides": {"verdict": "ok", "reason": "The paragraph contains no priority or exception requiring an edge."},
+          "defLinks": {"verdict": "ok", "reason": "The links cover the non-resident, person, amount, and tax terms used by the rule."}
+        },
+        "quoteFinding": {"verdict": "wrong", "reason": "The quote is not verbatim: it says “as or on an account of tax under Division II”, while the EN XML says “as or on account of tax under Division II”. The FR text says “au titre de la taxe prévue à la section II”. This is an extra-word transcription error in the rule’s quote."},
+        "gapCalls": [],
+        "escalations": [],
+        "guidanceNotes": []
+      }
+    ],
+    "notChecked": [
+      "case law (not supplied in the block packet)",
+      "CRA guidance divergence (not consulted; text-only review)",
+      "provisions and regulations outside the block closure, including statutory applicability instruments and SLFI regulations",
+      "versions after the pinned 2026-10-29 consolidation",
+      "Lean kernel/full lake build: the shared serialized build slot was occupied; no conclusion is claimed for that run"
+    ],
+    "disagreementsWithPriorRuns": [],
+    "registryCountDiscrepancy": "Registry notes 171 rules, while results/eta-registration-filing-rules.json and the generator both report 172. This run reviewed the generated JSON count; the registry metadata is not silently corrected in a verdict PR."
+  }
+}

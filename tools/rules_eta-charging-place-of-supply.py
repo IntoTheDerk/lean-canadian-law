@@ -544,6 +544,28 @@ DATA = [
     rule(
         "ETA-123-4-SCHEDULES", "123(4)", "123", "applicationGate", "the Act",
         "Application of Part IX provisions to Schedules V to X: any provision of Part IX that applies for the purposes of Part IX also applies for the purposes of Schedules V to X (carrying Part IX deeming and interpretive provisions into Schedules VIII and IX).",
+        overrides=[
+            edge("subjectTo", p,
+                 "(4) Any provision of this Part that applies for the purposes of this Part also applies for the purposes of Schedules V to X.",
+                 "applies Part IX provisions to the 35 encoded Schedule VIII and Schedule IX provisions in this slice (full note on this first edge)"
+                 if p == "Sch. VIII" else "")
+            for p in (
+                "Sch. VIII",
+                "Sch. IX, Part I(1)", "Sch. IX, Part I(2)", "Sch. IX, Part I(3)", "Sch. IX, Part I(4)", "Sch. IX, Part I(5)",
+                "Sch. IX, Part II(1)", "Sch. IX, Part II(2)", "Sch. IX, Part II(3)", "Sch. IX, Part II(4)",
+                "Sch. IX, Part III(1)", "Sch. IX, Part III(2)", "Sch. IX, Part III(3)",
+                "Sch. IX, Part IV(1)", "Sch. IX, Part IV(2)", "Sch. IX, Part IV(3)",
+                "Sch. IX, Part V(1)", "Sch. IX, Part V(2)", "Sch. IX, Part V(3)",
+                "Sch. IX, Part VI(1)", "Sch. IX, Part VI(2)", "Sch. IX, Part VI(3)", "Sch. IX, Part VI(4)", "Sch. IX, Part VI(4.1)", "Sch. IX, Part VI(5)",
+                "Sch. IX, Part VII(1)", "Sch. IX, Part VII(2)", "Sch. IX, Part VII(3)", "Sch. IX, Part VII(4)",
+                "Sch. IX, Part VIII(1)", "Sch. IX, Part VIII(2)", "Sch. IX, Part VIII(3)",
+                "Sch. IX, Part IX(1)", "Sch. IX, Part IX(2)", "Sch. IX, Part IX(3)",
+            )
+        ] + [
+            edge("subjectTo", "Schedules V, VI, VII, and X",
+                 "(4) Any provision of this Part that applies for the purposes of this Part also applies for the purposes of Schedules V to X.",
+                 "Schedules V, VI, VII, and X are outside this slice"),
+        ],
         quote="(4) Any provision of this Part that applies for the purposes of this Part also applies for the purposes of Schedules V to X.",
     ),
     rule(
@@ -810,11 +832,13 @@ DATA = [
     ),
     rule(
         "ETA-SCH9-P3-3", "Sch. IX, Part III(3)", "Sch. IX, Part III", "definition", "the Act",
-        "Participating-province greatest-proportion fallback for intangible personal property: subject to Part III s. 2, where the Canadian real property, TPP, services, or Canadian rights are primarily in the participating provinces — and if place of negotiation is outside Canada, (a)-(c) all or substantially all of the real property/TPP/services are in Canada, or (d)(ii) the property cannot be used otherwise than exclusively in Canada — the supply is made in the participating province with the greatest proportion.",
+        "Participating-province greatest-proportion fallback for intangible personal property: subject to Part III s. 2, for the applicable category: (a) where real property situated in Canada is situated primarily in participating provinces, and, if place of negotiation is outside Canada, all or substantially all real property is situated in Canada; (b) where TPP ordinarily located in Canada is ordinarily located primarily in participating provinces, and, if place of negotiation is outside Canada, all or substantially all TPP is ordinarily located in Canada; (c) where services to be performed in Canada are performed primarily in participating provinces, and, if place of negotiation is outside Canada, all or substantially all services are to be performed in Canada; or (d)(i) where the Canadian rights in respect of the IPP cannot be used otherwise than primarily in participating provinces and, if place of negotiation is outside Canada, (d)(ii) the property cannot be used otherwise than exclusively in Canada — the supply is made in the participating province with the greatest proportion of the real property situated in the participating provinces, TPP ordinarily located in the participating provinces, services to be performed in the participating provinces (bilingual divergence: FR reads 'des services à exécuter au Canada'), or Canadian rights that can be used only in the participating provinces.",
         conditions=[
             "subject to Schedule IX Part III s. 2",
-            "Canadian real property, TPP, services, or Canadian rights are primarily in participating provinces",
-            "if place of negotiation is outside Canada: for (a)-(c) all or substantially all real property/TPP/services are in Canada; for (d)(ii) the property cannot be used otherwise than exclusively in Canada",
+            "(a) real property situated in Canada is situated primarily in participating provinces, with the outside-Canada negotiation condition that all or substantially all real property is situated in Canada",
+            "(b) TPP ordinarily located in Canada is ordinarily located primarily in participating provinces, with the outside-Canada negotiation condition that all or substantially all TPP is ordinarily located in Canada",
+            "(c) services to be performed in Canada are performed primarily in participating provinces, with the outside-Canada negotiation condition that all or substantially all services are to be performed in Canada",
+            "(d)(i) Canadian rights cannot be used otherwise than primarily in participating provinces, with the outside-Canada negotiation condition in (d)(ii) that the property cannot be used otherwise than exclusively in Canada",
         ],
         overrides=[
             edge("subjectTo", "Sch. IX, Part III(2)", "Subject to section 2",

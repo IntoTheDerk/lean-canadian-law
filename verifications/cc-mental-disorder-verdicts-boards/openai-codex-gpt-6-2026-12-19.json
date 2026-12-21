@@ -1,0 +1,1785 @@
+{
+  "reviewer": "openai-codex-gpt-6",
+  "date": "2026-12-19",
+  "block": "cc-mental-disorder-verdicts-boards",
+  "source_pin": "855cdfc65207a6906c414e09a77d7f93267c5356",
+  "source_files": {
+    "english_xml": {
+      "path": "src-data/laws-lois-xml/eng/acts/C-46.xml",
+      "sha256": "acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518"
+    },
+    "french_xml": {
+      "path": "src-data/laws-lois-xml/fra/lois/C-46.xml",
+      "sha256": "b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679"
+    }
+  },
+  "applicability": {
+    "xml_snapshot_current_date": "2026-07-21",
+    "xml_snapshot_pit_date": "2026-07-18",
+    "xml_root_in_force_start": "2018-12-18",
+    "section_dates": {
+      "672.34": "2003-01-01",
+      "672.35": "2013-02-28",
+      "672.36": "2003-01-01",
+      "672.37": "2003-01-01",
+      "672.38": "2003-01-01",
+      "672.39": "2003-01-01",
+      "672.4": "2003-01-01",
+      "672.41": "2003-01-01",
+      "672.42": "2003-01-01",
+      "672.43": "2006-01-02",
+      "672.44": "2003-01-01"
+    },
+    "note": "English and French XML report these dates. This review covers the supplied snapshot and does not assess later amendments."
+  },
+  "mechanical_checks": {
+    "english_and_french_xml_hashes": "matched supplied hashes",
+    "rule_count": 26,
+    "english_quote_review": "All 26 stored English quote strings were manually checked as verbatim substrings of the corresponding source provision text.",
+    "lean_file_inspected": true,
+    "lean_theorems_present": [
+      "ids_unique",
+      "sections_exist",
+      "provisions_match_sections",
+      "quotes_present",
+      "overrides_resolve",
+      "def_links_resolve",
+      "combo_1",
+      "combo_2",
+      "combo_3",
+      "combo_4"
+    ],
+    "goldens_inspected": true,
+    "lean_compile_or_checker_run": false,
+    "interpretation": "The Lean theorems and goldens were inspected in the permitted slice; no theorem execution or external checker run is claimed. They establish encoded facts, not statutory meaning."
+  },
+  "disagreement": [
+    {
+      "priorRun": "verifications/cc-mental-disorder-verdicts-boards/second-reading-final.md (2026-12-16; registry reports 182/182 fields passed)",
+      "rule": "CC-672.35-b",
+      "fields": [
+        "statement",
+        "conditions"
+      ],
+      "thisRun": "Contestable: operative statement contains reviewer commentary and scope of “for any other offence” across the release branch remains unresolved."
+    },
+    {
+      "priorRun": "same",
+      "rule": "CC-672.37-1",
+      "fields": [
+        "statement",
+        "bilingual"
+      ],
+      "thisRun": "Contestable: EN “application form relating to” and FR “l’un des documents suivants” / “une demande” leave a material form/document wording difference."
+    },
+    {
+      "priorRun": "same",
+      "rule": "CC-672.37-2",
+      "fields": [
+        "actor",
+        "statement",
+        "bilingual"
+      ],
+      "thisRun": "Contestable: actor is inferred rather than textually assigned; statement includes review commentary; EN finding-or-charge language differs from FR verdict-or-charge wording."
+    },
+    {
+      "priorRun": "same",
+      "rule": "CC-672.38-3",
+      "fields": [
+        "overrides"
+      ],
+      "thisRun": "Contestable: no target provision is identified for the exception edge."
+    },
+    {
+      "priorRun": "same",
+      "rule": "CC-672.4-2",
+      "fields": [
+        "statement",
+        "conditions",
+        "overrides",
+        "bilingual"
+      ],
+      "thisRun": "Contestable: statement embeds commentary; EN/FR differ on “other” member; saving edge targets a descriptive effect instead of encoded s. 672.4(1)."
+    },
+    {
+      "priorRun": "same",
+      "rule": "CC-672.43",
+      "fields": [
+        "statement",
+        "conditions",
+        "bilingual"
+      ],
+      "thisRun": "Contestable: reviewer commentary is embedded and the encoded English hearing trigger is narrower than the French wording."
+    },
+    {
+      "priorRun": "same",
+      "rule": "CC-672.44-2-APPLICATION",
+      "fields": [
+        "overrides"
+      ],
+      "thisRun": "Wrong/incomplete: express application of subsection (1) has no edge to the encoded rule."
+    },
+    {
+      "priorRun": "same",
+      "rule": "CC-672.38-1-ESTABLISH and CC-672.44-2-PUBLICATION",
+      "fields": [
+        "actor"
+      ],
+      "thisRun": "Contestable: actor is inferred from passive statutory wording."
+    }
+  ],
+  "notChecked": [
+    "Case law resolving the English–French scope questions identified above.",
+    "Guidance divergence.",
+    "Provisions outside the closure, including external statutes named in rules and completeness of definition closure beyond the listed links.",
+    "Versions after the pinned consolidation date."
+  ],
+  "act": "Criminal Code (C-46)",
+  "statementHash": "stmt-1ef89170",
+  "layer": "second-reading",
+  "layerNote": "Main registry does not record the drafter model family; under the registry rule this run is a second-reading.",
+  "who": "independent lawyer-agent second-reading, OpenAI Codex GPT-6, reviewer of record",
+  "model": "openai/codex-gpt-6",
+  "sourceVersion": "Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; Criminal Code C-46 EN/FR, current-to 2026-07-21, point-in-time 2026-07-18",
+  "scope": "26 rules × 9 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks, quote), plus bilingual review; all rules in Part XX.1 ss. 672.34–672.44 including literal s. 672.4.",
+  "summary": {
+    "rulesTotal": 26,
+    "rulesAllOk": 16,
+    "fieldsTotal": 234,
+    "countsByVerdict": {
+      "ok": 219,
+      "wrong": 1,
+      "missing": 0,
+      "contestable": 14
+    },
+    "countsByField": {
+      "kind": {
+        "ok": 26,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 0
+      },
+      "actor": {
+        "ok": 22,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 4
+      },
+      "statement": {
+        "ok": 21,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 5
+      },
+      "conditions": {
+        "ok": 23,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 3
+      },
+      "amounts": {
+        "ok": 26,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 0
+      },
+      "formula": {
+        "ok": 26,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 0
+      },
+      "overrides": {
+        "ok": 23,
+        "wrong": 1,
+        "missing": 0,
+        "contestable": 2
+      },
+      "defLinks": {
+        "ok": 26,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 0
+      },
+      "quote": {
+        "ok": 26,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 0
+      }
+    },
+    "anchorFailures": 0,
+    "bilingualSummary": {
+      "aligned": 20,
+      "contestable": 5
+    },
+    "priorRunComparison": "The prior same-family final reading records 182/182 fields passed. This run contests the fields listed in disagreement."
+  },
+  "notCheckedMenu": [
+    {
+      "item": "French version",
+      "status": "checked for all 26 rules; unresolved wording questions are recorded as contestable."
+    },
+    {
+      "item": "case law",
+      "status": "not checked"
+    },
+    {
+      "item": "guidance divergence",
+      "status": "not checked"
+    },
+    {
+      "item": "provisions outside the closure",
+      "status": "not checked beyond listed source text and rule links"
+    },
+    {
+      "item": "versions after the pinned date",
+      "status": "not checked"
+    }
+  ],
+  "verdicts": [
+    {
+      "rule": "CC-672.34",
+      "provision": "672.34",
+      "bilingual": {
+        "verdict": "aligned",
+        "reason": "EN: 'was at the time suffering from mental disorder'; FR: 'était atteint, à ce moment, de troubles mentaux'. Both require the disorder at the time of the act or omission."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "duty matches the mandatory verdict obligation: EN says 'shall render a verdict'; FR says 'est tenu de rendre un verdict'.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The jury, or the judge where there is no jury, are the decision-makers named by both texts.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "It captures the verdict after the trier finds the charged act or omission and NCR basis.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Both the act/omission forming the charge and mental disorder at the time under subsection 16(1) are recorded.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is encoded.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation is encoded.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override appears in either subsection text.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The linked accused, NCR verdict, mental disorder and provincial court judge concepts are used by this rule.",
+          "anchor": ""
+        },
+        "quote": {
+          "verdict": "ok",
+          "reason": "The English quote is a verbatim substring of subsection 672.34.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "CC-672.35",
+      "provision": "672.35",
+      "bilingual": {
+        "verdict": "aligned",
+        "reason": "EN: 'shall not be found guilty or convicted of the offence'; FR: 'n’est pas déclaré coupable de l’infraction ou condamné à l’égard de celle-ci'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "prohibition matches 'shall not be found guilty or convicted' and 'n’est pas déclaré coupable ... ou condamné'.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The decision-maker determining guilt is the implied addressee of the prohibition on a guilty finding or conviction.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "It prohibits guilt or conviction for the offence associated with the NCR verdict.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The condition ties the prohibition to an NCR verdict rendered with respect to that offence.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is encoded.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation is encoded.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The following consequences in paragraphs (a)–(c) do not override this prohibition.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Accused and NCR verdict are the operative concepts used here.",
+          "anchor": ""
+        },
+        "quote": {
+          "verdict": "ok",
+          "reason": "The stored English prohibition phrase occurs verbatim in subsection 672.35.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "CC-672.35-a",
+      "provision": "672.35(a)",
+      "bilingual": {
+        "verdict": "aligned",
+        "reason": "EN: 'any subsequent charge relating to that offence'; FR: 'toute accusation subséquente relative à l’infraction'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "permission corresponds to 'may plead' and 'peut plaider'.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The accused is expressly the person who may plead autrefois acquit.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "It carries the subsequent-charge relation to the offence for which the verdict was rendered.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "It records both the prior NCR verdict and the subsequent charge's relation to that offence.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is encoded.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation is encoded.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The paragraph grants a plea; it names no override.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The accused and NCR verdict concepts are needed to state the entitlement.",
+          "anchor": ""
+        },
+        "quote": {
+          "verdict": "ok",
+          "reason": "The stored EN plea phrase occurs verbatim in paragraph 672.35(a).",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "CC-672.35-b",
+      "provision": "672.35(b)",
+      "bilingual": {
+        "verdict": "contestable",
+        "reason": "Both languages place the other-offence phrase after the release/disposition/sentence list, but the phrase's reach into the release branch is not resolved by this review.",
+        "anchors": {
+          "EN": "'in considering an application for judicial interim release or in considering what dispositions to make or sentence to impose for any other offence'",
+          "FR": "'lors de l’étude d’une demande de mise en liberté provisoire ou des mesures à prendre ou de la peine à infliger à l’égard de toute autre infraction'"
+        }
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "power matches 'any court may take' and 'un tribunal peut prendre'.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Any court is expressly authorized to take the verdict into account.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "The core power is accurate, but the statement adds reviewer commentary about phrase placement, shared scope and reserved cases. Those sentences are not statutory propositions and should move to review notes.",
+          "anchors": {
+            "EN": "'any court may take the verdict into account ... in considering an application for judicial interim release or in considering what dispositions to make or sentence to impose for any other offence'",
+            "FR": "'un tribunal peut prendre en considération le verdict lors de l’étude d’une demande de mise en liberté provisoire ou des mesures à prendre ou de la peine à infliger à l’égard de toute autre infraction'",
+            "record": "'Both texts place the other-offence words after the disposition or sentence branch.'; 'A release application for another offence is within the shared scope.'; 'A case that turns on the reach of those words into the release branch is reserved.'"
+          },
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "The English-based condition leaves the release branch unqualified by 'another offence'; whether the final phrase reaches that branch remains an interpretive question.",
+          "anchors": {
+            "EN": "'an application for judicial interim release or ... dispositions ... or sentence ... for any other offence'",
+            "FR": "'d’une demande de mise en liberté provisoire ou des mesures à prendre ou de la peine à infliger à l’égard de toute autre infraction'"
+          },
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is encoded.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation is encoded.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override is stated; the paragraph grants a court power.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Court, NCR verdict and disposition are the rule's express legal concepts.",
+          "anchor": ""
+        },
+        "quote": {
+          "verdict": "ok",
+          "reason": "The English quote is verbatim from paragraph 672.35(b).",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "CC-672.35-c",
+      "provision": "672.35(c)",
+      "bilingual": {
+        "verdict": "aligned",
+        "reason": "EN: 'in respect of any other offence'; FR: 'à l’égard de toute autre infraction commise par l’accusé'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "power matches the parole boards' authority to take the verdict into account.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The provision names the Parole Board of Canada or a provincial parole board.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "It includes parole and record-suspension applications concerning another offence.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The prior verdict and application in respect of another offence are both stated.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is encoded.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation is encoded.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override is stated.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The accused and NCR verdict are the operative concepts used in the application clause.",
+          "anchor": ""
+        },
+        "quote": {
+          "verdict": "ok",
+          "reason": "The stored English parole-board phrase occurs verbatim in paragraph 672.35(c).",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "CC-672.36",
+      "provision": "672.36",
+      "bilingual": {
+        "verdict": "aligned",
+        "reason": "EN: 'is not a previous conviction'; FR: 'ne constitue pas une condamnation antérieure'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "definition follows the rule-shape convention that this kind carries scope provisions.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'the Act' is the specified actor convention for definition/scope rules.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "An NCR verdict does not count as a previous conviction for federal offences with increased punishment for prior convictions.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The increased-punishment-for-previous-convictions scope is explicit in the provision.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is encoded.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation is encoded.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision states a status/scope rule and no override.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The rule relies on the linked NCR-verdict concept.",
+          "anchor": ""
+        },
+        "quote": {
+          "verdict": "ok",
+          "reason": "The stored quote is verbatim from section 672.36.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "CC-672.37-1",
+      "provision": "672.37(1)",
+      "bilingual": {
+        "verdict": "contestable",
+        "reason": "French's 'l’un des documents suivants' and repeated 'demande' wording does not simply reproduce English's 'application form relating to' formulation. Preserve the difference and reserve cases turning on form/document scope.",
+        "anchors": {
+          "EN": "'application form relating to employment in any department'",
+          "FR": "'l’un des documents suivants'; 'une demande d’emploi dans un ministère'"
+        }
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "definition is the correct kind for the subsection's express definition.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'the Act' follows the definition-rule convention.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "The statement follows English but omits a material formulation difference in French between a form relating to employment and a list of application documents.",
+          "anchors": {
+            "EN": "'application for federal employment means an application form relating to'",
+            "FR": "'demande d’emploi relevant d’une autorité fédérale s’entend de l’un des documents suivants'; branch wording includes 'une demande d’emploi' and 'une demande d’enrôlement'"
+          },
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "A definition has no separate trigger conditions here.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is encoded.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation is encoded.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override appears in the definition.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The rule defines its own term and has no outgoing definition links.",
+          "anchor": ""
+        },
+        "quote": {
+          "verdict": "ok",
+          "reason": "The English quote is verbatim from subsection 672.37(1).",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "CC-672.37-2",
+      "provision": "672.37(2)",
+      "bilingual": {
+        "verdict": "contestable",
+        "reason": "The EN phrase covers 'any charge or finding that the applicant committed an offence that resulted in a finding or a verdict'; FR expressly refers to being subject to an NCR verdict or a charge that resulted in one. The material wording difference is acknowledged, but the commentary belongs outside the operative statement.",
+        "anchors": {
+          "EN": "'any charge or finding that the applicant committed an offence that resulted in a finding or a verdict'",
+          "FR": "'qu’il a fait l’objet d’un verdict ... ou d’une accusation ayant donné lieu à un tel verdict'"
+        }
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "prohibition is correct: the provision bars certain questions in an application.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "The rule names the person responsible for form contents, but both texts place the prohibition on the application/form rather than expressly assigning that person's duty.",
+          "anchors": {
+            "EN": "'No application for federal employment shall contain any question'",
+            "FR": "'Il est interdit d’inscrire dans une demande d’emploi relevant d’une autorité fédérale une question'"
+          },
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "The operative paraphrase is present, but its latter sentences are reviewer commentary about language differences/reservations and should be moved to notes.",
+          "anchors": {
+            "EN": "'any charge or finding that the applicant committed an offence that resulted in a finding or a verdict of not criminally responsible'",
+            "FR": "'qu’il a fait l’objet d’un verdict ... ou d’une accusation ayant donné lieu à un tel verdict'",
+            "record": "'The English text describes ...'; 'Cases turning on the wording difference are reserved.'"
+          },
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The defined form and absolute discharge/no-longer-subject-to-disposition test are stated.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is encoded.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation is encoded.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override appears in subsection (2).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The rule uses the internal employment-form definition and linked NCR-verdict and disposition terms.",
+          "anchor": ""
+        },
+        "quote": {
+          "verdict": "ok",
+          "reason": "The quote is verbatim from the opening of subsection 672.37(2).",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "CC-672.37-3",
+      "provision": "672.37(3)",
+      "bilingual": {
+        "verdict": "aligned_with_wording_difference",
+        "reason": "EN says 'an application for federal employment'; FR says 'un formulaire' that contravenes subsection (2). Context ties the French form to the defined application; no material mismatch identified for this penalty rule.",
+        "anchors": {
+          "EN": "'uses or authorizes the use of an application for federal employment'",
+          "FR": "'utilise ou permet que soit utilisé un formulaire qui contrevient'"
+        }
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "penalty kind fits the subsection's summary-conviction offence.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The text expressly applies to any person who uses or authorizes use.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "It states the contravening use/authorization and summary-conviction offence.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Contravention of subsection (2) and use/authorization are both required.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is encoded.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation is encoded.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override appears.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The rule uses the defined employment application and person concepts.",
+          "anchor": ""
+        },
+        "quote": {
+          "verdict": "ok",
+          "reason": "The offence phrase is verbatim from subsection 672.37(3).",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "CC-672.38-1-ESTABLISH",
+      "provision": "672.38(1)",
+      "bilingual": {
+        "verdict": "aligned",
+        "reason": "EN: 'to make or review dispositions concerning any accused'; FR: 'est chargée de rendre ou de réviser des décisions concernant les accusés'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "duty matches 'shall be established or designated' / 'est constituée ou désignée'.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "The statute uses passive voice and does not name the authority responsible for establishing/designating the Board; the rule supplies an inferred actor.",
+          "anchor": "",
+          "anchors": {
+            "EN": "A Review Board shall be established or designated for each province",
+            "FR": "Une commission d’examen est constituée ou désignée pour chaque province"
+          }
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "It states one Board per province and the mandate over accused persons with an NCR verdict or unfitness finding.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The subsection imposes no additional condition.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is encoded.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation is encoded.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override is stated.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Accused, Review Board, disposition, NCR verdict, and unfit-to-stand-trial concepts are used.",
+          "anchor": ""
+        },
+        "quote": {
+          "verdict": "ok",
+          "reason": "The opening establishment phrase is verbatim.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "CC-672.38-1-MEMBERS",
+      "provision": "672.38(1)",
+      "bilingual": {
+        "verdict": "aligned",
+        "reason": "EN: 'not fewer than five members appointed by the lieutenant governor in council'; FR: 'un minimum de cinq membres nommés par le lieutenant-gouverneur en conseil'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "duty fits the mandatory Board composition requirement.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The lieutenant governor in council appoints the members under the provision.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "It captures the minimum of five members and provincial appointments.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No additional condition appears.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The number five is a membership threshold in prose; no amount/formula field is applicable.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation is encoded.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override appears.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Review Board is the relevant defined term.",
+          "anchor": ""
+        },
+        "quote": {
+          "verdict": "ok",
+          "reason": "The full minimum-members phrase is verbatim.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "CC-672.38-2",
+      "provision": "672.38(2)",
+      "bilingual": {
+        "verdict": "aligned",
+        "reason": "EN: 'shall be treated as having been established'; FR: 'est réputée avoir été constituée'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "definition kind follows the recorded convention for deeming provisions.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'the Act' is the documented definition-rule actor.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The Board is treated/deemed as established under provincial law.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The deeming has no separate condition.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is encoded.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation is encoded.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The non-encoded subject matter is properly represented with a deeming edge.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The Review Board term is used.",
+          "anchor": ""
+        },
+        "quote": {
+          "verdict": "ok",
+          "reason": "The quote is verbatim from subsection 672.38(2).",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "CC-672.38-3",
+      "provision": "672.38(3)",
+      "bilingual": {
+        "verdict": "aligned",
+        "reason": "Both texts protect good-faith acts and defaults/neglect in exercise of Board powers/functions. EN distinguishes duties/functions; FR uses 'pouvoirs ou fonctions'.",
+        "anchors": {
+          "EN": "'any act done in good faith ... or for any default or neglect in good faith'",
+          "FR": "'actes accomplis de bonne foi ... ou des manquements ou négligences survenus de bonne foi'"
+        }
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "exemption fits the personal-liability immunity.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "A Review Board member is the protected class named in the text.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "It includes acts and defaults/neglect in the exercise of Board functions, all in good faith.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Exercise of powers/duties/functions and good faith are retained.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is encoded.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation is encoded.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "The paragraph states immunity directly; it does not expressly except from or displace a rule. The edge's target is the protected status itself, not an identified provision. Remove unless a genuine overridden target is established.",
+          "anchors": {
+            "EN": "'No member of a Review Board is personally liable'",
+            "FR": "'Les membres d’une commission d’examen ne peuvent être tenus personnellement responsables'"
+          },
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Review Board is the operative defined term.",
+          "anchor": ""
+        },
+        "quote": {
+          "verdict": "ok",
+          "reason": "The stored immunity quote is verbatim from subsection 672.38(3).",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "CC-672.39-PSYCHIATRIST",
+      "provision": "672.39",
+      "bilingual": {
+        "verdict": "aligned",
+        "reason": "EN: 'at least one member'; FR: 'au moins une personne'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "duty matches the requirement that the Board have at least one qualified psychiatry member.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Review Board is the bearer of the composition requirement.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "It states one member authorized under provincial law to practise psychiatry.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "This minimum applies regardless of whether a second member is needed.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount/formula encoding; 'at least one' remains in prose.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation is encoded.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override appears.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Review Board is the relevant defined term.",
+          "anchor": ""
+        },
+        "quote": {
+          "verdict": "ok",
+          "reason": "The quote is verbatim from section 672.39.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "CC-672.39-OTHER",
+      "provision": "672.39",
+      "bilingual": {
+        "verdict": "aligned",
+        "reason": "EN: 'where only one member is so entitled'; FR: 's’il n’y a qu’un seul psychiatre'. Both trigger the additional requirement when there is one psychiatry-authorized member."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "duty matches the conditional 'must' / 'doivent' second-member requirement.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Board is responsible for meeting the additional composition requirement.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "It preserves both mental-health training and experience and medicine/psychology practice entitlement.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The trigger is that only one Board member is entitled to practise psychiatry.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount/formula encoding; membership count remains prose.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation is encoded.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override appears.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Review Board is the relevant defined term.",
+          "anchor": ""
+        },
+        "quote": {
+          "verdict": "ok",
+          "reason": "The quoted other-member phrase is verbatim.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "CC-672.4-1",
+      "provision": "672.4(1)",
+      "bilingual": {
+        "verdict": "aligned",
+        "reason": "Both texts list the federal/provincial judicial offices, eligibility for appointment, and retirement, with equivalent qualifications.",
+        "anchors": {
+          "EN": "'judge of the Federal Court or of a superior, district or county court ... qualified for appointment to, or has retired from'",
+          "FR": "'juge ... de la cour fédérale, d’une cour supérieure ... ou de district ou de comté ... remplit les conditions de nomination ... juge à la retraite'"
+        }
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "duty is the slice's conventional kind for a mandatory chairperson qualification.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "The statement describes a qualification borne by the chairperson, while the actor names the appointing/selecting authority; that authority is inferred rather than named in the provision.",
+          "anchor": "",
+          "anchors": {
+            "EN": "The chairperson of a Review Board shall be a judge",
+            "FR": "Le président de la commission d’examen doit être juge"
+          }
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "It lists serving judicial office, qualification for appointment, or retirement from a listed office.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No independent condition; subsection (2) is captured by the subjectTo edge.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is encoded.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation is encoded.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "SubjectTo subsection (2) is an express edge to the encoded transitional rule.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Review Board and chairperson are the relevant linked terms.",
+          "anchor": ""
+        },
+        "quote": {
+          "verdict": "ok",
+          "reason": "The stored English qualification quote occurs verbatim in subsection 672.4(1).",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "CC-672.4-2",
+      "provision": "672.4(2)",
+      "bilingual": {
+        "verdict": "contestable",
+        "reason": "English says 'at least one other member'; French says 'au moins un membre'. Whether the chairperson can satisfy the French condition is unresolved and should remain reserved.",
+        "anchors": {
+          "EN": "'at least one other member of the Review Board'",
+          "FR": "'au moins un membre de la commission d’examen'"
+        }
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "saving fits the transitional permission to continue serving despite not meeting subsection (1).",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The legacy chairperson is expressly allowed to continue until the term expires.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "The operative continuation summary is supported, but the remaining text is reviewer commentary and should be moved to notes.",
+          "anchors": {
+            "EN": "'the chairperson may continue to act until the expiration of his or her term of office'",
+            "FR": "'peut continuer à exercer ses fonctions jusqu’à la fin de son mandat'",
+            "record": "'English requires at least one other member ... French says at least one member. Reserve cases ...'"
+          },
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "The legacy-board and unqualified-chairperson conditions are accurate. The third condition follows English's 'other member' but not the French 'at least one member'; it selects one language's reading.",
+          "anchors": {
+            "EN": "'if at least one other member of the Review Board is a judge or other person ... or is a member of the bar'",
+            "FR": "'si au moins un membre ... est un membre du barreau ... ou une personne visée'"
+          },
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is encoded.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation is encoded.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "The saving preserves continued service despite rule 672.4(1), which is encoded, but the edge targets a descriptive subject matter and is marked non-encoded. Consider pointing the exception edge to 672.4(1).",
+          "anchors": {
+            "EN": "'the chairperson may continue to act ... if at least one other member'",
+            "FR": "'peut continuer ... si au moins un membre'"
+          },
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Review Board and chairperson are the relevant linked terms.",
+          "anchor": ""
+        },
+        "quote": {
+          "verdict": "ok",
+          "reason": "The stored continuation phrase is verbatim in subsection 672.4(2).",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "CC-672.41-1",
+      "provision": "672.41(1)",
+      "bilingual": {
+        "verdict": "aligned",
+        "reason": "Both versions specify chairperson, psychiatry-authorized member, and another member; both begin with the subsection (2) qualification.",
+        "anchors": {
+          "EN": "'Subject to subsection (2), the quorum ... chairperson ... a member ... to practise psychiatry, and any other member'",
+          "FR": "'Sous réserve du paragraphe (2), le quorum ... président ... membre ... exercer la psychiatrie et d’un autre membre'"
+        }
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "definition kind fits the subsection's quorum-composition rule.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'the Act' follows the definition convention.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "It states chairperson, psychiatry-authorized member, and any other member.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No further trigger; the alternate subsection (2) is linked as subjectTo.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is encoded.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation is encoded.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Express subjectTo edge points to encoded subsection 672.41(2).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Review Board and chairperson terms are linked.",
+          "anchor": ""
+        },
+        "quote": {
+          "verdict": "ok",
+          "reason": "The quoted quorum language is verbatim from subsection 672.41(1).",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "CC-672.41-2",
+      "provision": "672.41(2)",
+      "bilingual": {
+        "verdict": "aligned",
+        "reason": "EN chairperson 'is not a judge or other person referred to therein'; FR 'ne satisfait pas aux exigences du paragraphe 672.4(1)'. Both identify failure to meet the chair qualification.",
+        "anchors": {
+          "EN": "'not a judge or other person referred to in subsection 672.4(1)'",
+          "FR": "'ne satisfait pas aux exigences du paragraphe 672.4(1)'"
+        }
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "definition kind fits a transitional quorum-composition rule.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'the Act' follows the definition convention.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The third member must meet the judicial qualification or be a member of the provincial bar.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Board predating commencement and chairperson not qualified under subsection 672.4(1) are the express triggers.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is encoded.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation is encoded.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No separate edge is needed to state this alternate quorum; subsection (1) already points subjectTo this clause.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Review Board and chairperson terms are linked.",
+          "anchor": ""
+        },
+        "quote": {
+          "verdict": "ok",
+          "reason": "The quote is verbatim from the transitional subsection.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "CC-672.42",
+      "provision": "672.42",
+      "bilingual": {
+        "verdict": "aligned",
+        "reason": "EN: 'majority of the members present and voting'; FR: 'majorité des membres ... présents et votent'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "definition convention covers the rule defining what constitutes a Board decision.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'the Act' is the definition-rule actor convention.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "A majority of present and voting members determines the Board decision.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No additional condition appears.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is encoded.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation is encoded.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override appears.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The Review Board term is linked.",
+          "anchor": ""
+        },
+        "quote": {
+          "verdict": "ok",
+          "reason": "The stored English majority phrase is verbatim.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "CC-672.43",
+      "provision": "672.43",
+      "bilingual": {
+        "verdict": "contestable",
+        "reason": "English limits the grant to a hearing to make/review a disposition about an accused; French says simply 'Lors d’une audience de la commission d’examen'. Preserve the reservation; this review does not resolve scope.",
+        "anchors": {
+          "EN": "'At a hearing held by a Review Board to make a disposition or review a disposition in respect of an accused'",
+          "FR": "'Lors d’une audience de la commission d’examen'"
+        }
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "power fits the chairperson's grant of Inquiries Act powers.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The chairperson is expressly granted the powers in both texts.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "The English-based operative summary is supported, but the latter sentences are reviewer commentary about French wording and reserved cases; move them to notes.",
+          "anchors": {
+            "EN": "'At a hearing held by a Review Board to make a disposition or review a disposition in respect of an accused'",
+            "FR": "'Lors d’une audience de la commission d’examen'",
+            "record": "'The French text refers to a Board hearing generally. Questions turning on that broader hearing wording are reserved.'"
+          },
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "It encodes the English purpose-limited hearing trigger although French states a hearing of the Review Board generally.",
+          "anchors": {
+            "EN": "'At a hearing held by a Review Board to make a disposition or review a disposition in respect of an accused'",
+            "FR": "'Lors d’une audience de la commission d’examen'"
+          },
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is encoded.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation is encoded.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The Inquiries Act cross-reference confers powers; it does not override that Act or another provision.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Review Board, chairperson, accused and disposition concepts are used in the rule.",
+          "anchor": ""
+        },
+        "quote": {
+          "verdict": "ok",
+          "reason": "The quote is verbatim from the English subsection.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "CC-672.44-1",
+      "provision": "672.44(1)",
+      "bilingual": {
+        "verdict": "aligned",
+        "reason": "EN: 'subject to the approval'; FR: 'sous réserve de l’approbation'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "power matches the Board's discretionary rulemaking authority.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Review Board is the body that may make rules.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "It states practice/procedure rules subject to provincial LGIC approval.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The approval limitation is explicit and separately represented.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is encoded.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation is encoded.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Subject-to edge correctly targets external approval requirement, which is not encoded in this slice.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Review Board is the operative defined term.",
+          "anchor": ""
+        },
+        "quote": {
+          "verdict": "ok",
+          "reason": "The quoted rulemaking phrase is verbatim.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "CC-672.44-2-APPLICATION",
+      "provision": "672.44(2)",
+      "bilingual": {
+        "verdict": "aligned",
+        "reason": "Both texts state that Board rules apply to any proceeding within its jurisdiction.",
+        "anchors": {
+          "EN": "'apply to any proceeding within its jurisdiction'",
+          "FR": "'s’appliquent à toute procédure qui relève de sa compétence'"
+        }
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "applicationGate fits the provision specifying where Board rules apply.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'the Act' is the gate convention used in the slice.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "It says Board rules apply to proceedings within that Board's jurisdiction.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "It identifies rules made under subsection (1) and proceeding within jurisdiction.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is encoded.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation is encoded.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "wrong",
+          "reason": "The text expressly applies rules made under subsection (1), and 672.44(1) is encoded in this slice. The gate is missing an edge to that encoded provision.",
+          "anchors": {
+            "EN": "'The rules made by a Review Board under subsection (1) apply to any proceeding within its jurisdiction'",
+            "FR": "'Les règles d’une commission d’examen s’appliquent à toute procédure qui relève de sa compétence'",
+            "encoded_target": "672.44(1)"
+          },
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Review Board is the linked defined term.",
+          "anchor": ""
+        },
+        "quote": {
+          "verdict": "ok",
+          "reason": "The quote is a verbatim substring of subsection 672.44(2).",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "CC-672.44-2-PUBLICATION",
+      "provision": "672.44(2)",
+      "bilingual": {
+        "verdict": "aligned",
+        "reason": "EN: 'shall be published in the Canada Gazette'; FR: 'sont publiées dans la Gazette du Canada'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "duty matches mandatory publication.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "The provision uses passive voice and names no publishing authority; the encoded authority responsible is inferred.",
+          "anchors": {
+            "EN": "'shall be published in the Canada Gazette'",
+            "FR": "'sont publiées dans la Gazette du Canada'"
+          },
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "It accurately requires publication in the Canada Gazette.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Only rules made under subsection (1) are subject to the publication duty.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is encoded.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation is encoded.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override appears.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Review Board is the relevant linked term.",
+          "anchor": ""
+        },
+        "quote": {
+          "verdict": "ok",
+          "reason": "The quote is verbatim from subsection 672.44(2).",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "CC-672.44-3-REGULATE",
+      "provision": "672.44(3)",
+      "bilingual": {
+        "verdict": "aligned",
+        "reason": "EN: 'Notwithstanding anything in this section'; FR: 'Par dérogation aux autres dispositions du présent article'. Both grant procedure regulations, including uniformity.",
+        "anchors": {
+          "EN": "'to provide for the practice and procedure ... in particular to make the rules ... uniform'",
+          "FR": "'concernant la procédure ... notamment en vue d’uniformiser les règles'"
+        }
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "power fits the Governor in Council's discretionary regulation-making authority.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Governor in Council is expressly named in both texts.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "It includes practice/procedure and the example of uniform Board rules.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No further condition is stated.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is encoded.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation is encoded.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The introductory notwithstanding language is attached to the rule it qualifies and names the section as target.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Review Boards are the referenced defined concept.",
+          "anchor": ""
+        },
+        "quote": {
+          "verdict": "ok",
+          "reason": "The Governor in Council power quote is verbatim.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "CC-672.44-3-PRIORITY",
+      "provision": "672.44(3)",
+      "bilingual": {
+        "verdict": "aligned",
+        "reason": "EN says regulations 'prevail over' Board rules; FR says 'les règlements prévalent sur ces règles'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "applicationGate is a reasonable available kind for a provision specifying which rules prevail.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'the Act' follows the gate convention.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "It states that regulations made under subsection (3) prevail over Board rules made under subsection (1).",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The same-matter condition faithfully captures the situation where priority matters.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount is encoded.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation is encoded.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The edge connects the regulation priority to encoded subsection 672.44(1); source phrase is 'prevail over any rules made under subsection (1)'.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Review Board is the linked term.",
+          "anchor": ""
+        },
+        "quote": {
+          "verdict": "ok",
+          "reason": "The complete stored priority quote is verbatim.",
+          "anchor": ""
+        }
+      }
+    }
+  ]
+}

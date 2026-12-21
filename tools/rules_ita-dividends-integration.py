@@ -658,8 +658,12 @@ DATA = [
     ),
     rule(
         "DIV-89-1-EEDD-C", "89", "89(1)", "definition", "the Act",
-        "In this Subdivision (and Act-wide via s. 248(1)), 'excessive eligible dividend designation' (paragraph (c), anti-avoidance): an amount equal to the entire eligible dividend if it is reasonable to consider that the eligible dividend was paid in a transaction or series of transactions one of the main purposes of which was to artificially maintain or increase GRIP or artificially maintain or decrease LRIP.",
+        "In this Subdivision (and Act-wide via s. 248(1)), 'excessive eligible dividend designation' (paragraph (c), anti-avoidance): an amount equal to the amount of the eligible dividend, if it is reasonable to consider that the eligible dividend was paid in a transaction, or as part of a series of transactions, one of the main purposes of which was to artificially maintain or increase the corporation's general rate income pool (GRIP) or to artificially maintain or decrease the corporation's low rate income pool (LRIP).",
         "an amount equal to the amount of the eligible dividend, if it is reasonable to consider that the eligible dividend was paid in a transaction, or as part of a series of transactions, one of the main purposes of which was to artificially maintain or increase the corporation’s general rate income pool, or to artificially maintain or decrease the corporation’s low rate income pool;",
+        conditions=[
+            "applies if it is reasonable to consider that the eligible dividend was paid in a transaction, or as part of a series of transactions, one of the main purposes of which was to artificially maintain or increase the corporation's GRIP or to artificially maintain or decrease the corporation's LRIP",
+            "when satisfied, fixes the excessive eligible dividend designation at the full amount of the eligible dividend regardless of the corporation's GRIP or LRIP balance (paragraphs (a) and (b) yield via 'unless paragraph (c) applies to the dividend')",
+        ],
         defLinks=["DIV-89-1-ELIG-DIV", "DIV-248-CORPORATION", "DIV-89-1-GRIP", "DIV-89-1-LRIP"],
     ),
     rule(
@@ -1457,21 +1461,21 @@ DATA += [
         defLinks=["DIV-248-CORPORATION", "DIV-248-DIVIDEND", "DIV-248-SHARE", "DIV-248-CAP-DIV"],
     ),
     rule(
-        "DIV-184-3", "184", "184(3)", "permission", "corporation",
-        "If a corporation would otherwise owe Part III tax under subsection 184(2) on an excessive election and elects in prescribed manner within 90 days after sending of the notice of assessment, (a) the valid capital dividend portion is deemed a separate dividend at the particular time, (b) any identified part of the excess is deemed a separate dividend immediately after for re-election, (c) the remaining excess is deemed a separate taxable dividend, and (d) shareholders are deemed not to have received the original dividend and instead to have received pro-rata portions of the separate dividends (with Part XIII deemed paid on the election day).",
+        "DIV-184-3", "184", "184(3)", "applicationGate", "corporation",
+        "For an original dividend payable at a particular time, where a corporation would, but for subsection 184(3), be required to pay Part III tax in respect of an excess referred to in subsection (2), and the corporation elects in the prescribed manner on or before the day that is 90 days after the day of sending of the notice of assessment for that tax, the following rules apply: (a) the portion of the original dividend deemed under subsection 83(2), 130.1(4) or 131(1) to be a capital dividend or capital gains dividend, as the case may be, is deemed for the purposes of this Act to be the amount of a separate dividend that became payable at that time; (b) if the corporation identifies in its election any part of the excess, that part is, for the purposes of any election under subsection 83(2), 130.1(4) or 131(1) in respect of that part, and, where the corporation has so elected, for all purposes of the Act, deemed to be the amount of a separate dividend that became payable immediately after that time; (c) the amount by which the excess exceeds any portion deemed under paragraph (b) to be a separate dividend for all purposes of the Act is deemed to be a separate taxable dividend that became payable at that time; and (d) each person who held any of the issued shares of the class in respect of which the original dividend was paid is deemed (i) not to have received any portion of the original dividend, and (ii) to have received, at the time that any separate dividend determined under any of paragraphs (a) to (c) became payable, the proportion of that dividend that the number of shares of that class held by the person at the particular time is of the number of shares of that class outstanding at the particular time; for Part XIII, the separate dividend is deemed to be paid on the day that the election in respect of subsection 184(3) is made.",
         "If, in respect of an original dividend payable at a particular time, a corporation would, but for this subsection, be required to pay a tax under this Part in respect of an excess referred to in subsection (2), and the corporation elects in prescribed manner on or before the day that is 90 days after the day of sending of the notice of assessment in respect of the tax that would otherwise be payable under this Part, the following rules apply:",
         conditions=[
             "corporation would, but for subsection 184(3), be required to pay Part III tax in respect of an excess referred to in subsection 184(2) on an original dividend payable at a particular time",
             "corporation elects in prescribed manner on or before the day that is 90 days after the day of sending of the notice of assessment for the Part III tax",
-            "paragraph (b) requires the corporation to identify the part of the excess in its election (and separately elect for all-Act purposes)",
+            "paragraph (b) applies to a part the corporation identifies in its election; that part is separate for all purposes of the Act only where the corporation has so elected in respect of it, otherwise it remains in the paragraph (c) taxable excess",
         ],
         overrides=[
-            ov("exception", "184(2)", "would, but for this subsection, be required to pay a tax under this Part", "eliminates Part III tax by recharacterizing excessive CDA election as separate taxable dividend"),
-            ov("deeming", "83(2)(a)", "is deemed for the purposes of this Act to be the amount of a separate dividend that became payable at the particular time;", "splits valid capital dividend portion into separate dividend"),
-            ov("deeming", "83(2)(a)", "deemed to be the amount of a separate dividend that became payable immediately after the particular time;", "paragraph (b) separate dividend deeming for re-election of identified excess"),
-            ov("deeming", "89(1)", "is deemed to be a separate taxable dividend that became payable at the particular time;", "recharacterizes remaining excess as separate taxable dividend"),
-            ov("deeming", "82(1)(a)", "is deemed (i) not to have received any portion of the original dividend, and (ii) to have received,", "paragraph (d) shareholder pro-rata receipt deeming"),
-            ov("deeming", "212(2)", "the separate dividend is deemed to be paid on the day that the election in respect of this subsection is made.", "paragraph (d) Part XIII deemed payment day"),
+            ov("deeming", "amount of a separate dividend", "is deemed for the purposes of this Act to be the amount of a separate dividend that became payable at the particular time;", "paragraph (a) treats the valid capital dividend or capital gains dividend portion as a separate dividend"),
+            ov("deeming", "amount of a separate dividend", "deemed to be the amount of a separate dividend that became payable immediately after the particular time;", "paragraph (b) treats an identified excess portion as a separate dividend for election purposes and, conditionally, all purposes"),
+            ov("deeming", "separate taxable dividend", "is deemed to be a separate taxable dividend that became payable at the particular time;", "paragraph (c) treats the excess not deemed under paragraph (b) as a taxable dividend"),
+            ov("deeming", "person who held issued shares of the class", "is deemed (i) not to have received any portion of the original dividend,", "paragraph (d)(i) deems the relevant share holder not to receive the original dividend"),
+            ov("deeming", "proportion of each separate dividend", "and (ii) to have received,", "paragraph (d)(ii) allocates each separate dividend to the relevant share holder based on the class shares held at the particular time"),
+            ov("deeming", "Part XIII payment date of each separate dividend", "the separate dividend is deemed to be paid on the day that the election in respect of this subsection is made.", "paragraph (d), for Part XIII, deems each separate dividend paid on the election day"),
         ],
         amounts=[("partIIIElectionWindowDays", 90, 1)],
         defLinks=["DIV-248-DIVIDEND", "DIV-248-CORPORATION", "DIV-248-PRESCRIBED", "DIV-248-ASSESSMENT", "DIV-248-CAP-DIV", "DIV-89-1-TAXABLE-DIV", "DIV-248-PERSON", "DIV-248-SHARE"],
@@ -1733,7 +1737,7 @@ DATA += [
     ),
     rule(
         "DIV-112-2.4", "112", "112(2.4)", "prohibition", "particular corporation computing taxable income in respect of dividend on non-exempt share",
-        "No deduction may be made under subsection 112(1), (2) or 138(6) in computing the taxable income of a particular corporation in respect of a dividend on a non-exempt subject share where (a) any person or partnership was obligated (absolutely or contingently) under an undertaking under which an investor is entitled (immediately or in the future) to receive or obtain any amount or benefit for the purpose of reducing the impact (in whole or in part) of any loss that an investor may sustain by virtue of the ownership, holding or disposition of the subject share and any property is used (in whole or in part, directly or indirectly in any manner whatever) to secure the undertaking, or (b) the consideration for the subject share, or any other property received directly or indirectly by an issuer from an investor (or substituted property), is or includes (i) an investor obligation to make payments required to be included, in whole or in part, in computing the income of the issuer (other than an obligation of a corporation that, immediately before the subject share was issued, would be related to the corporation that issued the subject share if this Act were read without reference to paragraph 251(5)(b)) or (ii) a right to receive payments required to be included, in whole or in part, in computing the income of the issuer, held on condition that the right or property substituted therefor may revert or pass to an investor or a person or partnership to be determined by an investor, where that obligation or right was acquired by the issuer as part of a transaction or series including the issuance or acquisition of the subject share (or a share substituted therefor).",
+        "No deduction may be made under subsection 112(1), (2) or 138(6) in computing the taxable income of a particular corporation in respect of a dividend received on a non-exempt share (the subject share) of the capital stock of another corporation where (a) any person or partnership was obligated (absolutely or contingently) to effect an undertaking, including a guarantee, covenant or agreement to purchase or repurchase the subject share, under which an investor is entitled (immediately or in the future) to receive or obtain any amount or benefit for the purpose of reducing the impact (in whole or in part) of any loss that an investor may sustain by virtue of the ownership, holding or disposition of the subject share and any property is used (in whole or in part, directly or indirectly in any manner whatever) to secure the undertaking, or (b) the consideration for which the subject share was issued, or any other property received directly or indirectly by an issuer from an investor (or property substituted therefor), is or includes (i) an investor obligation to make payments required to be included, in whole or in part, in computing the income of the issuer (other than an obligation of a corporation that, immediately before the subject share was issued, would be related to the corporation that issued the subject share if this Act were read without reference to paragraph 251(5)(b)) or (ii) a right to receive payments required to be included, in whole or in part, in computing the income of the issuer, held on condition that the right or property substituted therefor may revert or pass to an investor or a person or partnership to be determined by an investor, where that obligation or right was acquired by the issuer as part of a transaction or event or a series of transactions or events including the issuance or acquisition of the subject share (or a share for which the subject share was substituted).",
         "No deduction may be made under subsection 112(1) or 112(2) or subsection 138(6) in computing the taxable income of a particular corporation in respect of a dividend received on a share (in this subsection referred to as the “subject share”), other than an exempt share, of the capital stock of another corporation where",
         conditions=[
             "para (a) covers only loss-impact reduction (not earnings assurance) and applies where ANY person or partnership is obligated",
@@ -1762,7 +1766,7 @@ DATA += [
     ),
     rule(
         "DIV-112-2.6-EXEMPT", "112", "112(2.6)", "definition", "the Act",
-        "For subsections 112(2.6) and 112(2.4), 'exempt share' means (a) a prescribed share, (b) a share issued before 5:00 p.m. EST November 27, 1986 (other than issuer-held or pre-committed subscription shares), or (c) a financial-difficulty share in paragraph (e) of 'term preferred share' during its applicable period.",
+        "For subsections 112(2.6) and 112(2.4), 'exempt share' means (a) a prescribed share, (b) a share of the capital stock of a corporation issued before 5:00 p.m. EST November 27, 1986, other than a share held at that time (i) by the issuer or (ii) by any person or partnership where the issuer may become entitled to receive any amount after that time by way of subscription proceeds or contribution of capital with respect to that share pursuant to an agreement made before that time, or (c) a financial-difficulty share in paragraph (e) of 'term preferred share' during its applicable period.",
         "exempt share means (a) a prescribed share,",
         defLinks=["DIV-248-PRESCRIBED", "DIV-248-SHARE", "DIV-248-CORPORATION", "DIV-112-2.6-ISSUER", "DIV-248-PERSON", "DIV-248-DIVIDEND"],
     ),
@@ -1901,11 +1905,12 @@ DATA += [
     ),
     rule(
         "DIV-112-3.2", "112", "112(3.2)", "definition", "trust (other than a mutual fund trust)",
-        "Subject to subsections 112(5.5) and (5.6), a trust's loss on disposing of a capital property share is reduced by (a) the amount, if any, by which non-excluded s. 83(2) capital dividends (capped at loss minus qualifying taxable dividends, where subclause (a)(ii)(C)(II) requires strictly less than 5% aggregate ownership) exceed, if the trust is an individual's graduated rate estate, the share was acquired as a consequence of the individual's death, and the disposition occurs during the trust's first 3 taxation years, 1/2 of the lesser of the loss and the individual's capital gain on death, plus (b) taxable dividends or LICDs designated under s. 104(19)/(20) to a corporate, partnership or trust beneficiary.",
+        "Subject to subsections 112(5.5) and (5.6), the loss of a trust (other than a mutual fund trust) on disposing of a capital property share is reduced by (a) the amount, if any, by which non-excluded s. 83(2) capital dividends (capped at the loss determined without reference to s. 112(3.2) minus taxable dividends on the share (A) received by the trust, (B) designated under s. 104(19) to a non-trust individual beneficiary, or (C) qualified dividends designated under s. 104(19) to a corporate, partnership or trust beneficiary where the trust establishes that (I) it owned the share throughout the 365-day period ending immediately before the disposition and (II) the dividend was received while the trust, the beneficiary and persons not dealing at arm's length with the beneficiary owned in total less than 5% of the issued shares of any class of the payer corporation) exceed, if the trust is an individual's graduated rate estate, the share was acquired as a consequence of the individual's death, and the disposition occurs during the trust's first 3 taxation years, 1/2 of the lesser of the loss and the individual's capital gain on death, plus (b) taxable dividends designated under s. 104(19) and life insurance capital dividends designated under s. 104(20) to a corporate, partnership or trust beneficiary.",
         "the amount of any loss of a trust (other than a mutual fund trust) from the disposition of a share of the capital stock of a corporation that is capital property of the trust is deemed to be the amount of the loss determined without reference to this subsection minus the total of",
         conditions=[
+            "applies to a trust (other than a mutual fund trust) disposing of a share that is capital property of the trust",
             "GRE 50% cushion requires three cumulative conditions: (1) graduated rate estate, (2) share acquired as a consequence of the individual's death, and (3) disposition during the trust's first 3 taxation years",
-            "subclause (a)(ii)(C)(II) ownership test is STRICT ('less than 5%' / 'moins de 5 %'), unlike 'not more than 5%' in s. 112(3.01)/(3.31)",
+            "clause (a)(ii)(C) qualified-dividend carve-out requires BOTH cumulative tests established by the trust: (I) share owned throughout the 365-day period ending immediately before the disposition AND (II) strict aggregate ownership ('less than 5%' / 'moins de 5 %', unlike 'not more than 5%' in s. 112(3.01)/(3.31)) by the trust, the beneficiary, and persons not dealing at arm's length with the beneficiary",
         ],
         overrides=[
             ov("subjectTo", "112(5.5)", "Subject to subsections 112(5.5) and 112(5.6),", "disapplied for MTM shares / s. 112(5.2)"),
@@ -1917,10 +1922,11 @@ DATA += [
     ),
     rule(
         "DIV-112-3.3", "112", "112(3.3)", "definition", "trust after s. 104(4) deemed disposition",
-        "Notwithstanding subsection 112(3.2), where a trust acquired a share under s. 104(4) (21-year or spousal/alter-ego deemed disposition), its loss on a subsequent disposition is reduced using post-s. 104(4) dividends only, by the amount, if any, by which capped capital dividends (where subclause (a)(ii)(C)(II) requires strictly less than 5% aggregate ownership) exceed 1/2 of the lesser of the loss and the trust's s. 104(4) capital gain, plus s. 104(19) taxable dividends designated to corporate, partnership or trust beneficiaries.",
+        "Notwithstanding subsection 112(3.2), where a trust acquired a share under s. 104(4) (21-year or spousal/alter-ego deemed disposition), its loss on a subsequent disposition is reduced using dividends received on the share after that time only, by (a) the amount, if any, by which non-excluded s. 83(2) capital dividends received after that time (capped at the loss determined without reference to ss. 112(3.2) and (3.3) minus post-s. 104(4) taxable dividends (A) received by the trust, (B) designated under s. 104(19) to a non-trust individual beneficiary, or (C) qualified dividends designated under s. 104(19) to a corporate, partnership or trust beneficiary where the trust establishes that (I) it owned the share throughout the 365-day period ending immediately before the disposition and (II) the dividend was received when the trust, the beneficiary and persons not dealing at arm's length with the beneficiary owned in total less than 5% of the issued shares of any class of the payer corporation) exceed 1/2 of the lesser of the loss and the trust's s. 104(4) capital gain, plus (b) taxable dividends received after that time and designated under s. 104(19) to corporate, partnership or trust beneficiaries.",
         "Notwithstanding subsection 112(3.2), where a trust has at any time acquired a share of the capital stock of a corporation because of subsection 104(4), the amount of any loss of the trust from a disposition after that time is deemed to be the amount of the loss determined without reference to subsection 112(3.2) and this subsection minus the total of",
         conditions=[
-            "subclause (a)(ii)(C)(II) ownership test is STRICT ('less than 5%' / 'moins de 5 %'), distinct from 'not more than 5%' in s. 112(3.31)",
+            "applies only to dividends received on the share after the time the trust acquired it under s. 104(4)",
+            "clause (a)(ii)(C) qualified-dividend carve-out requires BOTH cumulative tests established by the trust: (I) share owned throughout the 365-day period ending immediately before the disposition AND (II) strict aggregate ownership ('less than 5%' / 'moins de 5 %', distinct from 'not more than 5%' in s. 112(3.31)) by the trust, the beneficiary, and persons not dealing at arm's length with the beneficiary",
         ],
         overrides=[
             ov("notwithstanding", "112(3.2)", "Notwithstanding subsection 112(3.2),", "replaces s. 112(3.2) for shares deemed reacquired under s. 104(4)"),
@@ -2077,6 +2083,9 @@ DATA += [
             "(a) disposition of the share is an actual disposition",
             "(b) taxpayer did not hold the share throughout the 365-day period ending immediately before the disposition",
             "(c) share was a mark-to-market property of the taxpayer for a taxation year beginning after October 1994 in which the taxpayer was a financial institution",
+        ],
+        overrides=[
+            ov("subjectTo", "112(5.2)", "Subsection 112(5.2) applies to the disposition of a share by a taxpayer in a taxation year", "triggers s. 112(5.2) MTM proceeds adjustment on <365-day actual dispositions"),
         ],
         amounts=[("holdingPeriodDays", 365, 1)],
         defLinks=["DIV-248-SHARE", "DIV-248-TAXPAYER", "DIV-112-6C"],
@@ -2487,11 +2496,12 @@ DATA += [
     ),
     rule(
         "DIV-129-4-ERDTOH", "129", "129(4)", "definition", "the Act",
-        "In section 129, 'eligible refundable dividend tax on hand' of a corporation at the end of a taxation year means the amount, if any, by which the total of (a) Part IV taxes payable for the year on (i) eligible dividends from non-connected corporations (within s. 186(4), on the assumption that the other corporation is at that time a payer corporation), (ii) taxable dividends from connected corporations that caused a dividend refund from the payer's ERDTOH, and (iii) post-2018 eligible dividends from connected corporations that caused a dividend refund from the payer's RDTOH at the end of its first taxation year ending after 2018 and are not otherwise included in ERDTOH, plus (b) prior-year-end ERDTOH (if private at prior year-end) exceeds (c) prior-year dividend refunds from ERDTOH under s. 129(1)(a)(i) and (1)(a)(ii)(B).",
+        "In section 129, 'eligible refundable dividend tax on hand' of a particular corporation at the end of a taxation year means the amount, if any, by which the total of (a) Part IV taxes payable for the year in respect of (i) eligible dividends received in the year from non-connected corporations (within s. 186(4), on the assumption that the other corporation is at that time a payer corporation), (ii) taxable dividends received in the year from connected corporations to the extent that such dividends caused a dividend refund to those corporations from their ERDTOH, and (iii) eligible dividends received by the particular corporation in a taxation year that began after 2018 from connected payer corporations to the extent that such dividends caused a dividend refund from the payer's RDTOH at the end of its first taxation year ending after 2018 and are not otherwise included in determining the particular corporation's ERDTOH, plus (b) prior-year-end ERDTOH (if private at prior year-end) exceeds (c) prior-year dividend refunds from ERDTOH under s. 129(1)(a)(i) and (1)(a)(ii)(B).",
         "eligible refundable dividend tax on hand , of a particular corporation at the end of a taxation year, means the amount, if any, by which the total of",
         conditions=[
             "partIvErtdohTaxes = paragraph (a) total (subject to s. 129(4.2) loss allocation when s. 129(4.1) applies)",
             "prevErtdoh = 0 unless the corporation was a private corporation at the end of its preceding taxation year",
+            "subparagraphs (a)(ii) and (a)(iii) apply proportionally 'to the extent that' ('dans la mesure où') the dividend caused a dividend refund from the payer's ERDTOH or transitional RDTOH; subparagraph (a)(iii) requires receipt in a taxation year of the particular corporation that began after 2018",
         ],
         overrides=[
             ov("exception", "186(4)", "on the assumption that the other corporation is at that time a payer corporation", "counterfactual assumption applying s. 186(4) connectedness test in paragraph (a)(i)"),
@@ -2653,6 +2663,11 @@ DATA += [
         "DIV-129-5.1", "129", "129(5.1)", "applicationGate", "the Act",
         "Subsection 129(5) applies with necessary modifications for paragraph 87(2)(aa) to a predecessor corporation with RDTOH at the end of its pre-amalgamation taxation year where the amalgamated corporation's first year is subject to the ERDTOH regime.",
         "Subsection (5) applies with such modifications as are necessary for the purpose of applying paragraph 87(2)(aa) in respect of a corporation if",
+        overrides=[
+            ov("subjectTo", "129(5)(a)(i)", "Subsection (5) applies with such modifications as are necessary for the purpose of applying paragraph 87(2)(aa)", "extends s. 129(5) transitional ERDTOH/NERDTOH split rules (129(5)(a)(i), (a)(ii), and (b)) to amalgamations for para 87(2)(aa)"),
+            ov("subjectTo", "129(5)(a)(ii)", "Subsection (5) applies with such modifications as are necessary for the purpose of applying paragraph 87(2)(aa)", ""),
+            ov("subjectTo", "129(5)(b)", "Subsection (5) applies with such modifications as are necessary for the purpose of applying paragraph 87(2)(aa)", ""),
+        ],
         conditions=[
             "applies for the purpose of applying paragraph 87(2)(aa) in respect of a corporation",
             "(a) corporation is a predecessor corporation (within subsection 87(1)) in respect of an amalgamation (within subsection 87(1))",
@@ -2791,8 +2806,12 @@ DATA += [
     ),
     rule(
         "DIV-186-6", "186", "186(6)", "definition", "the Act",
-        "For Part IV: (a) taxable dividends received by a partnership in a fiscal period are deemed received by each member to the extent of its share in its taxation year in which the fiscal period ends; and (b) each member is deemed to own shares of each class held by the partnership in proportion to its share of dividends received by the partnership on those shares in that fiscal period.",
+        "For Part IV: (a) all amounts received in a fiscal period by a partnership as, on account or in lieu of payment of, or in satisfaction of, taxable dividends are deemed received by each member to the extent of that member's share thereof in the member's fiscal period or taxation year in which the partnership's fiscal period ends; and (b) each member is deemed to own at any time that proportion of the number of the shares of each class of the capital stock of a corporation that are property of the partnership at that time that the member's share of all dividends received on those shares by the partnership in its fiscal period that includes that time is of the total of all those dividends.",
         "all amounts received in a fiscal period by a partnership as, on account or in lieu of payment of, or in satisfaction of, taxable dividends shall be deemed to have been received by each member of the partnership",
+        conditions=[
+            "paragraph (a) deeming covers all amounts received as, on account or in lieu of payment of, or in satisfaction of, taxable dividends and applies in the member's fiscal period or taxation year in which the partnership's fiscal period ends (preserving tiered partnerships)",
+            "paragraph (b) deemed ownership applies at any time to the proportion of the number of shares of each class held by the partnership at that time based on dividends received in its fiscal period that includes that time",
+        ],
         overrides=[
             ov("deeming", "186(1)", "shall be deemed to have been received by each member of the partnership", "looks through partnerships for Part IV dividend receipt"),
             ov("deeming", "186(4)", "each member of a partnership shall be deemed to own at any time that proportion of the number of the shares of each class", "looks through partnerships for >10% connected-corporation ownership test"),
@@ -2878,7 +2897,6 @@ COMBOS = [
     ("DIV-83-2.3", "83(2.1)", "exception"),
     ("DIV-83-2.4", "83(2.1)", "exception"),
     ("DIV-83-3.1B", "83(3)", "exception"),
-    ("DIV-184-3", "184(2)", "exception"),
     ("DIV-184-4", "184(3)", "exception"),
     ("DIV-184-5", "184(4)", "exception"),
     ("DIV-184-5", "184(3)", "exception"),
@@ -2902,6 +2920,7 @@ COMBOS = [
     ("DIV-112-3.01", "112(3)(b)", "exception"),
     ("DIV-112-3.3", "112(3.2)", "notwithstanding"),
     ("DIV-112-5", "112(5.2)", "subjectTo"),
+    ("DIV-112-5.1", "112(5.2)", "subjectTo"),
     ("DIV-112-5.2", "112(5.3)", "subjectTo"),
     ("DIV-112-5.3", "112(5.2)", "exception"),
     ("DIV-112-5.5", "112(3)(a)", "exception"),
@@ -2920,6 +2939,9 @@ COMBOS = [
     ("DIV-112-9", "112(8)", "exception"),
     ("DIV-129-1.1", "129(1)(a)", "exception"),
     ("DIV-129-2", "129(1)(a)", "exception"),
+    ("DIV-129-5.1", "129(5)(a)(i)", "subjectTo"),
+    ("DIV-129-5.1", "129(5)(a)(ii)", "subjectTo"),
+    ("DIV-129-5.1", "129(5)(b)", "subjectTo"),
     ("DIV-129-4-FII", "129(4)", "exception"),
     ("DIV-129-6A", "129(4)", "exception"),
     ("DIV-129-7", "89(1)", "exception"),
@@ -3175,6 +3197,7 @@ ITA_DIV_COND = {
     'DIV-89-1-CDA': ('fact', 'corporationIsPrivateCorpPost1971Period'),
     'DIV-89-1-EEDD-A': ('and', ('not', ('fact', 'paraCAntiAvoidanceApplies')), ('fact', 'isCcpcOrDepositInsuranceCorp')),
     'DIV-89-1-EEDD-B': ('and', ('not', ('fact', 'paraCAntiAvoidanceApplies')), ('not', ('fact', 'isCcpcOrDepositInsuranceCorp'))),
+    'DIV-89-1-EEDD-C': ('fact', 'paraCAntiAvoidanceApplies'),
     'DIV-89-1-GRIP': ('and', ('fact', 'isTaxableCanadianCorp'), ('fact', 'isCcpcOrDepositInsuranceCorp')),
     'DIV-89-1-LRIP': ('and', ('fact', 'isResidentInCanada'), ('not', ('fact', 'isCcpcOrDepositInsuranceCorp'))),
     'DIV-89-4': ('and', ('fact', 'isCcpcOrDepositInsuranceCorp'), ('fact', 'wasNonCcpcNonDicResidentInPrecedingYear')),
@@ -3219,6 +3242,7 @@ ITA_DIV_COND = {
     'DIV-129-4.2': ('fact', 'allThreeS129_4_1ConditionsMet'),
     'DIV-186-1': ('fact', 'isPrivateOrSubjectCorpInYear'),
     'DIV-186-1.1': ('fact', 'partIV1TaxPayableOnAssessableDividend'),
+    'DIV-186-6': ('fact', 'taxpayerIsPartnership'),
     'DIV-89-1.1': ('and', ('and', ('dateGt', 19770331), ('fact', 'previouslyNonResidentControlledPrivateCorpInAnyManner')), ('and', ('fact', 'becomesCcpcAtParticularTime'), ('not', ('fact', 'becameCcpcByShareholderResidenceChange')))),
     'DIV-89-1.2': ('and', ('dateGt', 19871126), ('fact', 'ceasesToBePartITaxExempt')),
     'DIV-89-9A': ('and', ('and', ('and', ('fact', 'isResidentInCanada'), ('not', ('fact', 'isCcpcOrDepositInsuranceCorp'))), ('fact', 'formedByAmalgamationWithTaxableCanadianCorp')), ('fact', 'predecessorWasNonCcpcNonDicInPreAmalgamationYear')),
@@ -3310,6 +3334,8 @@ ITA_DIV_COND_THEOREMS = [
     ('cond_div_89_1_eedd_b_pos_1', 'evalRuleItaDivCond rule_DIV_89_1_EEDD_B {} = true'),
     ('cond_div_89_1_eedd_b_neg_1', 'evalRuleItaDivCond rule_DIV_89_1_EEDD_B { facts := [.isCcpcOrDepositInsuranceCorp] } = false'),
     ('cond_div_89_1_eedd_b_neg_2', 'evalRuleItaDivCond rule_DIV_89_1_EEDD_B { facts := [.paraCAntiAvoidanceApplies] } = false'),
+    ('cond_div_89_1_eedd_c_pos_1', 'evalRuleItaDivCond rule_DIV_89_1_EEDD_C { facts := [.paraCAntiAvoidanceApplies] } = true'),
+    ('cond_div_89_1_eedd_c_neg_1', 'evalRuleItaDivCond rule_DIV_89_1_EEDD_C {} = false'),
     ('cond_div_89_1_grip_pos_1', 'evalRuleItaDivCond rule_DIV_89_1_GRIP { facts := [.isCcpcOrDepositInsuranceCorp, .isTaxableCanadianCorp] } = true'),
     ('cond_div_89_1_grip_neg_1', 'evalRuleItaDivCond rule_DIV_89_1_GRIP { facts := [.isCcpcOrDepositInsuranceCorp] } = false'),
     ('cond_div_89_1_grip_neg_2', 'evalRuleItaDivCond rule_DIV_89_1_GRIP { facts := [.isTaxableCanadianCorp] } = false'),
@@ -3448,6 +3474,8 @@ ITA_DIV_COND_THEOREMS = [
     ('cond_div_129_4_2_neg_1', 'evalRuleItaDivCond rule_DIV_129_4_2 {} = false'),
     ('cond_div_186_1_pos_1', 'evalRuleItaDivCond rule_DIV_186_1 { facts := [.isPrivateOrSubjectCorpInYear] } = true'),
     ('cond_div_186_1_neg_1', 'evalRuleItaDivCond rule_DIV_186_1 {} = false'),
+    ('cond_div_186_6_pos_1', 'evalRuleItaDivCond rule_DIV_186_6 { facts := [.taxpayerIsPartnership] } = true'),
+    ('cond_div_186_6_neg_1', 'evalRuleItaDivCond rule_DIV_186_6 {} = false'),
     ('cond_div_186_1_1_pos_1', 'evalRuleItaDivCond rule_DIV_186_1_1 { facts := [.partIV1TaxPayableOnAssessableDividend] } = true'),
     ('cond_div_186_1_1_neg_1', 'evalRuleItaDivCond rule_DIV_186_1_1 {} = false'),
     ('cond_div_89_1_1_pos_1', 'evalRuleItaDivCond rule_DIV_89_1_1 { facts := [.previouslyNonResidentControlledPrivateCorpInAnyManner, .becomesCcpcAtParticularTime], dateYmd := 19770401 } = true'),

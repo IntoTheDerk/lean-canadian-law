@@ -4,9 +4,11 @@ import json
 import os
 from pathlib import Path
 import re
+import runpy
 import subprocess
 import tempfile
 
+MEANING = runpy.run_path(str(Path(__file__).with_name("meaning_model.py")))
 REPO = "richardsondx/lean-canadian-law"
 OWNER = REPO.split("/")[0]
 CAT = "docs/error-patterns.md"
@@ -272,6 +274,8 @@ def current(n, head, base):
 def reconcile(p, base, apply, output):
     n, head = p["number"], p["head"]["sha"]
     require(p.get("state", "open") == "open" and p["base"]["ref"] == "main" and SHA.fullmatch(head), "unexpected target")
+    if MEANING["is_meaning"](p):
+        return MEANING["route"](p)
     tree, paths, repair = candidate(base, head)
     if repair:
         require(tree != git("rev-parse", base + "^{tree}").strip(), "empty repair")

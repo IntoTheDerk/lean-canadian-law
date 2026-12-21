@@ -1,0 +1,428 @@
+{
+  "block": "cc-sexual-offences",
+  "act": "Criminal Code (C-46)",
+  "layer": "adversarial",
+  "layerNote": "Layer 5 adversarial re-reading; isolated same-runner fallback adjudication where gpt-6.2-sol was unavailable",
+  "who": "lawyer agent, adversarial re-reading (OpenAI Codex, GPT-6 Luna)",
+  "model": "OpenAI Codex GPT-6 Luna",
+  "date": "2026-12-15",
+  "sourceVersion": "Criminal Code (C-46), EN and FR; Justice Canada laws-lois-xml snapshot 37bd482b1bbcff2da542853f6b14c7cf5b6f836f; lims:pit-date 2026-07-18; lims:current-date 2026-07-21; EN src-data/laws-lois-xml/eng/acts/C-46.xml SHA-256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518; FR src-data/laws-lois-xml/fra/lois/C-46.xml SHA-256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679",
+  "statementHash": "stmt-fc509f1b",
+  "packet": "verifications/cc-sexual-offences/openai-codex-gpt-6-luna-2026-12-15-packet.json",
+  "scope": "Adversarial pattern sweep across all 30 rules and full EN/FR text of ss. 271–275; eight fields judged on eleven pattern-sensitive rules (88 field slots). The other nineteen rules were inspected for applicable error patterns; no additional finding was identified. This is a Layer 5 pass, not a full fresh field-by-field second reading of all 30 rules.",
+  "applicability": {
+    "target": "Current statutory text represented by this consolidation, through 2026-07-21; no case-specific offence date was supplied.",
+    "sectionInForceEvidence": "XML LIMS in-force starts: s. 271 2015-07-17 (paragraph (b) amended 2026-07-18); s. 272 2015-07-17; s. 273 2012-08-09; ss. 273.1 and 273.2 2018-12-13; s. 273.3 2015-07-17; ss. 274 and 275 2019-06-21. EN and FR agree. Section 271 historical note records 2026, c. 19, s. 29; official amendment text changes paragraph (b) from 18 months to two years less a day, effective in the pinned consolidation.",
+    "interval": "Current text at the source cutoff only; effective dates for later versions are not asserted."
+  },
+  "summary": {
+    "rulesReviewedForPatternApplicability": 30,
+    "rulesJudgedFieldByField": 11,
+    "fieldsJudged": 88,
+    "ok": 76,
+    "wrong": 4,
+    "missing": 8,
+    "contestable": 0,
+    "anchorFailures": 0,
+    "bilingual": {
+      "agree": 9,
+      "divergeSharedMeaning": 2,
+      "divergeEscalate": 0
+    },
+    "gapCalls": 3,
+    "escalations": 5
+  },
+  "patternSweep": {
+    "library": "docs/error-patterns.md, all pattern headings reviewed against the block",
+    "triggered": [
+      {"pattern": 30, "rules": ["CC-272-4", "CC-273-4", "CC-273.1-1.1"], "finding": "Conditional non-definition rules leave scope or timing out of conditions."},
+      {"pattern": 32, "rules": ["CC-272-4", "CC-273-4", "CC-273.1-1", "CC-273.1-1.1", "CC-273.1-1.2", "CC-275"], "finding": "Attached scope and temporal conditions appear in statement but are absent from structured conditions."},
+      {"pattern": 36, "rules": ["CC-273.1-2"], "finding": "Application gate expressly scoped to encoded subsection (1) lacks edge to it."},
+      {"pattern": 39, "rules": ["CC-274"], "finding": "Distinct statutory propositions and parties collapsed into one rule."},
+      {"pattern": 42, "rules": ["CC-273.1-1", "CC-273.1-1.2"], "finding": "Conditional definition/scope rules leave conditions empty."}
+    ],
+    "screenedNotTriggered": [
+      "Structural and reference-attribution patterns 1–12: no structural-list or reference-generation change is under review.",
+      "Typed-formula patterns 16, 20–22, 29, 34, 37 and 53: the block has no typed formulas.",
+      "Pattern 24: the bilingual ten-year divergence has a shared narrower meaning; it is not a disjoint-category divergence.",
+      "Penalty actor pattern 46: penalty actors identify the person liable, not the sentencing court.",
+      "Other specialized patterns were compared with the 30 rule records and their EN/FR provisions; no additional applicable instance was identified."
+    ]
+  },
+  "mechanical": {
+    "anchorCheck": {
+      "command": "Normalized quoted-anchor substring check against both Criminal Code XML files",
+      "exit": 0,
+      "output": "All cited EN and FR text anchors are present in the respective official XML"
+    },
+    "checker": {
+      "command": "python3 tools/rules_cc-sexual-offences.py",
+      "exit": 0,
+      "output": "C-46 cc-sexual-offences: 30 rules (4 definitions), 4 override edges (1 resolved inside the block, 3 marked unencoded), 21 defLinks, 1 combination theorems; all quote, override-words and section checks pass"
+    },
+    "golden": {
+      "command": "python3 tools/check_golden.py --committed-only",
+      "exit": 0,
+      "output": "GOLDEN CHECK PASSED (committed-only): every committed-file golden expectation reproduced"
+    },
+    "counts": {
+      "command": "python3 tools/check_counts.py",
+      "exit": 0,
+      "output": "COUNTS CHECK PASSED: counts.json agrees with every recountable CSV"
+    },
+    "accounting": {
+      "command": "python3 tools/accounting.py --rules results/cc-sexual-offences-rules.json --xml src-data/laws-lois-xml/eng/acts/C-46.xml",
+      "exit": 1,
+      "output": "30 rules, 1 unaccounted item: CC-274 trigger ‘in the absence of’ is not covered by an override edge. Adjudicated false positive: the phrase is part of the statutory jury-instruction prohibition; it is not an override, and CC-274 has no override edge."
+    },
+    "comparators": {
+      "command": "python3 tools/comparators.py --rules results/cc-sexual-offences-rules.json --xml-en src-data/laws-lois-xml/eng/acts/C-46.xml --xml-fr src-data/laws-lois-xml/fra/lois/C-46.xml",
+      "exit": 0,
+      "output": "comparator accounting: 0 formula rules, 0 unaccounted items; not applicable because all formulas are prose"
+    },
+    "boundary": {
+      "status": "not-applicable",
+      "reason": "The block has no typed formulas."
+    },
+    "fullBuild": {
+      "command": "$LEANLAWBAR_LAKE_SHIM build CaLaw",
+      "status": "passed",
+      "output": "Build completed successfully (150 jobs). Existing deprecation and linter warnings were reported; no build errors."
+    },
+    "targetedSlice": {
+      "command": "$LEANLAWBAR_LAKE_SHIM env lean CaLaw/Rules/CcSexualOffences.lean",
+      "exit": 0,
+      "output": "Exited cleanly with no output."
+    },
+    "sorryScan": {
+      "command": "grep -R -n -E '\\b(sorry|native_decide)\\b' CaLaw Rules",
+      "exit": 0,
+      "output": "No matches"
+    }
+  },
+  "verdicts": [
+    {
+      "rule": "CC-272-3",
+      "fields": {
+        "kind": {"verdict": "ok"},
+        "actor": {"verdict": "ok"},
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The statement preserves an unresolved ten-year boundary, but the bilingual common meaning supplies the narrower exclusion threshold: only convictions more than ten years earlier are disregarded. The present statement therefore withholds a conclusion the paired text supports.",
+          "anchor": "EN: ‘if 10 years have elapsed’; FR: ‘précédant de plus de dix ans’"
+        },
+        "conditions": {"verdict": "ok"},
+        "amounts": {"verdict": "ok"},
+        "formula": {"verdict": "ok"},
+        "overrides": {"verdict": "ok"},
+        "defLinks": {"verdict": "ok"}
+      },
+      "bilingual": {
+        "status": "divergeSharedMeaning",
+        "note": "At exactly ten years EN can include the completed tenth year, while FR requires more than ten years. The shared narrower exclusion is >10 years; an earlier conviction exactly ten years before is still taken into account, excluding custody time.",
+        "englishAnchor": "an earlier offence shall not be taken into account if 10 years have elapsed",
+        "frenchAnchor": "il n’est pas tenu compte des condamnations précédant de plus de dix ans"
+      }
+    },
+    {
+      "rule": "CC-273-3",
+      "fields": {
+        "kind": {"verdict": "ok"},
+        "actor": {"verdict": "ok"},
+        "statement": {
+          "verdict": "wrong",
+          "reason": "As in s. 272(3), the statement leaves the boundary unresolved even though the French threshold gives the narrower common meaning. At exactly ten years, the exclusion does not apply under that shared meaning.",
+          "anchor": "EN: ‘if 10 years have elapsed’; FR: ‘précédant de plus de dix ans’"
+        },
+        "conditions": {"verdict": "ok"},
+        "amounts": {"verdict": "ok"},
+        "formula": {"verdict": "ok"},
+        "overrides": {"verdict": "ok"},
+        "defLinks": {"verdict": "ok"}
+      },
+      "bilingual": {
+        "status": "divergeSharedMeaning",
+        "note": "The parallel French version expressly says more than ten years. Read with the English wording, the exclusion is limited to >10 years; time in custody remains excluded from the calculation in both texts.",
+        "englishAnchor": "not taking into account any time in custody",
+        "frenchAnchor": "compte non tenu du temps passé sous garde"
+      }
+    },
+    {
+      "rule": "CC-272-4",
+      "fields": {
+        "kind": {"verdict": "ok"},
+        "actor": {"verdict": "ok"},
+        "statement": {"verdict": "ok"},
+        "conditions": {
+          "verdict": "missing",
+          "reason": "The duty is limited to applying subsection (3), but the structured conditions list is empty. The statement's paraphrase does not populate the separate scope field.",
+          "anchor": "EN: ‘For the purposes of subsection (3)’; FR: ‘Pour l’application du paragraphe (3)’"
+        },
+        "amounts": {"verdict": "ok"},
+        "formula": {"verdict": "ok"},
+        "overrides": {"verdict": "ok"},
+        "defLinks": {"verdict": "ok"}
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions limit the rule to applying subsection (3), and both restrict the inquiry to conviction order.",
+        "englishAnchor": "the only question to be considered is the sequence of convictions",
+        "frenchAnchor": "il est tenu compte de l’ordre des déclarations de culpabilité"
+      }
+    },
+    {
+      "rule": "CC-273-4",
+      "fields": {
+        "kind": {"verdict": "ok"},
+        "actor": {"verdict": "ok"},
+        "statement": {"verdict": "ok"},
+        "conditions": {
+          "verdict": "missing",
+          "reason": "As in subsection 272(4), the rule's operation is scoped to applying subsection (3), but that scope is absent from the structured conditions list.",
+          "anchor": "EN: ‘For the purposes of subsection (3)’; FR: ‘Pour l’application du paragraphe (3)’"
+        },
+        "amounts": {"verdict": "ok"},
+        "formula": {"verdict": "ok"},
+        "overrides": {"verdict": "ok"},
+        "defLinks": {"verdict": "ok"}
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions attach the sequence-only instruction to subsection (3).",
+        "englishAnchor": "no consideration shall be given to the sequence of commission of offences",
+        "frenchAnchor": "non de l’ordre de perpétration des infractions"
+      }
+    },
+    {
+      "rule": "CC-273.1-1",
+      "fields": {
+        "kind": {"verdict": "ok"},
+        "actor": {"verdict": "ok"},
+        "statement": {"verdict": "ok"},
+        "conditions": {
+          "verdict": "missing",
+          "reason": "The definition is limited to ss. 271–273, but its conditions field is empty. Subject-to edges capture the two exceptions; they do not carry the separate purpose scope into conditions.",
+          "anchor": "EN: ‘for the purposes of sections 271, 272 and 273’; FR: ‘pour l’application des articles 271, 272 et 273’"
+        },
+        "amounts": {"verdict": "ok"},
+        "formula": {"verdict": "ok"},
+        "overrides": {"verdict": "ok"},
+        "defLinks": {"verdict": "ok"}
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "Both texts define consent for the same three sections and subject the definition to the same two subsections.",
+        "englishAnchor": "Subject to subsection (2) and subsection 265(3)",
+        "frenchAnchor": "Sous réserve du paragraphe (2) et du paragraphe 265(3)"
+      }
+    },
+    {
+      "rule": "CC-273.1-1.1",
+      "fields": {
+        "kind": {"verdict": "ok"},
+        "actor": {"verdict": "ok"},
+        "statement": {"verdict": "ok"},
+        "conditions": {
+          "verdict": "missing",
+          "reason": "The rule attaches a temporal condition to consent, but the structured conditions list is empty. Repeating the timing in statement does not fill the conditions field.",
+          "anchor": "EN: ‘at the time the sexual activity in question takes place’; FR: ‘concomitant à l’activité sexuelle’"
+        },
+        "amounts": {"verdict": "ok"},
+        "formula": {"verdict": "ok"},
+        "overrides": {"verdict": "ok"},
+        "defLinks": {"verdict": "ok"}
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "The texts carry the same contemporaneous timing requirement.",
+        "englishAnchor": "Consent must be present at the time",
+        "frenchAnchor": "Le consentement doit être concomitant"
+      }
+    },
+    {
+      "rule": "CC-273.1-1.2",
+      "fields": {
+        "kind": {"verdict": "ok"},
+        "actor": {"verdict": "ok"},
+        "statement": {"verdict": "ok"},
+        "conditions": {
+          "verdict": "missing",
+          "reason": "The question-of-law rule is scoped to specified no-consent provisions, but that scope is absent from conditions. It appears in statement only.",
+          "anchor": "EN: ‘under subsection 265(3) or subsection (2) or (3)’; FR: ‘aux termes du paragraphe 265(3) ou des paragraphes (2) ou (3)’"
+        },
+        "amounts": {"verdict": "ok"},
+        "formula": {"verdict": "ok"},
+        "overrides": {"verdict": "ok"},
+        "defLinks": {"verdict": "ok"}
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "Both texts limit the question-of-law rule to the same identified no-consent provisions.",
+        "englishAnchor": "is a question of law",
+        "frenchAnchor": "est une question de droit"
+      }
+    },
+    {
+      "rule": "CC-273.1-2",
+      "fields": {
+        "kind": {"verdict": "ok"},
+        "actor": {"verdict": "ok"},
+        "statement": {"verdict": "ok"},
+        "conditions": {"verdict": "ok"},
+        "amounts": {"verdict": "ok"},
+        "formula": {"verdict": "ok"},
+        "overrides": {
+          "verdict": "missing",
+          "reason": "This application gate expressly limits its effect to subsection (1), but carries no edge to that encoded definition. The subjectTo edge on subsection (1) points the other way and does not record this gate relationship.",
+          "anchor": "EN: ‘For the purpose of subsection (1)’; FR: ‘Pour l’application du paragraphe (1)’"
+        },
+        "defLinks": {"verdict": "ok"}
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions identify subsection (1) as the scope and enumerate the same circumstances in which consent is absent.",
+        "englishAnchor": "no consent is obtained if",
+        "frenchAnchor": "il n’y a pas de consentement du plaignant dans les circonstances suivantes"
+      }
+    },
+    {
+      "rule": "CC-273.1-3",
+      "fields": {
+        "kind": {"verdict": "ok"},
+        "actor": {"verdict": "ok"},
+        "statement": {"verdict": "ok"},
+        "conditions": {"verdict": "ok"},
+        "amounts": {"verdict": "ok"},
+        "formula": {"verdict": "ok"},
+        "overrides": {
+          "verdict": "missing",
+          "reason": "This saving expressly prevents subsection (2) from being read as exhaustive, but the record has no edge to the provision whose limiting effect it disclaims. The rule-shape convention for a saving calls for an exception edge naming that preserved target.",
+          "anchor": "EN: ‘Nothing in subsection (2) shall be construed as limiting’; FR: ‘Le paragraphe (2) n’a pas pour effet de limiter’"
+        },
+        "defLinks": {"verdict": "ok"}
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions preserve circumstances beyond those enumerated in subsection (2).",
+        "englishAnchor": "circumstances in which no consent is obtained",
+        "frenchAnchor": "circonstances dans lesquelles il n’y a pas de consentement"
+      }
+    },
+    {
+      "rule": "CC-274",
+      "fields": {
+        "kind": {"verdict": "ok"},
+        "actor": {"verdict": "ok"},
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The rule combines two distinct propositions: corroboration is unnecessary for conviction, and the judge is prohibited from giving a particular jury instruction. Pattern 39 and the one-operative-statement rule require separate records; the current actor ‘the judge’ fits only the second proposition.",
+          "anchor": "EN: ‘no corroboration is required for a conviction and the judge shall not instruct the jury’; FR states the corroboration rule and then ‘Le juge ne peut dès lors informer le jury’"
+        },
+        "conditions": {"verdict": "ok"},
+        "amounts": {"verdict": "ok"},
+        "formula": {"verdict": "ok"},
+        "overrides": {"verdict": "ok"},
+        "defLinks": {"verdict": "ok"}
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "Both texts enact the same corroboration rule and jury-instruction prohibition in parallel clauses.",
+        "englishAnchor": "no corroboration is required for a conviction",
+        "frenchAnchor": "La corroboration n’est pas nécessaire pour déclarer coupable"
+      }
+    },
+    {
+      "rule": "CC-275",
+      "fields": {
+        "kind": {
+          "verdict": "wrong",
+          "reason": "A saving preserves a right, power, status or liability from another rule’s effect. This provision instead abolishes recent-complaint evidence rules for the listed offences; it does not preserve them.",
+          "anchor": "EN: ‘rules relating to evidence of recent complaint are hereby abrogated’; FR: ‘Les règles de preuve qui concernent la plainte spontanée sont abolies’"
+        },
+        "actor": {"verdict": "ok"},
+        "statement": {"verdict": "ok"},
+        "conditions": {
+          "verdict": "missing",
+          "reason": "The rule abrogates recent-complaint evidence only for the listed offences, but the structured conditions list is empty. The statement's offence list does not populate the separate scope field.",
+          "anchor": "EN: ‘with respect to offences under sections’; FR: ‘à l’égard des infractions prévues’"
+        },
+        "amounts": {"verdict": "ok"},
+        "formula": {"verdict": "ok"},
+        "overrides": {"verdict": "ok"},
+        "defLinks": {"verdict": "ok"}
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "The English and French both abrogate the recent-complaint evidence rules for the listed offences.",
+        "englishAnchor": "are hereby abrogated",
+        "frenchAnchor": "sont abolies"
+      }
+    }
+  ],
+  "gaps": [
+    {"what": "Separate rule for the first evidentiary proposition in s. 274", "where": "Criminal Code s. 274", "fieldsLimited": ["statement", "actor", "kind"]},
+    {"what": "Case law and constitutional enforceability of statutory minimum penalties", "where": "outside this statutory-text packet", "fieldsLimited": ["statement", "conditions", "amounts"]},
+    {"what": "External definitions and cross-Act firearm classifications referenced by the block", "where": "Criminal Code s. 2 and related firearms provisions outside this block", "fieldsLimited": ["conditions", "defLinks"]}
+  ],
+  "escalations": [
+    {
+      "question": "Does the ten-year threshold in ss. 272(3) and 273(3) exclude at exactly ten years?",
+      "readingA": {"position": "EN can exclude once ten years have elapsed, including exactly ten", "basis": "‘if 10 years have elapsed’"},
+      "readingB": {"position": "FR excludes only convictions more than ten years earlier", "basis": "‘précédant de plus de dix ans’"},
+      "adjudication": "The narrower shared meaning is >10 years, so exactly ten years does not trigger the exclusion. This was checked by an isolated same-runner fallback because gpt-6.2-sol was unavailable; the competing English reading remains recorded.",
+      "whatTurnsOnIt": "Whether the earlier conviction counts for the minimum-penalty subsequent-offence tier."
+    },
+    {
+      "question": "Does the combined s. 274 statement violate the one-operative-statement and pattern 39 requirements?",
+      "readingA": {"position": "The prior Kimi review marked the rule’s fields all okay", "basis": "PR #1130 independent bilingual review table records CC-274 ‘++++++++’ and no correction."},
+      "readingB": {"position": "The two clauses have distinct effects; one states corroboration is unnecessary and the other prohibits a judge’s instruction", "basis": "EN ‘no corroboration is required ... and the judge shall not instruct’; FR makes these separate clauses and rule-shape requires one operative statement."},
+      "adjudication": "The prior pass does not stand on this point. An isolated same-runner fallback found the two propositions and parties require separate records under pattern 39.",
+      "whatTurnsOnIt": "Whether s. 274 is fully represented in the block."
+    },
+    {
+      "question": "Does s. 273.1(2) carry an edge to the consent definition in subsection (1) when it expressly states that it applies for that subsection?",
+      "readingA": {"position": "No reverse edge is needed because subsection (1) already carries a subjectTo edge to subsection (2), and the definition link also connects them.", "basis": "The subsection (1) record has a subjectTo edge targeting 273.1(2) and the subsection (2) record has defLink CC-273.1-1."},
+      "readingB": {"position": "The applicationGate in subsection (2) needs its own edge to the encoded definition in subsection (1); the text expressly says the circumstances determine when consent is absent for subsection (1).", "basis": "EN ‘For the purpose of subsection (1), no consent is obtained if’; FR ‘Pour l’application du paragraphe (1), il n’y a pas de consentement ... dans les circonstances suivantes’."},
+      "adjudication": "An isolated same-runner fallback found the edge warranted: the text's stated scope runs from subsection (2) to subsection (1), which the outgoing edge and defLink do not encode.",
+      "whatTurnsOnIt": "Whether the encoded graph records the application-gate relationship in both directions stated by the statute."
+    },
+    {
+      "question": "Does s. 273.1(3)'s saving require an exception edge to subsection (2), whose limiting construction it disclaims?",
+      "readingA": {"position": "The provision merely states that no-consent circumstances are not exhausted; no target needs an edge.", "basis": "EN ‘Nothing in subsection (2) shall be construed as limiting the circumstances’; FR ‘Le paragraphe (2) n’a pas pour effet de limiter les circonstances’."},
+      "readingB": {"position": "This is a saving preserving broader no-consent circumstances from the limiting effect of subsection (2), so an exception edge should name subsection (2).", "basis": "Rule-shape says a saving preserves a right, power, status or liability and carries an exception edge naming the preserved target; the statutory words expressly name subsection (2)."},
+      "adjudication": "An isolated same-runner fallback found a missing exception edge to subsection (2) warranted under the saving edge convention.",
+      "whatTurnsOnIt": "Whether the rule graph records the preserved broader no-consent circumstances and their statutory target."
+    },
+    {
+      "question": "Do the scoped provisions in ss. 272(4), 273(4), 273.1(1), 273.1(1.1), 273.1(1.2), and 275 require their scope or timing in the structured conditions field?",
+      "readingA": {"position": "No; the statements already paraphrase the scope or temporal limit, so an empty conditions list is adequate.", "basis": "The draft statements say ‘When applying subsection (3)’, ‘for ss. 271, 272 and 273’, ‘must be present when the sexual activity ... takes place’, and ‘whether ... under s. 265(3), 273.1(2) or 273.1(3)’."},
+      "readingB": {"position": "Yes; scope, extent, and temporal limits belong in the separate conditions field even when repeated in statement.", "basis": "EN uses ‘For the purposes of subsection (3)’, ‘for the purposes of sections 271, 272 and 273’, ‘at the time the sexual activity ... takes place’, and ‘with respect to offences under’; corresponding FR phrases are quoted in the individual verdicts."},
+      "adjudication": "An isolated same-runner fallback found those scope and timing limits belong in conditions. The same structured-field omission also applies to CC-275's offence list.",
+      "whatTurnsOnIt": "Whether the conditions fields preserve statutory scope and timing as required by rule-shape."
+    }
+  ],
+  "againstPriorRuns": {
+    "disagreements": [
+      {"rule": "CC-272-3", "field": "statement", "thisRun": "wrong", "priorRun": "Kimi review records initial all-fields pass; no correction listed", "resolution": "French narrower shared threshold supports >10 years."},
+      {"rule": "CC-273-3", "field": "statement", "thisRun": "wrong", "priorRun": "Kimi review records initial all-fields pass; no correction listed", "resolution": "French narrower shared threshold supports >10 years."},
+      {"rule": "CC-274", "field": "statement", "thisRun": "wrong", "priorRun": "Kimi review records initial all-fields pass; no correction listed", "resolution": "Separate clauses have distinct effects and parties under pattern 39."},
+      {"rule": "CC-275", "field": "kind", "thisRun": "wrong", "priorRun": "Kimi review records initial all-fields pass; no correction listed", "resolution": "Abrogation does not meet the rule-shape definition of saving."},
+      {"rule": "CC-272-4", "field": "conditions", "thisRun": "missing", "priorRun": "Kimi review records initial all-fields pass; no correction listed", "resolution": "The ‘for purposes of subsection (3)’ scope is absent from conditions."},
+      {"rule": "CC-273-4", "field": "conditions", "thisRun": "missing", "priorRun": "Kimi review records initial all-fields pass; no correction listed", "resolution": "The ‘for purposes of subsection (3)’ scope is absent from conditions."},
+      {"rule": "CC-273.1-1", "field": "conditions", "thisRun": "missing", "priorRun": "Kimi review records initial all-fields pass; no correction listed", "resolution": "The definition's purpose scope to ss. 271–273 is absent from conditions."},
+      {"rule": "CC-273.1-1.1", "field": "conditions", "thisRun": "missing", "priorRun": "Kimi review records initial all-fields pass; no correction listed", "resolution": "The temporal condition is stated but absent from conditions."},
+      {"rule": "CC-273.1-1.2", "field": "conditions", "thisRun": "missing", "priorRun": "Kimi review records initial all-fields pass; no correction listed", "resolution": "The scope of the question-of-law rule is absent from conditions."},
+      {"rule": "CC-273.1-2", "field": "overrides", "thisRun": "missing", "priorRun": "Kimi review records initial all-fields pass; no correction listed", "resolution": "The gate expressly applies for subsection (1) but has no edge to it."},
+      {"rule": "CC-273.1-3", "field": "overrides", "thisRun": "missing", "priorRun": "Kimi review records initial all-fields pass; no correction listed", "resolution": "The saving disclaims a limitation in subsection (2) but has no exception edge."},
+      {"rule": "CC-275", "field": "conditions", "thisRun": "missing", "priorRun": "Kimi review records initial all-fields pass; no correction listed", "resolution": "The listed-offence scope is absent from conditions."}
+    ],
+    "priorRunNotCheckedCovered": ["The previous review was bilingual but its registry note does not list the targeted pattern calls; this pass explicitly checks the cited patterns against the full EN/FR text."]
+  },
+  "notChecked": [
+    "Full fresh field-by-field judgment of all 30 rules; this adversarial run judged 5 pattern-sensitive rules field by field and reviewed the remaining 25 for pattern applicability.",
+    "Case law",
+    "Guidance divergence",
+    "Provisions outside the block closure",
+    "Versions after the pinned date"
+  ]
+}

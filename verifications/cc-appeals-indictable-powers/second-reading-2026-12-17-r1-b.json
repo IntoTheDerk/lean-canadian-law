@@ -1,0 +1,183 @@
+{
+  "scope": "Reader B, round 1: CC ss. 686(5) to 689 (31 rules: CC-686-5-a to -d, CC-686-5.01-a to -d, CC-686-5.1-a to -c, CC-686-5.2-ELECT/-DEEM/-APPLY, CC-687-1, -1-a, -1-b, CC-687-2, CC-688-1, CC-688-2-a/-b/-c/-LEAVE, CC-688-2.1-a/-b, CC-688-3-a/-b, CC-688-4, CC-689-1-a/-b, CC-689-2). Read against source-en.txt, source-fr.txt, rule-shape.md and error-patterns.md. Every quote and every edge's words were checked mechanically as verbatim substrings of the section text: all pass.",
+  "rules_judged": 31,
+  "fields_judged": 279,
+  "findings": [
+    {
+      "id": "CC-687-1-b",
+      "field": "conditions",
+      "verdict": "wrong",
+      "reason": "The condition 'the sentence is not one fixed by law' is taken from the clause 'shall, unless the sentence is one fixed by law, consider the fitness of the sentence'. Grammatically the 'unless' clause sits inside the first predicate (the duty to consider fitness) and does not reach the second coordinated predicate 'and may ... (b) dismiss the appeal'. The French has the same structure ('considère, à moins que la sentence n'en soit une que détermine la loi, la justesse ... et peut ... b) soit rejeter l'appel'). As encoded, the court of appeal has no power to dismiss an appeal against a sentence fixed by law, which is the case where dismissal is the only possible outcome (error patterns 23 and 67: a modifier of one limb applied rule-wide).",
+      "suggested_fix": "Drop 'the sentence is not one fixed by law' from CC-687-1-b's conditions; keep only 'an appeal is taken against sentence'."
+    },
+    {
+      "id": "CC-687-1-b",
+      "field": "statement",
+      "verdict": "wrong",
+      "reason": "Same defect as the conditions: the statement says 'Where an appeal is taken against sentence and the sentence is not one fixed by law, the court of appeal may ... dismiss the appeal', narrowing the dismissal power beyond the enacted text in both languages.",
+      "suggested_fix": "'Where an appeal is taken against sentence, the court of appeal may, on such evidence, if any, as it thinks fit to require or to receive, dismiss the appeal.'"
+    },
+    {
+      "id": "CC-687-1-a",
+      "field": "conditions",
+      "verdict": "defensible",
+      "reason": "Same scope question as CC-687-1-b: the 'unless the sentence is one fixed by law' clause grammatically qualifies only the duty to consider fitness. Here the extra condition is harmless in effect (a sentence fixed by law cannot be varied 'within the limits prescribed by law'), so it is a reasonable reading, but it is not what the text attaches to the power.",
+      "suggested_fix": "Either drop the condition (the 'within the limits prescribed by law' limit already does the work) or keep it and say in the statement that it is carried from the duty clause by inference."
+    },
+    {
+      "id": "CC-686-5-b",
+      "field": "conditions",
+      "verdict": "wrong",
+      "reason": "The carve-out 'unless the court of appeal directs that the new trial be held before the judge or provincial court judge who tried the accused in the first instance' is a carve-out written in the provision's own text (rule-shape.md, conditions; error patterns 30 and 45 name 'unless'). It appears only in the statement. The draft's own practice on CC-688-2-a/-b/-c records the parallel 'unless ... gives him leave' as a negated condition.",
+      "suggested_fix": "Add 'the court of appeal has not directed that the new trial be held before the judge or provincial court judge who tried the accused in the first instance' (or record it as the alternative outcome, consistently with CC-688-2-*)."
+    },
+    {
+      "id": "CC-686-5-d",
+      "field": "conditions",
+      "verdict": "wrong",
+      "reason": "As for CC-686-5-b: 'unless the court of appeal directs that the new trial be held before the provincial court judge who tried the accused in the first instance' is in the statement only.",
+      "suggested_fix": "Add 'the court of appeal has not directed that the new trial be held before the provincial court judge who tried the accused in the first instance'."
+    },
+    {
+      "id": "CC-686-5.01-b",
+      "field": "conditions",
+      "verdict": "wrong",
+      "reason": "As for CC-686-5-b: 'unless the Court of Appeal of Nunavut directs that the new trial be held before the judge who tried the accused in the first instance' is in the statement only.",
+      "suggested_fix": "Add 'the Court of Appeal of Nunavut has not directed that the new trial be held before the judge who tried the accused in the first instance' (and see the French note on 'sauf ordonnance contraire')."
+    },
+    {
+      "id": "CC-686-5.01-d",
+      "field": "conditions",
+      "verdict": "wrong",
+      "reason": "As for CC-686-5-b: 'unless the Court of Appeal of Nunavut directs that the new trial be held before the judge who tried the accused in the first instance' is in the statement only.",
+      "suggested_fix": "Add 'the Court of Appeal of Nunavut has not directed that the new trial be held before the judge who tried the accused in the first instance'."
+    },
+    {
+      "id": "CC-686-5-a",
+      "field": "overrides",
+      "verdict": "defensible",
+      "reason": "The subjectTo edge targets '686(5.01)', but no rule in the slice has provision '686(5.01)' (s. 686(5.01) is encoded paragraph by paragraph as 686(5.01)(a) to (d)), so targetEncoded is computed false and the edge reads as a gap outside the slice although its target is fully encoded in this block. Compare CC-686-5.1-a, whose edge to '686(5.2)' resolves. The edge kind, words and direction are right.",
+      "suggested_fix": "Retarget to the encoded paragraphs (edges to 686(5.01)(a), (b), (c) and (d), full note on the first, empty on the rest, per rule-shape.md), or add a note saying the target is encoded at paragraph level."
+    },
+    {
+      "id": "CC-686-5-b",
+      "field": "overrides",
+      "verdict": "defensible",
+      "reason": "Same as CC-686-5-a: subjectTo target '686(5.01)' does not resolve although s. 686(5.01) is encoded in the block as (a) to (d).",
+      "suggested_fix": "As for CC-686-5-a."
+    },
+    {
+      "id": "CC-686-5-c",
+      "field": "overrides",
+      "verdict": "defensible",
+      "reason": "Same as CC-686-5-a: subjectTo target '686(5.01)' does not resolve although s. 686(5.01) is encoded in the block as (a) to (d).",
+      "suggested_fix": "As for CC-686-5-a."
+    },
+    {
+      "id": "CC-686-5-d",
+      "field": "overrides",
+      "verdict": "defensible",
+      "reason": "Same as CC-686-5-a for the subjectTo edge (target '686(5.01)' does not resolve). The notwithstanding edge to 686(5)(a) is right.",
+      "suggested_fix": "As for CC-686-5-a."
+    },
+    {
+      "id": "CC-686-5.01-b",
+      "field": "statement",
+      "verdict": "defensible",
+      "reason": "The French text of s. 686(5.01)(b) says 'sauf ordonnance contraire de la cour d'appel' (unless the court of appeal orders otherwise), which is broader than the English 'unless the Court of Appeal of Nunavut directs that the new trial be held before the judge who tried the accused in the first instance'. Encoding the narrower English reading is the shared meaning, but the divergence is not recorded (error pattern 24 asks that bilingual differences be recorded, not silently encoded from one language).",
+      "suggested_fix": "Add a sentence: 'The French text reads more broadly (\"sauf ordonnance contraire de la cour d'appel\"); the encoding follows the shared, narrower English meaning.'"
+    },
+    {
+      "id": "CC-686-5.01-d",
+      "field": "statement",
+      "verdict": "defensible",
+      "reason": "As for CC-686-5.01-b: French 'sauf ordonnance contraire de la Cour d'appel' is broader than the English direction to hold the new trial before the original judge; the divergence is not recorded.",
+      "suggested_fix": "Record the French wording and that the encoding follows the shared English meaning."
+    },
+    {
+      "id": "CC-686-5.1-a",
+      "field": "statement",
+      "verdict": "defensible",
+      "reason": "The French text of s. 686(5.1) reads 'choisir d'être jugé par un juge sans jury ou un juge', where the English reads 'a judge without a jury or a provincial court judge'. The French 'un juge' does not say 'juge de la cour provinciale' (the term the French uses elsewhere in s. 686(5)). The statement follows the English without recording this. The French is also not divided into paragraphs (a) to (c) (one two-sentence text), and frames the trigger as 'l'accusé à qui la Cour d'appel ordonne de subir un nouveau procès devant juge et jury' rather than 'a new trial ... is to be held before a court composed of a judge and jury'.",
+      "suggested_fix": "Record the French 'un juge sans jury ou un juge' wording in the statement and state that the encoding follows the English 'provincial court judge'."
+    },
+    {
+      "id": "CC-686-5.1-b",
+      "field": "conditions",
+      "verdict": "defensible",
+      "reason": "The house convention (error pattern 48 as stated in the brief) puts a chapeau's conditions on every paragraph rule that hangs from it. The (5.1) chapeau condition 'a new trial ordered by the court of appeal is to be held before a court composed of a judge and jury' is carried only by reference ('the accused elects under s. 686(5.1)(a)').",
+      "suggested_fix": "Add 'a new trial ordered by the court of appeal is to be held before a court composed of a judge and jury'."
+    },
+    {
+      "id": "CC-686-5.1-c",
+      "field": "conditions",
+      "verdict": "defensible",
+      "reason": "As for CC-686-5.1-b: the (5.1) chapeau condition is carried only by reference through the election under (5.1)(a).",
+      "suggested_fix": "Add 'a new trial ordered by the court of appeal is to be held before a court composed of a judge and jury'."
+    },
+    {
+      "id": "CC-688-2-b",
+      "field": "overrides",
+      "verdict": "defensible",
+      "reason": "The exception edge targets 688(1), but s. 688(1) grants an entitlement to be present only 'at the hearing of the appeal'. An application for leave to appeal is not the hearing of the appeal, so para. (b) cuts back an entitlement that s. 688(1) does not itself grant (it comes from elsewhere, for example rules of court or the general law). The edge is supported by s. 688(1)'s 'Subject to subsection (2)', which treats all of (2) as limiting (1), so it is a reasonable reading.",
+      "suggested_fix": "Keep the edge but say in its note that s. 688(1) covers only the hearing of the appeal, and that para. (b) also limits any entitlement to be present on a leave application from other sources."
+    },
+    {
+      "id": "CC-688-2-c",
+      "field": "overrides",
+      "verdict": "defensible",
+      "reason": "As for CC-688-2-b: proceedings preliminary or incidental to an appeal are outside s. 688(1)'s 'hearing of the appeal'; the exception edge to 688(1) is an inference from 'Subject to subsection (2)'.",
+      "suggested_fix": "As for CC-688-2-b."
+    },
+    {
+      "id": "CC-688-2-a",
+      "field": "actor",
+      "verdict": "defensible",
+      "reason": "rule-shape.md: actor is who bears the norm, and only definition rules carry 'the Act'. This exemption takes a class of appellants out of the s. 688(1) entitlement; the class is the natural actor.",
+      "suggested_fix": "'an appellant who is in custody and who is represented by counsel'."
+    },
+    {
+      "id": "CC-688-2-b",
+      "field": "actor",
+      "verdict": "defensible",
+      "reason": "As for CC-688-2-a.",
+      "suggested_fix": "'an appellant who is in custody and who is represented by counsel'."
+    },
+    {
+      "id": "CC-688-2-c",
+      "field": "actor",
+      "verdict": "defensible",
+      "reason": "As for CC-688-2-a.",
+      "suggested_fix": "'an appellant who is in custody and who is represented by counsel'."
+    },
+    {
+      "id": "CC-688-4",
+      "field": "kind",
+      "verdict": "defensible",
+      "reason": "s. 688(4) does not confer a power to impose sentence; it presupposes the power ('may exercise its power to impose sentence') and keeps it from being affected by the appellant's absence. That matches the contract's 'saving' kind (preserves a power that another rule or fact would otherwise affect; the BIA-68-16-S example preserves a court power). The brief's convention that a court power is kind power makes 'power' a reasonable reading.",
+      "suggested_fix": "Consider kind 'saving' with an exception edge whose target is the preserved power to impose sentence (encoded in this block at 686(1)(c), 686(3), 686(4)(b)(ii) and 687(1)(a)), note recording the saving."
+    },
+    {
+      "id": "CC-688-4",
+      "field": "overrides",
+      "verdict": "defensible",
+      "reason": "The words 'notwithstanding that the appellant is not present' (French 'même si l'appelant n'est pas présent') set aside a fact, not a provision. An encoded notwithstanding edge to 688(1) asserts that s. 688(4) overrides the s. 688(1) entitlement, which the text does not say (an appellant entitled and wishing to be present keeps that entitlement). Error pattern 94: an edge should state an actual override, not a related provision.",
+      "suggested_fix": "Either target the fact ('the appellant's absence', unencoded) with a note, or, if kind becomes saving, use an exception edge to the preserved sentencing powers; at minimum say in the note that the words name a fact and that the link to 688(1) is an inference."
+    }
+  ],
+  "coverage_gaps": [
+    "None in the operative text: every operative subsection and every paragraph with its own rule in ss. 686(5), (5.01), (5.1), (5.2), 687, 688 and 689 is encoded; s. 690 is repealed. Formula and amounts are rightly absent throughout; defLinks rightly empty (no in-block definitions).",
+    "Consistency point, not a missing rule: CC-688-2-LEAVE splits out the court of appeal's power to give leave hidden in an 'unless' clause, but the parallel direction power of the court of appeal in ss. 686(5)(b), (5)(d), (5.01)(b) and (5.01)(d) ('unless the court of appeal directs that the new trial be held before the judge ... who tried the accused in the first instance') is carried only inside the definition rules' statements. Either split those four direction powers out as power rules on the same pattern, or record why 688(2) is treated differently."
+  ],
+  "french_notes": [
+    "s. 686(5.01)(b) and (d): French 'sauf ordonnance contraire de la cour d'appel' / 'de la Cour d'appel' (unless the court of appeal orders otherwise) is broader than English 'unless the Court of Appeal of Nunavut directs that the new trial be held before the judge who tried the accused in the first instance'. Shared meaning is the English; not recorded in the draft. The French (5.01) also opens with an express scope 'S'agissant de procédures criminelles au Nunavut', consistent with the English reference to the Court of Appeal of Nunavut.",
+    "s. 686(5.1): the French is one two-sentence text with no paragraphs (a) to (c), so the designations 686(5.1)(a), (b), (c) exist only in the English. French 'choisir d'être jugé par un juge sans jury ou un juge' versus English 'a judge without a jury or a provincial court judge'. French trigger 'l'accusé à qui la Cour d'appel ordonne de subir un nouveau procès devant juge et jury' versus English 'a new trial ordered by the court of appeal is to be held before a court composed of a judge and jury' (English does not require that the court of appeal itself ordered the jury mode).",
+    "s. 686(5.2): French matches the English (deeming under 561.1(1), 561.1(6) applies with necessary modifications).",
+    "s. 687(1): French keeps 'à moins que la sentence n'en soit une que détermine la loi' inside the 'considère ... la justesse' clause, the same structure as the English; this supports the finding on CC-687-1-b.",
+    "s. 688(2): in the flattened French, 'à moins que les règles de cour ...' follows paragraph c) directly after a comma; the English comma structure ('(a) ... alone, (b) ..., or (c) ...,') reads it as closing words for all three paragraphs. The draft applies it to all three, which is the better reading; no divergence recorded is needed.",
+    "s. 688(3): the English enacted text reads 'any case of argument so presented' (a slip); the French 'toute cause ou plaidoirie' confirms 'case or argument'. CC-688-3-b quotes the English verbatim and states 'case or argument': right; a short note could record the slip.",
+    "s. 688(4): French 'peut être exercé même si l'appelant n'est pas présent' (even if) supports reading the English 'notwithstanding that' as factual, not as an override of s. 688(1).",
+    "s. 689(1): the French forfeiture branch does not repeat 'par le tribunal de première instance' and says 'ordonnance de confiscation' without 'of property'; immaterial in context. The marginal note differs (French 'Restitution de biens' omits forfeiture) but marginal notes are not enacted text."
+  ],
+  "summary": "31 rules, 279 fields. 6 wrong, 17 defensible, all other fields right. Wrong: (1-2) CC-687-1-b conditions and statement apply 'unless the sentence is one fixed by law', which grammatically qualifies only the duty to consider fitness, to the power to dismiss, leaving no power to dismiss an appeal against a sentence fixed by law; (3-6) CC-686-5-b, 5-d, 5.01-b and 5.01-d leave the 'unless the court of appeal directs ... the judge who tried the accused in the first instance' carve-out out of conditions (statement only), unlike the draft's own CC-688-2-* rules. Defensible: subjectTo edges to '686(5.01)' that do not resolve although (5.01) is encoded at paragraph level (4); unrecorded French divergences in (5.01)(b),(d) and (5.1) (3); chapeau condition by reference only in 5.1-b and 5.1-c (2); 687(1)(a) carrying the fixed-by-law condition (1); 688(2)(b),(c) exception edges to 688(1), which covers only the hearing of the appeal (2); 'the Act' as actor on the three 688(2) exemptions (3); 688(4) as power with a notwithstanding edge to 688(1) where a saving with edges to the sentencing powers fits the text better (2). Quotes and edge words all verbatim; no formulas, amounts or defLinks expected and none present."
+}

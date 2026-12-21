@@ -1,0 +1,89 @@
+{
+  "scope": "Reader A, round 1: CC-734-1-a, CC-734-1-b, CC-734-2, CC-734-3, CC-734-4, CC-734-5, CC-734-6, CC-734-7, CC-734-8, CC-734-8-EXC, CC-734.1, CC-734.2-1, CC-734.2-2, CC-734.3-CHANGE, CC-734.3-READ (Criminal Code ss. 734 to 734.3), English and French",
+  "rules_judged": 15,
+  "fields_judged": 135,
+  "findings": [
+    {
+      "id": "CC-734-4",
+      "field": "overrides",
+      "verdict": "wrong",
+      "reason": "s. 734(4) is a deeming provision ('shall be deemed to be imposed in default of payment of the fine'; FR 'Est réputée infligée'). The contract says deeming rules carry their deemings as deeming edges and every deeming needs its own edge (pattern 15; trigger accounting counts deeming words against deeming edges). The draft has overrides: [].",
+      "suggested_fix": "Add {kind: deeming, target: 'a term of imprisonment determined in accordance with s. 734(5), deemed imposed in default of payment of the fine', words: 'shall be deemed to be imposed', note: 'The default term is deemed imposed whenever an offender is fined under s. 734; s. 734(8) withdraws it for other Acts with their own default regime.'}. targetEncoded stays false (subject-matter target)."
+    },
+    {
+      "id": "CC-734-5",
+      "field": "amounts",
+      "verdict": "wrong",
+      "reason": "Paragraph (b) uses two literal caps: 'five years in the case of an indictable offence or two years less a day in the case of a summary conviction offence'. Only the 8 (wage multiple) and the 5 years are recorded; the summary-conviction cap of two years less a day is missing (pattern 34 analogue: a statutory number absent from amounts). Since the computation is deliberately kept in prose, amounts is the only structured place the literals live.",
+      "suggested_fix": "Add ['cap where the offence carries no imprisonment, summary conviction offence, two years less a day, years', 2, 1] and ['reduction of the summary conviction cap below two years, day', 1, 1] (or another two-entry form the tool's number accounting accepts for 'two years less a day')."
+    },
+    {
+      "id": "CC-734-8",
+      "field": "overrides",
+      "verdict": "wrong",
+      "reason": "Pattern 36: an applicationGate that says other encoded provisions apply ('This section and sections 734.1 to 734.8 and 736 apply to a fine imposed under any Act of Parliament') carries no edge to any of them. Every section in the range 734 to 734.8 is encoded in this block (pattern 52 for the range), and s. 736 sits in the sibling block.",
+      "suggested_fix": "Add gate edges quoting 'This section and sections 734.1 to 734.8 and 736 apply' (full note on the first, empty on the rest), one per gated provision: the encoded provisions of ss. 734, 734.1, 734.2, 734.3, 734.4, 734.5, 734.6, 734.7 and 734.8 (or section-level targets '734', '734.1' ... '734.8', accepting that the checker will compute encoded only where a rule's provision matches), plus '736' (not encoded). Use the house's gate edge kind consistently (rule-shape's gate example uses exception; pattern 44 asks subjectTo for gates). The context rule CC-734.7-3 (Parts XVI and XVIII applied to s. 734.7(1)(b) proceedings) has the same empty-edge shape; its encoded target 734.7-1 would need the same treatment (reader B's scope)."
+    },
+    {
+      "id": "CC-734.3-CHANGE",
+      "field": "overrides",
+      "verdict": "wrong",
+      "reason": "Pattern 54: the override phrase 'subject to any rules made by the court under section 482 or 482.1' names two targets, but only one subjectTo edge (target '482') is recorded; 482.1 is dropped.",
+      "suggested_fix": "Add a second edge {kind: subjectTo, target: '482.1', words: 'subject to any rules made by the court under section 482 or 482.1', note: ''} (targetEncoded false)."
+    },
+    {
+      "id": "CC-734.3-READ",
+      "field": "overrides",
+      "verdict": "wrong",
+      "reason": "The second sentence of s. 734.3 is a read-as deeming ('shall be read as including a reference to the order as changed under this section'; FR 'vaut mention de l'ordonnance modifiée'). Patterns 15, 55 and 70: each read-as/vaut-mention directive needs a deeming edge, and a deeming whose scope names several encoded provisions needs an edge for each. The draft has overrides: [] although the scope names ss. 734.3, 734, 734.1, 734.2 and 734.6, all encoded here.",
+      "suggested_fix": "Add deeming edges with words 'shall be read as including a reference to the order as changed under this section', one per named section: '734.3', '734', '734.1', '734.2', '734.6' (full note on the first: a reference to an order includes the order as changed under s. 734.3; empty notes on the rest). Per the contract a deeming edge is not marked encoded; if the house instead follows the pattern 55 precedent of edges to encoded provisions, target the encoded provisions that mention 'the order' (734(3), 734(6), 734.1, 734.2(1), 734.2(2), 734.3, 734.6(1)(c), 734.6(1)(d), 734.6(2))."
+    },
+    {
+      "id": "CC-734-8-EXC",
+      "field": "kind",
+      "verdict": "defensible",
+      "reason": "Pattern 13: the sentence fixes when subsections (4) and (5) apply ('subsections (4) and (5) do not apply if ...'), which reads naturally as an applicationGate carve-out of the s. 734(8) gate, and ss. 734(4)-(5) are a deeming and a computation rather than a charge or a duty. Exemption is still defensible on the pilot's precedent (s. 241(3) 'Subsections (1) and (2) do not apply in respect of ...' was encoded as an exemption) because it takes a class of fines out of the deemed default term.",
+      "suggested_fix": "Consider kind applicationGate, keeping the two exception edges to 734(4) and 734(5) ('do not apply' fits exception)."
+    },
+    {
+      "id": "CC-734-8-EXC",
+      "field": "conditions",
+      "verdict": "defensible",
+      "reason": "Pattern 23: conditions[0] says 'an Act of Parliament other than the Criminal Code' and the statement says 'another Act of Parliament', but s. 734(8) says 'any Act of Parliament' and the exception turns on what 'that Act or regulation' provides. The narrowing is harmless in practice (the Code's own fines take their default term from s. 734(5)), but it is not in either language version (FR 'toute amende imposée sous le régime d'une loi fédérale ... le texte en cause').",
+      "suggested_fix": "Say 'the fine is imposed under an Act of Parliament (or a regulation under it)' in conditions and 'a fine imposed under an Act of Parliament' in the statement, without 'other than the Criminal Code'."
+    },
+    {
+      "id": "CC-734-3",
+      "field": "conditions",
+      "verdict": "defensible",
+      "reason": "Pattern 42 names 'for the purposes of ...' / 'Pour l'application du présent article' scope limits as things a definition's conditions should record. The scope ('For the purposes of this section and sections 734.1 to 737') is carried in the statement but conditions is []. Leaving a pure term definition's conditions empty is common practice, hence defensible.",
+      "suggested_fix": "Add the condition 'for the purposes of s. 734 and ss. 734.1 to 737'."
+    },
+    {
+      "id": "CC-734-5",
+      "field": "formula",
+      "verdict": "defensible",
+      "reason": "No formula is right in substance: paragraph (a) divides by a variable (eight times the provincial minimum hourly wage) and rounds down, which the expression type cannot state, and a formula of lesser(var, var) would hide the computation. The contract also says that where the expression type cannot state a computation 'the statement says so'; the statement does not, which pattern 95 (no editorial notes in statements) makes a defensible choice.",
+      "suggested_fix": "Record the prose-formula debt for s. 734(5) (and s. 734.8(2)) in the block notes / PR and registry note, so the gap is still visible."
+    },
+    {
+      "id": "CC-734.2-2",
+      "field": "kind",
+      "verdict": "defensible",
+      "reason": "A for-greater-certainty rule that the order stays valid despite a breach of s. 734.2(1). Definition (clarification) with a forGreaterCertainty edge is a reasonable reading; saving (preserving the order's validity from the effect of the breach) is the other possible reading.",
+      "suggested_fix": "None required; keep definition and the forGreaterCertainty edge."
+    }
+  ],
+  "coverage_gaps": [],
+  "french_notes": [
+    "s. 734(1)(b): EN 'in addition to any other sanction that the court is required or authorized to impose'; FR 'en sus de toute autre peine qu'il peut infliger' has no counterpart for 'required'. Not disjoint (a mandatory sanction is still one the court may impose); the English-based statement is a shared meaning. Worth a line in the rule note.",
+    "s. 734(2): EN 'a fine is imposed in lieu of a forfeiture order'; FR 'celle pouvant être infligée au lieu d'une ordonnance de confiscation' (a fine that may be imposed in lieu). EN 'the punishment for an offence includes a minimum fine'; FR 'dans le cas d'une amende minimale'. Reconcilable; the statement follows EN, and the narrower shared meaning is the fine actually imposed in lieu.",
+    "s. 734(4): FR 'pour défaut de paiement intégral de l'amende' (payment in full) matches the s. 734(3) definition; consistent with the draft.",
+    "s. 734(5)(b): EN 'the maximum term of imprisonment that the court could itself impose on conviction'; FR 'la période d'emprisonnement maximale que le tribunal peut infliger' lacks 'itself' and 'on conviction'. Not a divergence in effect.",
+    "s. 734(6): EN 'All or any part of a fine ... may be taken out of moneys found'; FR 'toute somme d'argent trouvée ... soit, en tout ou en partie, affectée au versement des sommes d'argent payables en application du présent article'. In FR 'in whole or in part' attaches to the money found and the object is 'sums payable under this section' rather than 'a fine'; EN 'not disputed by claimants other than the offender' vs FR 'personne d'autre que le délinquant n'en réclame la propriété ou la possession'. Reconcilable (shared meaning: money found applied toward the fine); the statement follows EN. Worth recording in the rule note.",
+    "s. 734.1(c): EN 'the time or times by which the fine, or any portion thereof, must be paid'; FR 'l'échéance du paiement' (no instalment language). Reconcilable with FR (b) 'les modalités du paiement'; the statement follows EN.",
+    "s. 734.3: EN 'shall be read as including a reference to the order as changed'; FR 'vaut mention de l'ordonnance modifiée' (is a reference to the changed order, not 'includes'). Not disjoint; shared meaning is that the reference reaches the order as changed. Record in the CC-734.3-READ note or deeming edge note.",
+    "s. 734(8), ss. 734(3), 734(7), 734.2 and the s. 734.3 power read the same in French as encoded."
+  ],
+  "summary": "15 rules, 135 fields. 5 wrong: CC-734-4 missing its deeming edge; CC-734-5 amounts miss the 'two years less a day' summary-conviction cap; CC-734-8 gate has no edges to the provisions it extends (pattern 36); CC-734.3-CHANGE records the s. 482 rules edge but not s. 482.1 (pattern 54); CC-734.3-READ read-as directive carries no deeming edges (patterns 15/55/70). 5 defensible: CC-734-8-EXC kind (gate vs exemption) and its 'other than the Criminal Code' narrowing; CC-734-3 scope not in conditions; CC-734-5 prose computation not named as debt; CC-734.2-2 definition vs saving. All quotes and edge words are verbatim and stay inside their own subsections; default-of-payment links are present where the text uses the term and none point outside the definition's scope; no penalty links are needed in this scope. Coverage of ss. 734 to 734.3 is complete. French: no disjoint divergence; several reconcilable wording differences listed."
+}

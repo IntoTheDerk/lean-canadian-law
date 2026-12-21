@@ -1,0 +1,47 @@
+{
+  "scope": "Round 5: every field of CC-688-1, CC-688-2-a, CC-688-2-b, CC-688-2-c, CC-688-2-LEAVE, CC-688-4 (Criminal Code s. 688(1), (2) and (4)), English and French.",
+  "rules_judged": 6,
+  "fields_judged": 54,
+  "findings": [
+    {
+      "id": "CC-688-1",
+      "field": "overrides",
+      "verdict": "defensible",
+      "reason": "\"Subject to subsection (2)\" names the whole subsection. The draft records the literal edge to 688(2), which resolves only to CC-688-2-LEAVE because that rule carries provision \"688(2)\", plus an edge to 688(2)(a), and leaves out (b) and (c) on the ground that s. 688(1) covers only the hearing of the appeal. That reading holds in both languages (\"at the hearing of the appeal\" / \"à l’audition de l’appel\"; (b) and (c) concern other proceedings). But error pattern 52 asks for an edge to each encoded provision inside a named range, and the draft keeps a non-limiting target (the leave power) while dropping (b) and (c) because they do not limit. Both edges also carry full notes on one shared phrase; the contract puts the full note on the first edge only (style).",
+      "suggested_fix": "Either keep as is (the notes explain the choice), or add subjectTo edges to 688(2)(b) and 688(2)(c) with words \"Subject to subsection (2)\" and a short note that they do not bite on the hearing of the appeal, so the range is fully enumerated."
+    },
+    {
+      "id": "CC-688-2-LEAVE",
+      "field": "quote",
+      "verdict": "defensible",
+      "reason": "The quote starts at \"unless\", so it covers the operative leave words but not the appellant class (in custody, represented by counsel) or the three listed proceedings that the statement and conditions restate. The text is contiguous with no marginal note in between. Error pattern 79 says to extend the quote over what the statement and conditions restate. The sibling rules CC-688-2-a/b/c quote the whole subsection. It also includes the rules-of-court limb, which is not this rule's power.",
+      "suggested_fix": "Quote the whole of s. 688(2), as the sibling rules do: \"An appellant who is in custody and who is represented by counsel is not entitled to be present (a) at the hearing of the appeal, ... unless rules of court provide that he is entitled to be present or the court of appeal or a judge thereof gives him leave to be present.\""
+    },
+    {
+      "id": "CC-688-4",
+      "field": "actor",
+      "verdict": "defensible",
+      "reason": "The grammatical subject and the body whose power is preserved is \"A court of appeal\" (FR \"Le pouvoir d’une cour d’appel\"). The house convention fixes actor \"the Act\" for definition, computation, commencement and timing rules; it does not cover savings. \"the Act\" works for a saving that acts on other rules, but \"the court of appeal\" follows the text more closely (error pattern 46: actor is the provision's subject).",
+      "suggested_fix": "Consider actor \"the court of appeal\"; keep \"the Act\" only if that is the house practice for savings (for example BIA-68-16-S)."
+    },
+    {
+      "id": "CC-688-4",
+      "field": "statement",
+      "verdict": "defensible",
+      "reason": "The text preserves \"its power to impose sentence\" in general. The parenthetical list (ss. 686(1)(c), 686(3)(b), 686(4)(b)(ii) and 687(1)(a)) can be read as exhaustive, which narrows the general words (error pattern 23) to the powers encoded in this block. The list is right as far as the block goes: these are the only in-block powers to pass, impose or vary a sentence. The statement also does not repeat the edge note's point that s. 688(4) speaks of \"the appellant\", while a s. 686(4) appeal from an acquittal is usually brought by the Crown, with the accused as respondent.",
+      "suggested_fix": "Say \"including\" before the list (for example: \"preserves a court of appeal's power to impose sentence, including under ss. 686(1)(c), 686(3)(b), 686(4)(b)(ii) and 687(1)(a)\"), and optionally add one clause that the text speaks of the appellant's absence."
+    }
+  ],
+  "coverage_gaps": [
+    "counsel (s. 2) is relied on by CC-688-2-a, CC-688-2-b, CC-688-2-c and CC-688-2-LEAVE (\"represented by counsel\" / \"représenté par un avocat\"), but no landed block encodes it, so it cannot be linked.",
+    "rules of court (\"unless rules of court provide\" / \"à moins que les règles de cour ne déclarent\") are made outside this block and not encoded; the condition stays in prose.",
+    "custody (\"in custody\" / \"sous garde\") is not a defined term; it stays in prose.",
+    "Powers to impose sentence that sit outside ss. 686-687 (if any reach a court of appeal through Part XXI) are not encoded; s. 688(4) would also preserve them."
+  ],
+  "french_notes": [
+    "s. 688(1): \"Sous réserve du paragraphe (2), un appelant qui est sous garde a droit, s’il le désire, d’être présent à l’audition de l’appel.\" Same meaning as the English; the rule matches both.",
+    "s. 688(2): \"Un appelant qui est sous garde et qui est représenté par un avocat n’a pas le droit d’être présent : a) à l’audition de l’appel, lorsque l’appel porte sur un motif comportant une question de droit seulement; b) lors d’une demande d’autorisation d’appel; c) à l’occasion de procédures préliminaires ou accessoires à un appel, à moins que les règles de cour ne déclarent qu’il a droit d’être présent ou que la cour d’appel ou un de ses juges ne l’autorise à être présent.\" In both versions the \"unless\" / \"à moins que\" proviso follows paragraph (c) in the same way, and it reads as shared by (a), (b) and (c) in both. English \"any proceedings\" has no \"toute\" in French (\"à l’occasion de procédures préliminaires ou accessoires\"); no difference in meaning. No divergence to record.",
+    "s. 688(4): \"Le pouvoir d’une cour d’appel d’imposer une sentence peut être exercé même si l’appelant n’est pas présent.\" The French is passive but means the same. The French uses \"sentence\" here and in ss. 686(1)(c) and 687, but \"peine\" in ss. 686(3)(b) (\"imposer une peine justifiée en droit\") and 686(4)(b)(ii) (\"prononcer une peine justifiée en droit\"). Both words name the same thing in context, so the edges to 686(3) and 686(4)(b)(ii) hold in both languages; noted only."
+  ],
+  "summary": "6 rules, 54 fields judged. 0 wrong, 4 defensible: CC-688-1 overrides (literal 688(2) edge resolves only to the leave power; (b) and (c) left out by reasoning, which is in tension with error pattern 52), CC-688-2-LEAVE quote (starts at \"unless\", so it does not cover the class and proceedings its conditions restate; pattern 79), CC-688-4 actor (\"the Act\" against the text's subject, a court of appeal) and CC-688-4 statement (the parenthetical list of sentencing powers can read as exhaustive; suggest \"including\"). Kinds, conditions, edges and def links match both official texts. The English and French texts of ss. 688(1), (2) and (4) share one meaning, with no divergence to record."
+}

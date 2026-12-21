@@ -1,0 +1,103 @@
+{
+  "scope": "Round 2 second reading, cc-sentencing-dispositions-fines (Criminal Code ss. 734 to 734.8): the 16 revised rules CC-734-4, CC-734-5, CC-734-8, CC-734.3-CHANGE, CC-734.3-READ, CC-734.4-1-BELONG, CC-734.4-2-BELONG, CC-734.4-3-b, CC-734.5-a, CC-734.6-2, CC-734.7-3, CC-734.7-4, CC-734.8-1, CC-734.8-3-a, CC-734.8-3-b, CC-734.8-4; all 9 fields each, English and French. Quotes and edge words checked mechanically as verbatim substrings of the English section text (all pass) and by eye for marginal-note crossings (none).",
+  "rules_judged": 16,
+  "fields_judged": 144,
+  "findings": [
+    {
+      "id": "CC-734.3-READ",
+      "field": "overrides",
+      "verdict": "wrong",
+      "reason": "The read-in reaches every reference to 'an order' in s. 734.3 and ss. 734, 734.1, 734.2 and 734.6 (error patterns 55 and 70: one edge per provision in the deeming's scope). Edges exist for 734(1)(a), 734(1)(b), 734(3), 734.1, 734.2(1), 734.3, 734.6(1)(c) and 734.6(1)(d), but s. 734.2(2) ('does not affect the validity of the order' / 'ne porte pas atteinte à la validité de l'ordonnance') refers to the order in both languages and has no edge. In English, s. 734(6) ('the court making the order') and s. 734.6(2) ('An order that is entered as a judgment') also refer to the order; the French texts of those two subsections do not use 'ordonnance' (734(6): 'Le tribunal peut ordonner...'; 734.6(2): 'L'inscription vaut jugement'), so their omission is defensible under the shared-meaning rule but should be recorded.",
+      "suggested_fix": "Add a deeming edge with target 734.2(2) and the same words ('shall be read as including a reference to the order as changed under this section'). Either add edges for 734(6) and 734.6(2) as well, or record in the verification record that they are left out because the French text of those subsections does not refer to an order."
+    },
+    {
+      "id": "CC-734.8-1",
+      "field": "defLinks",
+      "verdict": "wrong",
+      "reason": "Paragraph 734.8(1)(b) speaks of the costs of committing and conveying 'the defaulter' to prison; the French text uses the defined phrase itself: 'la personne en défaut de paiement d'une amende'. Section 734.8 lies inside the scope of the s. 734(3) definition (ss. 734.1 to 737), and CC-734-5, whose (a)(i) uses the identical phrase, links CC-734-3. Leaving the link out here is error pattern 17 (a used in-block term left unlinked).",
+      "suggested_fix": "defLinks: [\"CC-734-3\"]."
+    },
+    {
+      "id": "CC-734.8-3-a",
+      "field": "conditions",
+      "verdict": "wrong",
+      "reason": "conditions[0] says 'the amount is offered in part payment of a penalty after the execution of a warrant of committal', which moves the time limit onto the offer. Both texts tie it to the acceptance: 'No amount offered in part payment of a penalty shall be accepted after the execution of a warrant of committal' / 'Aucune somme offerte en paiement partiel d'une peine ne peut être acceptée après l'exécution du mandat'. An amount offered before execution but accepted after it is barred by the text, but falls outside the condition as written (error patterns 23 and 74: a narrowed condition and a shifted time reference point). The statement itself is right.",
+      "suggested_fix": "conditions[0]: \"an amount offered in part payment of a penalty would be accepted after the execution of a warrant of committal\"."
+    },
+    {
+      "id": "CC-734.8-3-b",
+      "field": "conditions",
+      "verdict": "wrong",
+      "reason": "This is the same defect as CC-734.8-3-a. conditions[0] says 'the part payment is offered after the execution of a warrant of committal', but the bar concerns acceptance ('no part payment shall be accepted until...'; French: 'ne peut être acceptée après l'exécution du mandat ... et que les frais ... n'aient été acquittés'). The statement correctly says 'After the execution of a warrant of committal, no part payment ... may be accepted'.",
+      "suggested_fix": "conditions[0]: \"the part payment would be accepted after the execution of a warrant of committal\"."
+    },
+    {
+      "id": "CC-734-5",
+      "field": "amounts",
+      "verdict": "defensible",
+      "reason": "'two years less a day' is recorded as 2 years, with 'less a day' in the label. The value is not 2 years. The label makes this visible, so a reader is not misled, but the day being subtracted is not recorded as a number.",
+      "suggested_fix": "Either keep it and leave it as is, or add [\"day subtracted from the two-year summary conviction cap, days\", 1, 1] so the 'a day' is accounted for."
+    },
+    {
+      "id": "CC-734.3-READ",
+      "field": "statement",
+      "verdict": "defensible",
+      "reason": "The statement follows the English 'shall be read as including a reference to the order as changed'. The French 'vaut mention de l'ordonnance modifiée' says the reference is a reference to the changed order, without the English 'including'. Both texts agree that a reference reaches the changed order, which is the shared meaning; only the English keeps the original order in view as well. In practice nothing turns on it.",
+      "suggested_fix": "Optional: 'is read as a reference to the order as changed under s. 734.3'. Either way, record the wording difference in the verification record, not in the statement."
+    },
+    {
+      "id": "CC-734.3-READ",
+      "field": "conditions",
+      "verdict": "defensible",
+      "reason": "This is a deeming rule with conditions = []. Its reach is limited to references in s. 734.3 and ss. 734, 734.1, 734.2 and 734.6, and it only matters once an order has been changed under s. 734.3. Both limits are in the statement but not in conditions. Error pattern 42 asks for scope limits in conditions. The rule is close to unconditional, so this is not wrong.",
+      "suggested_fix": "conditions: [\"the reference to an order is in s. 734, 734.1, 734.2, 734.3 or 734.6\", \"the order has been changed under s. 734.3\"]."
+    },
+    {
+      "id": "CC-734.4-3-b",
+      "field": "overrides",
+      "verdict": "defensible",
+      "reason": "A Governor in Council direction under s. 734.4(3)(b) sends federal proceeds to the provincial, municipal or local authority instead of the Receiver General. It displaces the s. 734.4(2) payment duty (CC-734.4-2-PAY) for those proceeds. Error pattern 18 calls for an edge when a provision displaces another, but the text has no 'despite' or 'except' words, so leaving the edges list empty is a reasonable reading. Rule CC-734.4-3-a, outside this round's scope, mirrors this against s. 734.4(1).",
+      "suggested_fix": "Optionally add an exception edge with target 734.4(2), words 'the Governor in Council may direct that the proceeds that belong to Her Majesty in right of Canada shall be paid to that authority', and the note 'A direction redirects payment away from the Receiver General.'"
+    },
+    {
+      "id": "CC-734.6-2",
+      "field": "statement",
+      "verdict": "defensible",
+      "reason": "The French is more specific than the English: 'L'inscription vaut jugement exécutoire contre le délinquant comme s'il s'agissait d'un jugement rendu contre lui, devant ce tribunal, au terme d'une action civile au profit du procureur général'. It names the offender as the judgment debtor and places the judgment in that court. The English names neither. For a forfeiture under s. 734.6(1)(b), for example one owed by a surety, the French reading is narrower. The statement follows the English, which is broader.",
+      "suggested_fix": "Record the divergence in the verification record. If the shared narrower meaning is to be encoded, say 'enforceable against the offender as if it were a judgment obtained against the offender in that court by the Attorney General ... in civil proceedings'."
+    },
+    {
+      "id": "CC-734.7-4",
+      "field": "kind",
+      "verdict": "defensible",
+      "reason": "'terminates the operation of sections 734.5 and 734.6 in relation to that fine' fixes when other rules stop applying. That is the contract's applicationGate case ('the provision fixes when another rule applies'), and the contract's example gate DIV-83-2.2 carries exception edges, as this rule does. Kind definition is allowed under the pilot's scope-provision convention, and the rule is not wrongly made an exemption, so this is a defensible choice rather than an error (error pattern 13).",
+      "suggested_fix": "kind: applicationGate. Keep the six exception edges and the condition."
+    },
+    {
+      "id": "CC-734.8-3-a",
+      "field": "amounts",
+      "verdict": "defensible",
+      "reason": "The label ends ', number', so its unit as printed reads 'number'. The text prints 'one day', so the unit is the day. The value 1 is right.",
+      "suggested_fix": "[\"minimum reduction of sentence a part payment after committal must secure, days\", 1, 1]."
+    },
+    {
+      "id": "CC-734.8-3-b",
+      "field": "quote",
+      "verdict": "defensible",
+      "reason": "The statement and conditions rest on 'after the execution of a warrant of committal' (the shared meaning, carried in the French single sentence). The quote starts at 'and no part payment shall be accepted', so the words that anchor the time limit are not in it (error pattern 79). The quote is verbatim and covers the fee bar itself.",
+      "suggested_fix": "Optionally quote the whole subsection from 'No amount offered in part payment of a penalty shall be accepted after the execution of a warrant of committal' to '...has been paid.'"
+    }
+  ],
+  "coverage_gaps": [],
+  "french_notes": [
+    "s. 734.8(3): the French joins both limbs in one 'à moins que' clause after 'après l'exécution du mandat', so the fee bar applies only after execution. The English second clause ('and no part payment shall be accepted until any fee ... has been paid') carries no such words. CC-734.8-3-b correctly encodes the shared narrower meaning (after execution); record the divergence in the block's verification record.",
+    "s. 734.8(3): the French 'une réduction de peine d'un nombre entier de jours' (a whole number of days) matches the English 'one day, or a whole number multiple of one day'. No divergence.",
+    "s. 734.3: the English 'shall be read as including a reference to the order as changed' and the French 'vaut mention de l'ordonnance modifiée' differ in form (inclusive in English, plain reference in French). They share the meaning that a reference reaches the changed order.",
+    "s. 734.3 scope: the French texts of s. 734(6) ('Le tribunal peut ordonner...') and s. 734.6(2) ('L'inscription vaut jugement...') contain no reference to 'ordonnance', while the English texts refer to 'the order'. Only s. 734.2(2) refers to the order in both languages among the provisions left without deeming edges.",
+    "s. 734.6(2): the French adds 'contre le délinquant' and 'devant ce tribunal'. The English is silent on both the judgment debtor and the court.",
+    "s. 734.8(1)(a): the French 'les amendes' is plural; the English 'the fine' is singular. There is no effect on the formula variable fine. In (b), the French 'la personne en défaut de paiement d'une amende' is the defined s. 734(3) phrase; the English says 'the defaulter'.",
+    "s. 734.5(a): the English 'licence, permit or other similar instrument' is rendered in French as 'un document — licence ou permis —'. Read with 'document' as the general class, the two agree. If 'licence ou permis' were read as exhaustive, the French would be narrower. The same wording recurs in s. 734.5(b) and (c). No finding is made; note it in the verification record.",
+    "s. 734(5), s. 734(4), s. 734.4(1)-(3), s. 734.7(3)-(4), s. 734.8(4): English and French read the same way for these rules."
+  ],
+  "summary": "16 rules and 144 fields judged: 4 wrong, 8 defensible, the rest right. Wrong: (1) CC-734.3-READ is missing a deeming edge to s. 734.2(2), which refers to 'the order' in both languages; edges to s. 734(6) and s. 734.6(2) are English-only references and should be added or recorded as left out. (2) CC-734.8-1 does not link CC-734-3, although (b)'s 'the defaulter' (French: 'la personne en défaut de paiement d'une amende') uses the s. 734(3) term inside its scope. (3) and (4) The conditions of CC-734.8-3-a and CC-734.8-3-b put the after-execution time limit on the offer, where both texts put it on the acceptance. Defensible: the 'two years less a day' amount, the CC-734.3-READ statement wording (English 'including') and its empty conditions, no displacement edge on CC-734.4-3-b, the CC-734.6-2 statement following the broader English, CC-734.7-4 as definition rather than applicationGate, the unit in the CC-734.8-3-a amounts label, and a CC-734.8-3-b quote that leaves out the after-execution words. No coverage gaps: every operative subsection and paragraph of ss. 734 to 734.8 has a rule. Quotes and edge words pass the verbatim check. No reviewer commentary in the statements (error pattern 95)."
+}

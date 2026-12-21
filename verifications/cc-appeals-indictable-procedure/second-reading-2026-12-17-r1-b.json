@@ -1,0 +1,83 @@
+{
+  "scope": "Reader B, round 1: CC ss. 683 to 685 (28 rules: CC-683-1-a, CC-683-1-b-i, CC-683-1-b-ii, CC-683-1-c, CC-683-1-d, CC-683-1-e, CC-683-1-f, CC-683-1-g, CC-683-2-a, CC-683-2-b, CC-683-2.1, CC-683-2.2, CC-683-2.3, CC-683-3, CC-683-3-COSTS, CC-683-4, CC-683-5, CC-683-5.1, CC-683-6, CC-683-7, CC-684-1, CC-684-2, CC-684-3-a, CC-684-3-b, CC-685-1-REFER, CC-685-1-DISMISS, CC-685-2-REFER, CC-685-2-DISMISS), English and French",
+  "rules_judged": 28,
+  "fields_judged": 252,
+  "findings": [
+    {
+      "id": "CC-685-1-REFER",
+      "field": "statement",
+      "verdict": "wrong",
+      "reason": "Silent single-language encoding of a bilingual divergence (error pattern 24 checklist item). English: 'a notice of appeal, which purports to be on a ground of appeal that involves a question of law alone'. French: 'un avis d'appel d'une condamnation, donné comme reposant sur un motif d'appel qui comporte une simple question de droit' (a notice of appeal AGAINST A CONVICTION). The French is narrower: it leaves out Crown appeals against acquittal (which are on questions of law alone) and sentence appeals. Under the shared-meaning rule the narrower French reading is the candidate common meaning, yet the statement encodes the broader English reading and says nothing about the French.",
+      "suggested_fix": "Record the divergence in the statement, for example: '... a notice of appeal (French: an appeal against a conviction, 'un avis d'appel d'une condamnation'; English has no such limit; the divergence is recorded for adjudication, and the shared meaning is the narrower French) which purports to be ...'. Choose the provisional reading explicitly and say why."
+    },
+    {
+      "id": "CC-685-1-REFER",
+      "field": "conditions",
+      "verdict": "wrong",
+      "reason": "This is the same defect as the statement finding, seen in the conditions. They do not record the French limit to a notice of appeal against a conviction ('avis d'appel d'une condamnation'), so the structured trigger is broader than the French text, with no recorded divergence. CC-685-1-DISMISS inherits the scope through 'an appeal ... referred under this section'.",
+      "suggested_fix": "Add a condition such as 'the notice of appeal is a notice of appeal against a conviction (French text only: \"avis d'appel d'une condamnation\"; English says \"a notice of appeal\"; bilingual divergence recorded)', or mark the English-only reading as provisional in the condition itself."
+    },
+    {
+      "id": "CC-683-3",
+      "field": "conditions",
+      "verdict": "wrong",
+      "reason": "The rule carries two limbs: the civil-appeal powers, and the power to 'issue any process that is necessary to enforce the orders or sentences of the court'. The conditions record only the first limb's limits ('in relation to proceedings in the court'; 'not mentioned in subsection (1)' and exercisable on civil appeals). They omit the process limb's own limit (the process must be necessary to enforce the court's orders or sentences), which appears only in the statement (error patterns 30 and 32). The costs carve-out written inside s. 683(3) ('but no costs shall be allowed ...') is also absent from the conditions. It is carried only by a self-targeting edge and by the separate CC-683-3-COSTS rule.",
+      "suggested_fix": "Split the conditions by limb: 'for the civil-appeal powers: the powers are exercised in relation to proceedings in the court, are not mentioned in s. 683(1), and may be exercised by the court on appeals in civil matters'; 'for the process power: the process is necessary to enforce the orders or sentences of the court'. Add 'the civil-appeal powers do not extend to allowing costs to the appellant or respondent on the hearing and determination of an appeal or on any proceedings preliminary or incidental to it (CC-683-3-COSTS)'."
+    },
+    {
+      "id": "CC-683-3",
+      "field": "overrides",
+      "verdict": "defensible",
+      "reason": "The exception edge targets '683(3)', the rule's own provision, so it resolves to itself or to its sibling CC-683-3-COSTS. Its words ('but no costs shall be allowed') lie outside this rule's quote and inside CC-683-3-COSTS's quote. The contract places an edge on the provision whose text contains the words. Both rules share provision 683(3), so the verbatim check passes, but the edge is a self-loop that tells a reader nothing the conditions could not.",
+      "suggested_fix": "Either move the exception edge onto CC-683-3-COSTS (whose quote contains the words), with a note naming CC-683-3 as the limited power, or drop the edge and record the costs carve-out in CC-683-3's conditions (see the conditions finding)."
+    },
+    {
+      "id": "CC-683-2.2",
+      "field": "overrides",
+      "verdict": "defensible",
+      "reason": "One subjectTo edge with the ranged target '714.1 to 714.8', whereas CC-683-2.3 records one edge per named section (715.25, 715.26) and the house convention (error pattern 36) asks for an edge to each named provision. The range covers 714.1, 714.2, 714.3, 714.4, 714.41, 714.5, 714.6, 714.7 and 714.8. None are encoded in this slice, so a single range edge loses nothing mechanically, but the treatment is inconsistent with its sibling rule.",
+      "suggested_fix": "Either keep the single range edge and say in its note that the range is outside the slice and is recorded as one target, or record one edge per section in the range (all targetEncoded false), matching CC-683-2.3."
+    },
+    {
+      "id": "CC-683-4",
+      "field": "kind",
+      "verdict": "defensible",
+      "reason": "'Any process ... may be executed anywhere in Canada' is a territorial scope rule, which the contract allows as kind definition (scope provisions, as in CC s. 8). It is equally readable as a power of whoever executes the process (a peace officer executing a warrant). The choice matches the block's treatment of s. 680(3) as definition.",
+      "suggested_fix": "None required. Optionally note in the statement that it is carried as a scope provision under the definition convention."
+    },
+    {
+      "id": "CC-683-6",
+      "field": "conditions",
+      "verdict": "defensible",
+      "reason": "Condition 'the order was made by the court of appeal under s. 683(5)' follows the English 'any order it makes under subsection (5)'. The French reads 'une ordonnance rendue en vertu du paragraphe (5)' (any order made under (5)), without 'it makes'. That is arguably broader: it would include an order made by a single judge under (5). The narrower English is the shared meaning, so the encoding is a sound reading, but the divergence is not recorded.",
+      "suggested_fix": "Add to the statement or condition: '(French: any order made under s. 683(5), not limited to orders the court itself makes; the narrower English is encoded as the shared meaning)'."
+    },
+    {
+      "id": "CC-683-7",
+      "field": "conditions",
+      "verdict": "defensible",
+      "reason": "Condition 'the offender is subject to a release order under s. 683(5.1)' follows the English. The French reads 'visé par une ordonnance rendue au titre du paragraphe (5.1)' (an order made under (5.1)). That is broader: under the French s. 683(5.1) the court may also 'ordonner que le délinquant contracte un engagement', which is itself an order. The narrower English (release order only) is the shared meaning, but the divergence is not recorded.",
+      "suggested_fix": "Record in the statement or condition: '(French: any order made under s. 683(5.1), which would include an order to enter into a recognizance; the narrower English release order is encoded as the shared meaning)'."
+    },
+    {
+      "id": "CC-685-1-DISMISS",
+      "field": "conditions",
+      "verdict": "defensible",
+      "reason": "The condition says 'the appeal is referred under s. 685(1)', while the enacted words are 'where an appeal is referred under this section' (s. 685 as a whole). Narrowing to (1) is supported by the French ('renvoyé devant la cour d'appel en vertu du présent article': referred to the court of appeal, which only a subsection (1) referral does; a subsection (2) referral goes to a single judge). Still, the cited subsection is the drafter's inference, not the text (error pattern 25 check).",
+      "suggested_fix": "Phrase it as 'the appeal is referred to the court of appeal under s. 685 (a referral under s. 685(1); s. 685(2) referrals go to a single judge)'."
+    }
+  ],
+  "coverage_gaps": [],
+  "french_notes": [
+    "s. 685(1): the French limits the referral to 'un avis d'appel d'une condamnation' (appeal against a conviction); the English says 'a notice of appeal'. Not recorded in the draft: see the wrong findings on CC-685-1-REFER.",
+    "s. 683(6): English 'any order it makes under subsection (5)'; French 'une ordonnance rendue en vertu du paragraphe (5)' (no 'it makes'). The narrower English is encoded; record it.",
+    "s. 683(7): English 'release order under subsection (5.1)'; French 'une ordonnance rendue au titre du paragraphe (5.1)' (any order under (5.1), which would include the order to enter into a recognizance). The narrower English is encoded; record it.",
+    "s. 683(5): English 'has been filed in the court of appeal'; French 'ont été déposés' with no forum named. The English is the narrower shared meaning and the encoding follows it. French 'jusqu'à décision définitive sur l'appel' matches 'until the appeal has been determined'. No change needed; noting only.",
+    "s. 684(2): French 'le procureur général en cause' for 'the Attorney General who is the appellant or respondent, as the case may be'; French 'ne bénéficie pas de l'aide juridique prévue par un régime provincial' for 'legal aid is not granted ... pursuant to a provincial legal aid program'. Same substance.",
+    "s. 684(3): French has the registrar taxing 'les honoraires et les dépenses' 'si le procureur général et ce dernier ne s'entendent pas sur leur montant' (disagreement on amount), and the application is 'sur demande du procureur général ou de l'avocat'. English: 'cannot agree on fees or disbursements', and the registrar taxes 'the disputed fees and disbursements'. Same substance; the CC-684-3-a / CC-684-3-b split reads correctly in both languages.",
+    "s. 683(2.1): French 'si elle estime l'un ou l'autre de ces moyens satisfaisants' matches 'if the technological means is satisfactory to the court'.",
+    "s. 683(1): the French chapeau, the (b)(i)/(ii) alternatives ('ou bien ... ou bien'), the conjunctive (e)(i)/(ii) ('à la fois') and the (g) 'à moins que' carve-out all match the encoded rules.",
+    "s. 685(2): the French 'aurait dû être déposé devant un autre tribunal' and the dismissal by 'celui-ci' (the judge) match; there is no frivolous or vexatious test in either language, and the draft correctly adds none."
+  ],
+  "summary": "28 rules and 252 fields judged against the English and French text and the contract. 3 wrong, 6 defensible, no coverage gaps (every operative subsection and split paragraph of ss. 683 to 685 is encoded). All quotes and edge words are verbatim substrings of the English section text, and quotes do not cross marginal notes. No formulas, amounts or defLinks are expected or present. Kinds, actors and the chapeau conditions on the s. 683(1) paragraph rules are right throughout. Wrong: (1)-(2) CC-685-1-REFER statement and conditions silently follow the English 'a notice of appeal'. The French limits s. 685(1) to 'un avis d'appel d'une condamnation' (appeal against a conviction), a narrower meaning that must at least be recorded for adjudication. (3) CC-683-3 conditions omit the process limb's necessity limit ('necessary to enforce the orders or sentences of the court') and the in-provision costs carve-out. Defensible: the CC-683-3 self-targeting exception edge; the single ranged edge on CC-683-2.2 against per-section edges on CC-683-2.3; CC-683-4 as definition; unrecorded broader-French readings in ss. 683(6) and 683(7), where the encoding of the narrower English is sound but should say so; CC-685-1-DISMISS citing s. 685(1) where the text says 'this section'. A minor observation outside the nine fields: ids CC-683-2-a and CC-683-2-b read like paragraphs 683(2)(a) and (b), which do not exist. Suffixes such as -EXAMINE and -INQUIRY would avoid the confusion."
+}

@@ -1,0 +1,59 @@
+{
+  "scope": "Round 3, judged fresh: the 5 rules revised after round 2 (ETA-285.1-5, ETA-285.1-8-a, ETA-285.1-12-b, ETA-285.1-12-c, ETA-285.1-15-b), all 9 fields each, against the official English and French texts of s. 285.1, docs/rule-shape.md and the error-patterns checklist. Quotes and edge words were also checked mechanically as verbatim substrings of the English text (all pass).",
+  "rules_judged": 5,
+  "fields_judged": 45,
+  "findings": [
+    {
+      "id": "ETA-285.1-5",
+      "field": "formula",
+      "verdict": "defensible",
+      "reason": "Clause (b)(ii) takes 50% of 'the total of all amounts each of which is' an (A), (B) or (C) amount, so one false statement relevant to net tax for several reporting periods, or to several tax-payable amounts or rebates, yields several amounts per clause. The formula takes exactly one amount per clause. Each branch is correctly floored (excess for (A) under s. 125, and for the 'amount, if any, by which' wording in (B) and (C)), the comparators (greater of $1,000; lesser of the cap and the 50% amount) and literals match both texts, and the statement does say the formula takes one amount per clause, so this is a disclosed limit of the expression type rather than an error.",
+      "suggested_fix": "Keep the formula, and make the limit explicit in the statement, for example: 'Where the false statement is relevant to more than one reporting period, tax-payable amount or rebate, the further amounts under (A), (B) or (C) are not encoded; the formula takes one amount per clause.' (Alternatively, define each variable pair as the per-clause totals of the floored amounts and say so.)"
+    },
+    {
+      "id": "ETA-285.1-5",
+      "field": "defLinks",
+      "verdict": "defensible",
+      "reason": "The formula's grossCompensation variable is, by the statement's own words, the amount 'after the s. 285.1(12)(c) exclusion'. Under error pattern 17 (a quantity another provision adjusts or deems that the formula consumes), a link to the in-block rule ETA-285.1-12-c would make that dependency traceable. The existing links (GC, FS) are correct and complete for terms the s. 285.1(5) text itself uses.",
+      "suggested_fix": "Add ETA-285.1-12-c to defLinks, or leave as is and rely on the statement's reference (the same choice applies to ETA-285.1-3-a and ETA-285.1-12-b, outside this round's scope)."
+    },
+    {
+      "id": "ETA-285.1-8-a",
+      "field": "overrides",
+      "verdict": "defensible",
+      "reason": "One deeming occurrence, one deeming edge, words verbatim: correct under error pattern 15. The deeming applies 'for the purpose of applying this section (other than subsections (4) and (5))', so it also governs the per-statement penalty amount in s. 285.1(3)(a) and (3)(b), not only liability under s. 285.1(2). Recording only 285.1(2) as the target is a reasonable choice of principal effect (the condition list records the (4)/(5) carve-out), but per pattern 55 a reader could expect the scope to show. The edge note's 'in one planning or valuation activity' is looser than the text ('one or more planning activities ... in respect of a particular arrangement ...'), though notes are free text.",
+      "suggested_fix": "Either set the target to the scope words 'this section (other than subsections (4) and (5))', or add companion deeming edges (empty notes) to 285.1(3)(a) and 285.1(3)(b); optionally reword the note to 'one or more planning activities in respect of a particular arrangement, entity, plan, property or scheme, or one valuation activity in respect of a particular property or service'."
+    },
+    {
+      "id": "ETA-285.1-12-b",
+      "field": "conditions",
+      "verdict": "defensible",
+      "reason": "The three conditions are faithful to s. 285.1(12)(b) in both languages, but the chapeau's scope limit 'For the purpose of applying this section' ('dans le cadre du présent article') is carried only in the statement ('For s. 285.1'), not in conditions. Error pattern 42 asks that scope limits of conditional definition rules be recorded in conditions; this one matters because s. 285.03(1) has its own 'gross entitlements' definition to which the exclusion does not apply.",
+      "suggested_fix": "Add a condition: 'the gross entitlements are being determined for the purpose of applying s. 285.1'."
+    },
+    {
+      "id": "ETA-285.1-12-c",
+      "field": "conditions",
+      "verdict": "defensible",
+      "reason": "Same as ETA-285.1-12-b: the s. 285.1(12) chapeau's scope limit 'For the purpose of applying this section' is in the statement but not in conditions (error pattern 42). The three conditions given are otherwise faithful to both texts, including the 'to the extent that the false statement was used' limit ('dans la mesure où cet énoncé a été utilisé') and the void-assessment carve-out.",
+      "suggested_fix": "Add a condition: 'the gross compensation is being determined for the purpose of applying s. 285.1'."
+    },
+    {
+      "id": "ETA-285.1-15-b",
+      "field": "quote",
+      "verdict": "defensible",
+      "reason": "The quote is verbatim and covers paragraph (b)'s operative words, but the statement and conditions restate the s. 285.1(15) chapeau (the employee carve-outs for a specified employee and an employee engaged in an excluded activity, and employment by the other person), which the quote does not cover (error pattern 79). A contiguous quote would have to run through paragraph (a), so stopping at (b) is a reasonable choice, and the sibling ETA-285.1-15-a's quote does carry the chapeau verbatim, so the carve-outs are checked there.",
+      "suggested_fix": "Either extend the quote to the whole of s. 285.1(15) from 'If an employee' to the end of (b), or keep it and note in the statement that the chapeau's words are quoted in ETA-285.1-15-a."
+    }
+  ],
+  "coverage_gaps": [
+    "None within scope: s. 285.1(5) is one rule; (8)(a) and (8)(b), (12)(a) to (c) and (15)(a) and (b) are each their own records. Every in-block term the five rules' texts use (gross compensation, false statement, gross entitlements, planning activity, valuation activity, participate, entity, property, excluded activity) is linked; no surplus links found."
+  ],
+  "french_notes": [
+    "s. 285.1(5)(b)(ii)(B) and (C): the French says 'l'excédent éventuel du montant visé à la division (A) sur le montant visé à la division (B)' while the two amounts are labelled subdivisions (I) and (II). Read literally the cross-reference points at clauses (A) and (B) of the same subparagraph, which is circular; read in context (the colon introducing (I) and (II)) both versions mean the excess of (I) over (II). The shared meaning is the one encoded; not a substantive divergence, but worth a line in the block's bilingual notes.",
+    "s. 285.1(8)(a)(i) (and (8)(b)): English lists 'arrangement, entity, plan, property or scheme'; French lists 'entité ... arrangement, bien, mécanisme, plan ou régime' (scheme rendered by both 'mécanisme' and 'régime'). The French list is at least as wide; the shared meaning is what ETA-285.1-8-a encodes. No divergence to record.",
+    "s. 285.1(8) chapeau: 'For the purpose of applying this section (other than subsections (4) and (5))' / 'dans le cadre du présent article, sauf les paragraphes (4) et (5)': same scope. 'two or more' / 'plusieurs': same.",
+    "s. 285.1(12)(b) and (c), (15)(b) and (5)(a), (b)(i): French matches the encoded readings (gross entitlements 'droits à paiement', gross compensation 'rétribution brute', 'dans la mesure où cet énoncé a été utilisé', 'sa conduite est réputée être celle de l'autre personne pour l'application de l'article 285 à celle-ci', '1 000 $', '100 000 $', '50 %')."
+  ],
+  "summary": "45 fields judged across 5 rules: 0 wrong, 6 defensible, 39 right. Kinds, actors, statements, amounts and formulas are right (the s. 285.1(5) formula's comparators, literals and nil floors match both texts, including the s. 125 floor on A - B). Defensible: (1) the s. 285.1(5) formula takes one amount per clause (A)/(B)/(C) where the text totals all such amounts, disclosed in the statement but worth stating explicitly; (2) ETA-285.1-5 could link ETA-285.1-12-c, whose exclusion its grossCompensation variable consumes; (3) ETA-285.1-8-a's deeming edge targets only s. 285.1(2) though the deeming applies section-wide (other than (4) and (5)); (4)-(5) ETA-285.1-12-b and -12-c carry the 'for the purpose of applying this section' scope in the statement only, not in conditions; (6) ETA-285.1-15-b's quote stops at paragraph (b) while its conditions restate the chapeau (quoted in sibling 15-a)."
+}

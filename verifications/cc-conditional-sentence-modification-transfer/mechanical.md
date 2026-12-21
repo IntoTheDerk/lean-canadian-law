@@ -1,0 +1,8 @@
+# Mechanical validation
+
+The exact base is `77fdacd041d27783d12183ec2e5771370245bd2a`. Main passed both its Lean and semantic workflows. [Lean baseline](https://github.com/richardsondx/lean-canadian-law/actions/runs/49982912331) · [Semantic baseline](https://github.com/richardsondx/lean-canadian-law/actions/runs/49982912347)
+
+- The generator validated both source labels and their paired coverage dates, exact English quotes and override words, French inline counterparts, linked definitions, and seven-, 14- and 30-day anchors. It generated 17 rules, three edges including one resolved in the slice, 43 definition links and 21 prose conditions.
+- Lean 4.23.0 compiled the actual sentencing commencement and conditional eligibility dependency modules from the checked-out source. The core, Foundations General and Supreme Court appeal definition dependencies were reused from a locally compiled overlay only after their source blobs and toolchain were verified unchanged. The corrected slice compiled and checked six structural properties, three combinations and nine golden assertions. The aggregate runs in PR CI.
+- The Layer 1 scan reported 17 rules and zero unaccounted items. Committed-only goldens and counts passed. The design linter reported 87 pre-existing warnings and zero errors, with no warning in the new slice.
+- The final corrected Lean SHA-256 is `c43e55e87e9e941ffc90b2cdd183fe2cf66ce10d155fd6fae659c279249522ea`. The author-source seal SHA-256 is `7db8d5f50b47fbae73b6fda504cedc6f531202b16d4c38667033089bd0ca9e22`. The independent Steward preseal SHA-256 is `e7711dc158f1a28aa477c35142f21d60b5ec902400937e0ce2665fb7149e070c`.

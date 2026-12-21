@@ -2,7 +2,24 @@ name: Steward policy tests
 on:
   pull_request:
     paths:
+      - tools/regional_merges.py
+      - docs/regional-sources.json
+      - .github/workflows/regional-merges.yml
+      - tests/test_regional_merges.py
+      - tools/claim_gate.py
+      - tests/test_claim_gate.py
+      - docs/claim-catalog.json
+      - docs/regional-reviews.json
+      - tools/claim_cap.py
+      - tests/test_claim_cap.py
+      - tools/steward_text.py
+      - tools/steward_text_verifier.py
+      - tests/test_steward_text.py
+      - tests/test_steward_nbc_replay.py
+      - docs/steward-text.json
+      - .github/workflows/steward-text.yml
       - tools/steward_cycle.py
+      - tools/meaning_model.py
       - tests/test_steward_cycle.py
       - .github/workflows/auto-resolve.yml
       - .github/workflows/steward-tests.yml
@@ -15,4 +32,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - run: python3 -m unittest discover -s tests -p test_steward_cycle.py
+      - run: python3 -m unittest discover -s tests -p 'test_steward*.py'
+      - run: python3 -m unittest discover -s tests -p test_claim_cap.py
+      - run: python3 -m unittest discover -s tests -p test_claim_gate.py
+      - run: python3 -m unittest discover -s tests -p test_regional_merges.py

@@ -1,0 +1,9 @@
+# Miscarriages of Justice mechanical record
+
+Claim #1392. Draft base `e61a79adacf15d7d7cc03c861c40697e563e59a6`. The exact second-reading generator and export digests are recorded in the independent review.
+
+- `python3 tools/rules_cc-appeals-miscarriages.py` passed: 17 rules, 2 edges (both marked unencoded), 3 definition links, 21 prose conditions, 2 combinations, 9 golden theorems. All quote, override-words and section checks passed. Both XML inputs were restricted to the six uniquely matching live Body sections.
+- `python3 tools/accounting.py --rules results/cc-appeals-miscarriages-rules.json --xml <operative English XML packet>` reported 17 rules and 1 raw override/T1 flag. The first pass on the pinned full English XML found the same item and no others. The phrase “not subject to appeal” in s. 696.3(4) creates a direct appeal bar. It identifies no displaced target or governing source. Steward adjudicated the phrase match as a false positive and the bar remains encoded as a prohibition. There are zero unresolved accounting items.
+- `lake env lean CaLaw/Rules/MiscarriagesOfJustice.lean` exited 0 on both the first draft and the final corrected slice with Lean 4.23.0. Before the focused run, the compiler dependency `CaLaw/Rules.lean` and toolchain pin were compared byte for byte against the trusted local `law-layer2-steward` worktree. The matching `Rules.olean` was copied to this worktree's local Lake build directory. The full build on the pull-request head is a distinct CI gate.
+- `python3 tools/check_golden.py --committed-only` reproduced every committed-file expectation. `python3 tools/check_counts.py` agreed with every recountable CSV.
+- `python3 tools/check_design_rules.py` reported 0 errors and 81 existing repo warnings. The new slice contains all six closing theorems and no `sorry` or `native_decide`.

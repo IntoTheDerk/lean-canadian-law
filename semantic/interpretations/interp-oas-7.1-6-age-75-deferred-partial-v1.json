@@ -1,0 +1,36 @@
+{
+  "interpretation_bundle_id": "interp-oas-7.1-6-age-75-deferred-partial-v1",
+  "provision": "Old Age Security Act s. 7.1(6)",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:O-9:7.1(6)",
+      "language": "en",
+      "text": "Partial monthly pension — persons aged 75 years or older(6)Beginning in the payment quarter commencing on July 1, 2022, for the period that begins in the month after the month in which a person attains 75 years of age, the amount of the partial monthly pension, as it is increased under subsection (2), is increased by 10%.",
+      "sha256": "b5b75f752a1efe03d4194a7fd4e5956712717c594215d6a4d176c82b6220579c"
+    },
+    {
+      "source_id": "laws-lois-xml:O-9:7.1(6)",
+      "language": "fr",
+      "text": "Pension partielle — soixante-quinze ans et plus(6)À compter du trimestre de paiement commençant le 1er juillet 2022, le montant de la pension partielle, majoré au titre du paragraphe (2), est majoré de dix pour cent pour la période commençant le mois suivant celui où la personne atteint l’âge de soixante-quinze ans.",
+      "sha256": "332685d693a41438eb023655cbc1f3ab7f377fc91aa42e52ba26adc2c1dd6857"
+    }
+  ],
+  "readings": {
+    "en": "Beginning in the payment quarter commencing on July 1, 2022, for the period that begins in the month after the month in which a person attains 75 years of age, the amount of the partial monthly pension, as it is increased under subsection (2), is increased by 10%. Formal term: base + 10/100 * base, when quarterStart >= 2022-07-01 and month > attained75.",
+    "fr": "The French gives the same increase, 'majoré de dix pour cent', on 'la pension partielle, majoré au titre du paragraphe (2)', for 'la période commençant le mois suivant celui où la personne atteint l'âge de soixante-quinze ans', from the 'trimestre de paiement commençant le 1er juillet 2022'.",
+    "joint": "Both versions add ten hundredths of the named amount, which is eleven tenths of it, and both start the period in the month after the month of attaining 75, in payment quarters commencing on or after July 1, 2022."
+  },
+  "assumptions": [
+    "deferredPartial is supplied as the partial monthly pension as increased under subsection 7.1(2), as an exact amount with a positive denominator.",
+    "quarterStart is the day the payment quarter commences, written YYYYMMDD. month is the month the amount is for and attained75 is the month in which the person attains 75 years of age, both written YYYYMM.",
+    "The month the amount is for falls in the supplied payment quarter. The two are separate inputs and their consistency is not checked."
+  ],
+  "unresolved": [
+    "Calculation of the deferred partial pension under subsection 7.1(2).",
+    "How the month in which a person attains 75 years of age is determined from a date of birth.",
+    "Which payment quarter a month belongs to.",
+    "Rounding of the monthly amount to cents for payment. The proof keeps the exact fraction."
+  ],
+  "authorities": []
+}

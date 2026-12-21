@@ -1,30 +1,6 @@
-# CI for the semantic bindings (Semantica).
-#
-# Every PR to main must report the required semantic-checks context.
-# Push runs remain limited to changes affecting semantic verification.
-# The workflow uses no secrets and its token is read only.
-#
-# What a green run proves:
-#   - every binding that semantic/coverage.json counts as bound
-#     still verifies against the recorded interpretation, checked
-#     by the reusable Semantica action pinned to the merged
-#     universal-layer commit of richardsondx/semantica (the same
-#     frozen version 1 protocols semantica.toml records; the
-#     pinned commit also carries the fix that classifies a
-#     missing module or declaration as an operational error,
-#     never as REFUTED);
-#   - no binding is REFUTED.
-#
-# Always summarize the JSON, including failures. Both the action and the
-# verdict must succeed. Missing or duplicate required results fail the job.
-# A fresh checkout carries no stored envelopes under
-# semantic/envelopes/, so `semantica check --changed` verifies
-# every binding in full on every run; nothing is skipped as
-# fresh. Build both targets here so Semantica's internal
-# `lake build` finds the default CaLaw target up to date even on
-# a cold runner. Its 900-second timeout can expire on a full build.
-# The checker modules also need the optional CaLawSemantics target.
-
+# Every PR checks all bindings in an isolated workspace built from the
+# consumer's semantic import closure. Committed evidence never supplies a verdict.
+# Replay must agree with the regenerated envelopes before publishing coverage.
 name: semantic-checks
 
 permissions:
@@ -37,6 +13,8 @@ concurrency:
 on:
   push:
     paths:
+      - "vendor/**"
+      - "tests/test_semantic_labour.py"
       - "CaLaw/Rules/**"
       - "CaLaw/Rules.lean"
       - "CaLawSemantics.lean"
@@ -44,6 +22,8 @@ on:
       - "tools/semantic_coverage.py"
       - "tools/semantics/**"
       - "tests/test_semantic_coverage.py"
+      - "tests/test_semantic_v2.py"
+      - "lake-manifest.json"
       - "docs/source-commit.txt"
       - "docs/rules-blocks.json"
       - "results/*-rules.json"
@@ -63,7 +43,7 @@ on:
 jobs:
   semantic-checks:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 330
     steps:
       - uses: actions/checkout@v4
       - name: Test verdict policy
@@ -76,16 +56,29 @@ jobs:
         uses: leanprover/lean-action@v1
         with:
           build-args: "CaLaw CaLawSemantics"
+      - name: Check positive and negative Criminal Code examples
+        run: lake env lean tests/CriminalMeaningCases.lean
+      - name: Resolve bilingual bundles and prepare the proof workspace
+        run: python3 tools/semantics/v2.py prepare
       - name: Semantica binding checks
         id: semantica
-        uses: richardsondx/semantica/.github/actions/semantica-check@8b25b04ff58705045480408d93278ff66557d966
+        uses: richardsondx/semantica/.github/actions/semantica-check@88cd5754ad40a5fe5449420aaf77685029b64f15
         with:
-          semantica-ref: "8b25b04ff58705045480408d93278ff66557d966"
-          project-dir: "."
+          semantica-ref: "88cd5754ad40a5fe5449420aaf77685029b64f15"
+          project-dir: ".lake/semantic-v2"
           bindings-path: "semantic/bindings.json"
       - name: Verdict
         if: always()
         run: python3 tools/semantic_ci_verdict.py
+      - name: Save fresh certificates for review
+        uses: actions/upload-artifact@v4
+        with:
+          name: issued-certificates
+          path: .lake/semantic-v2/semantic/certificates/*.json
+          include-hidden-files: true
+          if-no-files-found: error
+      - name: Replay each v2 proof and compare committed certificates
+        run: python3 tools/semantics/v2.py replay --jobs 2
       - name: Publish scoped federal coverage
         run: |
           python3 tools/semantic_coverage.py semantica-check.json current-coverage

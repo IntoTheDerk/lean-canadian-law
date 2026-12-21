@@ -1373,7 +1373,7 @@ def render(rules, labels, definition_ids, path):
     )
     lines.append(
         "-- Criminal Code (C-46): rules block cc-authority-peace-officers "
-        "(ss. 46(5), 57, 58 and 70.1(9))."
+        "(Part I, ss. 25 to 33)."
     )
     lines.append("import CaLaw.Rules")
     lines.append("")

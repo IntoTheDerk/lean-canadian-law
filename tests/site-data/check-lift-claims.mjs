@@ -34,6 +34,7 @@ let scenario = { openIssues: [], openPrs: [] };
 const ok = data => ({ ok: true, status: 200, json: async () => data });
 globalThis.fetch = async url => {
   const path = url.slice(repo.length);
+  if (path.startsWith("/commits?")) return ok(commitHistory);
   if (path.startsWith("/issues/comments?")) return ok([]);
   if (path.startsWith("/pulls?state=open")) return ok(scenario.openPrs);
   if (path.startsWith("/pulls?state=closed")) return ok([]);
@@ -46,7 +47,7 @@ globalThis.fetch = async url => {
 };
 
 const dir = mkdtempSync(join(tmpdir(), "site-lift-claims-"));
-const generator = fixture(dir);
+const { generator, commitHistory } = fixture(dir);
 const run = async name => {
   const out = join(dir, name + ".json");
   process.argv[2] = out;
@@ -61,6 +62,17 @@ try {
   assert.equal(blc["cc-parties-defences"].state, "unclaimed");
   assert.equal(blc["cc-murder-manslaughter"].state, "unclaimed");
   assert.equal(Object.values(blc).filter(e => e.state === "claimed").length, 0);
+  assert.equal(data.federalPicture.layers.lifting.blocksLiftClaimed, 0);
+
+  const meaning = { ...openLiftClaim, title: "Meaning: cc-parties-defences" };
+  scenario = { openIssues: [{ ...meaning, number: 999 }, meaning], openPrs: [] };
+  data = await run("meaning");
+  assert.equal(data.meaningClaims["cc-parties-defences"].issue, 988);
+  assert.equal(data.federalPicture.blockLiftClaims["cc-parties-defences"].state, "unclaimed");
+  scenario = { openIssues: [], openPrs: [{ ...openLiftPr, title: "Meaning cc-murder-manslaughter: proof" }] };
+  data = await run("meaning-review");
+  assert.equal(data.meaningClaims["cc-murder-manslaughter"].pr, 991);
+  assert.equal(data.meaningClaims["cc-parties-defences"], undefined);
   assert.equal(data.federalPicture.layers.lifting.blocksLiftClaimed, 0);
 
   // An open lift claim claims its block, and only its block.

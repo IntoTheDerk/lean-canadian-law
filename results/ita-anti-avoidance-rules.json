@@ -293,10 +293,12 @@
   "section": "245",
   "kind": "penalty",
   "actor": "a person whose tax consequences for a taxation year are determined under subsection 245(2) in respect of an undisclosed transaction",
-  "statement": "If subsection 245(2) applies to determine the tax consequences to a person for a taxation year in respect of a transaction not disclosed to the Minister in accordance with section 237.3 or 237.4, the person is liable to a penalty equal to (A + B) x 25% - C, where A is the increase in tax payable under the Act for the year resulting from subsection 245(2), B is the amount by which the total of amounts that would have been deemed paid on account of the person's Part I tax payable for the year if subsection 245(2) had not applied in respect of the transaction exceeds the total of amounts deemed paid on account of that tax for the year, and C is a subsection 163(2) penalty payable by the person to the extent it is in respect of the transaction or a series that includes it and did not reduce a subsection 245(5.1) penalty payable by the person in a preceding taxation year. Under section 257, a negative algebraic formula result is deemed nil, so the penalty cannot be less than zero.",
+  "statement": "If subsection 245(2) applies to determine the tax consequences to a person for a taxation year in respect of a transaction not disclosed by the person to the Minister in accordance with section 237.3 or 237.4, the person is liable to a penalty equal to (A + B) x 25% - C, where A is the increase in the amount of tax payable by the person under the Act for the year resulting from the application of subsection 245(2) in respect of the transaction, B is the amount by which the total of amounts that would have been deemed paid on account of the person's Part I tax payable for the year if subsection 245(2) had not applied in respect of the transaction exceeds the total of amounts deemed paid on account of that tax for the year, and C is a subsection 163(2) penalty payable by the person to the extent it is in respect of the transaction or a series that includes it and did not reduce a subsection 245(5.1) penalty payable by the person in a preceding taxation year. Under section 257, a negative algebraic formula result is deemed nil, so the penalty cannot be less than zero.",
   "conditions": [
    "Subsection 245(2) applies to determine the person's tax consequences for the taxation year in respect of a transaction",
-   "The transaction was not disclosed by the person to the Minister in accordance with section 237.3 or 237.4"
+   "The transaction was not disclosed by the person to the Minister in accordance with section 237.3 or 237.4",
+   "C is limited to a subsection 163(2) penalty payable by the person to the extent that it is in respect of the transaction or a series that includes the transaction",
+   "The subsection 163(2) penalty did not reduce the person's penalty under subsection 245(5.1) in a preceding taxation year"
   ],
   "overrides": [],
   "quote": "the person is liable to a penalty for the taxation year equal to the amount determined by the formula (A + B) × 25% − C",
@@ -337,24 +339,14 @@
   "itaAaCond": [
    "and",
    [
-    "and",
-    [
-     "fact",
-     "s245_2AppliesToAvoidanceTransaction"
-    ],
-    [
-     "not",
-     [
-      "fact",
-      "disclosedUnderS237_3Or237_4"
-     ]
-    ]
+    "fact",
+    "s245_2AppliesToAvoidanceTransaction"
    ],
    [
     "not",
     [
      "fact",
-     "s245_5_2RelianceExceptionApplies"
+     "personDisclosedUnderS237_3Or237_4"
     ]
    ]
   ]
@@ -1193,7 +1185,7 @@
   "section": "69",
   "kind": "definition",
   "actor": "a taxpayer disposing of property below FMV in a series to use an unaffiliated person's tax attributes or exemption",
-  "statement": "Where as part of a series of transactions or events a taxpayer disposes of property for proceeds less than FMV and one of the main purposes of the series can reasonably be considered to be (a) obtaining the benefit of a deduction (other than ss. 110.6, 110.61 or 110.62 on shares acquired under s. 85(3) or 98(3)) or undeducted balance available to a person not affiliated with the taxpayer immediately before the series began (reading s. 251.1 without s. 251.1(3)), or (b) obtaining the benefit of a tax exemption available to any person on a subsequent disposition of the property or substituted property, then notwithstanding any other provision of the Act, if the subsequent disposition occurs or arrangements for it are made before 3 years after the disposition, the taxpayer is deemed to have disposed of the property at FMV. 'One of the main purposes' is a judgment call (named gap); 'affiliated' (s. 251.1) is a named gap.",
+  "statement": "Where as part of a series of transactions or events a taxpayer disposes of property for proceeds less than FMV and one of the main purposes of the series can reasonably be considered to be (a) obtaining the benefit of a deduction (other than ss. 110.6, 110.61 or 110.62 on shares acquired under s. 85(3) or 98(3)) or undeducted balance available to a person not affiliated with the taxpayer immediately before the series began (reading s. 251.1 without reference to the definition 'controlled' in s. 251.1(3)), or (b) obtaining the benefit of a tax exemption available to any person on a subsequent disposition of the property or substituted property, then notwithstanding any other provision of the Act, if the subsequent disposition occurs or arrangements for it are made before 3 years after the disposition, the taxpayer is deemed to have disposed of the property at FMV. 'One of the main purposes' is a judgment call (named gap); 'affiliated' (s. 251.1) is a named gap.",
   "conditions": [
    "Disposition of property for proceeds less than FMV as part of a series of transactions or events",
    "One of the main purposes of the series is to obtain the benefit of an unaffiliated person's deduction/balance or any person's tax exemption on a subsequent disposition",
@@ -1803,12 +1795,13 @@
   "provision": "74.4(2)",
   "section": "74.4",
   "kind": "definition",
-  "actor": "an individual who transferred or lent property to a non-small-business corporation to reduce income and benefit a designated person",
-  "statement": "Where an individual transfers or lends property to a corporation and one of the main purposes may reasonably be considered to be reducing the individual's income and benefiting a designated person, then for any period throughout which (a) the designated person would be a specified shareholder (reading s. 248(1) without paragraphs (a) and (d) and excluding small business corporations from related corporations), (b) the individual was resident in Canada, and (c) the corporation was not a small business corporation, the individual is deemed to have received as interest in the year the amount, if any, by which (d) interest on the outstanding amount at the prescribed rate exceeds the total of (e) actual interest received on the transfer/loan, (f) taxable dividends included under s. 82(1) or 90(1) (other than s. 84 deemed dividends) on excluded-consideration shares, and (g) taxable dividends included in the designated person's split income. The typed formula computes excess(prescribedInterest, interestReceived + dividendsIncluded + splitIncomeDividends). 'One of the main purposes' is a judgment call; 'specified shareholder', 'small business corporation', and 'split income' are named gaps.",
+  "actor": "an individual who transferred or lent property to a corporation to reduce income and benefit a designated person",
+  "statement": "Where an individual transfers or lends property to a corporation and one of the main purposes may reasonably be considered to be reducing the individual's income and benefiting a designated person, then for any period after the loan or transfer throughout which (a) the person is a designated person and would be a specified shareholder (reading s. 248(1) without paragraphs (a) and (d) and excluding small business corporations from related corporations), (b) the individual was resident in Canada, and (c) the corporation was not a small business corporation, the individual is deemed to have received as interest in the year the amount, if any, by which (d) interest on the outstanding amount at the prescribed rate exceeds the total of (e) actual interest received in the year by the individual on the transfer/loan, (f) amounts included in the individual's income for the year under s. 82(1) or 90(1) in respect of taxable dividends received by the individual in the year (other than s. 84 deemed dividends) on shares received from the corporation as transfer consideration or loan repayment (or substituted shares) that were excluded consideration at receipt, and (g) where the designated person is a specified individual in relation to the year, the amount required to be included in computing the designated person's income for the year in respect of all taxable dividends received by the designated person that (i) can reasonably be considered to be part of the benefit sought to be conferred and (ii) are included in computing the designated person's split income for any taxation year. The typed formula computes excess(prescribedInterest, interestReceived + dividendsIncluded + splitIncomeDividends). 'One of the main purposes' and 'can reasonably be considered to be part of the benefit sought to be conferred' are judgment calls; 'specified shareholder', 'small business corporation', 'prescribed rate of interest', 'specified individual', and 'split income' are named gaps.",
   "conditions": [
    "Individual transferred or lent property to a corporation",
    "One of the main purposes may reasonably be considered to be reducing the individual's income and benefiting a designated person",
-   "Throughout the period: the designated person is a modified specified shareholder, the individual is resident in Canada, and the corporation is not a small business corporation"
+   "Throughout a period after the transfer or loan in the year: the designated person is a designated person and modified specified shareholder, the individual is resident in Canada, and the corporation is not a small business corporation",
+   "Paragraph (g) splitIncomeDividends offset applies only to the income-inclusion amount for the year in respect of taxable dividends received where the designated person is a specified individual in relation to the year and the dividends (i) can reasonably be considered to be part of the benefit sought to be conferred and (ii) are included in computing the designated person's split income for any taxation year"
   ],
   "overrides": [
    {

@@ -1,0 +1,94 @@
+{
+  "scope": "Reader B, round 1: Criminal Code s. 737 (17 rules: CC-737-1, CC-737-2-a, CC-737-2-b-i, CC-737-2-b-ii, CC-737-2.1, CC-737-2.2, CC-737-2.3, CC-737-2.4, CC-737-3, CC-737-4, CC-737-5, CC-737-5-DIRECT, CC-737-6, CC-737-7, CC-737-7-a, CC-737-7-b, CC-737-8), English and French",
+  "rules_judged": 17,
+  "fields_judged": 153,
+  "findings": [
+    {
+      "id": "CC-737-2.2",
+      "field": "conditions",
+      "verdict": "wrong",
+      "reason": "The definition is limited by its own text to 'For the purposes of subsection (2.1)' ('Pour l'application du paragraphe (2.1)'). The statement carries the scope limit but conditions is []. Under error pattern 42, a definition's 'for the purposes of' scope limit belongs in conditions; a definition is not unconditional by default.",
+      "suggested_fix": "conditions: [\"for the purposes of s. 737(2.1)\"]"
+    },
+    {
+      "id": "CC-737-2.3",
+      "field": "conditions",
+      "verdict": "wrong",
+      "reason": "Same as CC-737-2.2: the text limits the clarification to 'for the purposes of subsection (2.2)' ('Pour l'application du paragraphe (2.2)'), but conditions is []. Error pattern 42.",
+      "suggested_fix": "conditions: [\"for the purposes of s. 737(2.2)\"]"
+    },
+    {
+      "id": "CC-737-2.1",
+      "field": "conditions",
+      "verdict": "defensible",
+      "reason": "The third condition (offence committed after s. 737(2.1) came into force) does not come from s. 737(2.1). It comes from s. 737(8), which is encoded separately as the gate CC-737-8 with a subjectTo edge to 737(2.1). Error pattern 66 says to keep a cross-subsection limit on the provision that states it. The condition is also inconsistent with its siblings: CC-737-2.2, -2.3 and -2.4, which the same gate governs, do not carry it. The law is right, so this is not wrong, but the limit is duplicated.",
+      "suggested_fix": "Drop the third condition and let CC-737-8 carry the temporal gate, or add the same condition to CC-737-2.2 to -2.4 and say in a note that it mirrors s. 737(8)."
+    },
+    {
+      "id": "CC-737-2-a",
+      "field": "amounts",
+      "verdict": "defensible",
+      "reason": "The amount ['rate of the fine, %', 30, 100] has the value 30/100 = 0.3. That matches the formula literal, but the label's unit after the last comma is '%', so the record literally reads 0.3%. Other amounts in the draft give the value in the printed unit (for example 100000 for 'dollars in words' and 2 for 'years'). The French prints the rate in words ('trente pour cent').",
+      "suggested_fix": "Use ['rate of the fine, %', 30, 1], or keep 30/100 and relabel the unit as a fraction (for example 'rate of the fine, fraction of the fine'). Follow whatever convention the number checker expects."
+    },
+    {
+      "id": "CC-737-4",
+      "field": "conditions",
+      "verdict": "defensible",
+      "reason": "conditions is [], but the second sentence has its own trigger: 'If no time has been so established' ('ou, à défaut'). The statement carries it. Timing rules under the house convention are definitions, and pattern 42 asks for triggers to be recorded, but here the trigger belongs to one branch only, not to the whole rule.",
+      "suggested_fix": "Optionally add conditions: [\"a victim surcharge is imposed in respect of an offence\", \"for the reasonable-time fallback: no time has been established by the lieutenant governor in council of the province in which the surcharge is imposed\"]."
+    },
+    {
+      "id": "CC-737-5",
+      "field": "actor",
+      "verdict": "defensible",
+      "reason": "Section 737(5) is passive in both languages ('shall be applied' / 'sont affectées') and names no one who must apply the surcharge. 'the province in which the surcharge is imposed' is a reasonable inference, but the text does not state it.",
+      "suggested_fix": "Keep, or use a neutral actor such as 'whoever holds the proceeds of a victim surcharge (unnamed in the text)'."
+    },
+    {
+      "id": "CC-737-5",
+      "field": "statement",
+      "verdict": "defensible",
+      "reason": "Possible bilingual divergence. English says 'assistance to victims of offences'; French says 'l'aide aux victimes d'actes criminels'. In the French Code, 'acte criminel' is the term of art for an indictable offence: the sibling s. 735(1)(a) renders 'where the offence is an indictable offence' as 'si l'infraction est un acte criminel'. Read technically, the French is narrower (victims of indictable offences). Read idiomatically, it means victims of crime generally. The statement follows the English without adjudication. The brief asks that the shared (narrower) meaning be encoded, or the divergence adjudicated and recorded in the verification record.",
+      "suggested_fix": "Adjudicate under Daoust. Either record in the verification record why the idiomatic French reading ('victims of crime', consistent with purpose) matches the English, or narrow the statement. Do not put the note in the statement (pattern 95)."
+    },
+    {
+      "id": "CC-737-5-DIRECT",
+      "field": "statement",
+      "verdict": "defensible",
+      "reason": "Same divergence as CC-737-5: 'victims of offences' versus 'victimes d'actes criminels'.",
+      "suggested_fix": "Resolve together with CC-737-5."
+    },
+    {
+      "id": "CC-737-7-b",
+      "field": "overrides",
+      "verdict": "defensible",
+      "reason": "The deeming edge's target is '734.1', a provision designation. Under rule-shape.md, a deeming edge's target is the subject matter deemed (for example 'a trust, deemed an individual ...'), and a deeming edge is never encoded. The thing deemed is the s. 737(6) notice, which is in the slice. Since 734.1 is outside the slice the flag computes false anyway, so nothing breaks, but the target does not name the subject matter. Edge kind and words are verbatim and right.",
+      "suggested_fix": "target: \"the notice provided under s. 737(6), deemed an order made under s. 734.1\""
+    },
+    {
+      "id": "CC-737-7-b",
+      "field": "statement",
+      "verdict": "defensible",
+      "reason": "'In applying those provisions to a victim surcharge' leaves 'those provisions' without an antecedent in a standalone rule (compare pattern 65). The sibling CC-737-7-a names them. Meaning is recoverable from the condition ('under s. 737(7)'), so this is not wrong.",
+      "suggested_fix": "\"In applying ss. 734(3) to (7), 734.3, 734.5, 734.7, 734.8 and 736 to a victim surcharge under s. 737(7), the notice provided under s. 737(6) is deemed to be an order made under s. 734.1.\""
+    }
+  ],
+  "coverage_gaps": [
+    "None in scope. Every operative piece of s. 737 is encoded: (1), (2)(a), (2)(b)(i), (2)(b)(ii), (2.1) (paras. (a) and (b) are alternative grounds for one power, so one rule is fine), (2.2), (2.3), (2.4), (3), (4), (5) (split into the application duty and the LGIC direction power), (6), (7) chapeau, (7)(a), (7)(b) and (8).",
+    "Edges checked: the s. 737(2) chapeau's 'Subject to subsections (2.1) and (3)' is on all three branch rules (pattern 48). The s. 737(7) range covers 734(3), (4), (5), (6), (7), 734.3, 734.5, 734.7, 734.8 and every encoded s. 736 provision: 736(1)(a), (1)(b), (2), (3), (4) (patterns 52 and 54). Section 737(8) has a subjectTo edge to each of (2.1) to (2.4) (pattern 36). The two deemings in s. 737(7) ((a) read-as and (b) deemed order) each carry an edge (pattern 15).",
+    "Definition links: 'undue hardship' appears in s. 737(2.1), (2.2) and (2.3). CC-737-2.1 and CC-737-2.3 link CC-737-2.2. No other in-scope rule uses the term, and there are no surplus links."
+  ],
+  "french_notes": [
+    "s. 737(5): 'victimes d'actes criminels' versus 'victims of offences'. 'acte criminel' is the Code's French term for an indictable offence (cf. s. 735(1)(a) FR). Needs adjudication and a line in the verification record. See findings on CC-737-5 and CC-737-5-DIRECT.",
+    "s. 737(3): the French 'a la capacité de payer' does not repeat 'the higher amount'. The English 'able to pay the higher amount' is the narrower shared meaning, and the rule follows it. Record in the verification record; no change to the rule.",
+    "s. 737(8): the French 'commise après l'entrée en vigueur de ces paragraphes' is arguably wider than the English 'committed after the day on which those subsections come into force' (an offence later on the coming-into-force day). The rule follows the narrower English. Record in the verification record.",
+    "s. 737(2.1)(b): the French 'ne serait pas proportionnelle au degré de responsabilité du contrevenant ou à la gravité de l'infraction' reverses the order of the factors and puts 'ou' under a negation. Read naturally it matches the English 'disproportionate to the gravity ... or the degree of responsibility'. No divergence encoded; noted for completeness.",
+    "s. 737(2.2): the French 'n'a pas suffisamment d'actifs' (insufficient assets) versus the English 'lack of assets'. Both sit in an illustrative list ('including' / 'notamment'), so there is no operative effect.",
+    "s. 737(4): the French 'à la date prévue' (on the date fixed) versus the English 'within the time established'. Same effect; the reasonable-time fallback matches ('à défaut, dans un délai raisonnable').",
+    "s. 737(2)(a): the French prints the rate in words ('trente pour cent de l'amende infligée pour l'infraction'). Comparator accounting in French needs to match the words. Same rate.",
+    "s. 737(7): the English 'and, in particular,' versus the French 'et, pour l'application de ces dispositions :'. Same effect for (a) and (b). In (7)(b) the French adds 'rendue par le tribunal', which is consistent with s. 734.1.",
+    "Section 737(1), (2)(b), (2.3), (2.4), (6) and (7)(a) read the same in both languages."
+  ],
+  "summary": "17 rules, 153 fields. 2 wrong, 8 defensible, 143 right. Both wrong findings are under error pattern 42: CC-737-2.2 and CC-737-2.3 leave conditions empty although each definition is limited 'for the purposes of' another subsection. Defensible findings: CC-737-2.1 imports the s. 737(8) temporal gate as a condition (pattern 66; it duplicates CC-737-8 and is not mirrored on 2.2 to 2.4). CC-737-2-a's amount is valued 30/100 under a '%' unit label. CC-737-4 does not record its fallback trigger in conditions. CC-737-5's actor is inferred from passive text. CC-737-5 and CC-737-5-DIRECT follow the English 'victims of offences' over the French 'victimes d'actes criminels' (a term of art for indictable offences), which needs adjudication in the verification record. CC-737-7-b's deeming target is a provision number rather than the subject matter, and its statement says 'those provisions' without naming them. Kinds, actors (other than 737(5)), quotes, override edges, the 737(2)(a) formula rate(30/100, fineImposed), the fixed $100 and $200 amounts and the undue hardship links are otherwise right. Coverage of s. 737 is complete."
+}

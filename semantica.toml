@@ -7,21 +7,20 @@
 
 [dependency.semantica]
 repository = "https://github.com/richardsondx/semantica"
-commit = "37958a6363e633c8c4aeea4e0fc415fd2b0782e1"   # protocol freeze commit
-freeze_tip = "86c226c"                                  # FREEZE.md commit on top of the freeze
+commit = "88cd5754ad40a5fe5449420aaf77685029b64f15"
 sdk_protocol = "semantica-sdk/1"
 extension_protocol = "semantica-extension/1"
 binding_protocol = "semantica-binding/1"
-envelope_protocol = "semantica-certificate-envelope/1"
+envelope_protocol = "semantica-certificate-envelope/2"
 toolchain_matrix = "semantica-toolchains/1"
 workspace_protocol = "semantica-workspace/1"
 registry_protocol = "semantica-registry/1"
-leanproof_protocol = "semantica-leanproof/1"
+leanproof_protocol = "semantica-leanproof/2"
 local_path_env = "SEMANTICA_HOME"   # replay: point this at a checkout of the pinned commit
 
 [project]
 id = "lean-canadian-law"
-revision = "ac31ac8"
+revision = "calaw-semantics-v2"
 lean_toolchain = "leanprover/lean4:v4.23.0"
 
 [source]
@@ -29,3 +28,12 @@ provider = "tools/semantics/source_provider.py"
 snapshot = "src-data/laws-lois-xml"        # produced by tools/fetch-source.sh
 snapshot_revision = "855cdfc"             # Laws Site Update 2026-11-16
 upstream = "https://github.com/justicecanada/laws-lois-xml"
+
+[protocols]
+sdk = "semantica-sdk/1"
+extension = "semantica-extension/1"
+binding = "semantica-binding/1"
+
+[bindings]
+manifest = "semantic/bindings.json"
+envelopes = "semantic/certificates"

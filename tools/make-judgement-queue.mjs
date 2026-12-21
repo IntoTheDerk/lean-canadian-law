@@ -1,11 +1,7 @@
 #!/usr/bin/env node
 // Generates docs/judgement-queue.json from docs/rules-blocks.json.
-// An item is a block with status "done" and no recorded verification
-// from a different model family than the writer. The registry records
-// no verifications with model families yet, so today every done block
-// with an empty verifications list is on the queue. Writer and family
-// are copied as recorded; where the registry records no model family
-// for a run, the queue writes null and the site shows "not recorded".
+// An item is a done block awaiting a cross-family judgement.
+// Writer families are copied from the registry when recorded.
 // Deterministic: same registry in, same queue out. Run from repo root:
 //   node tools/make-judgement-queue.mjs
 import { readFileSync, writeFileSync } from "node:fs";
@@ -17,15 +13,18 @@ const registry = JSON.parse(readFileSync(join(root, "docs/rules-blocks.json"), "
 const blocks = Array.isArray(registry) ? registry : registry.blocks;
 
 function writerFamilyOf(block) {
-  // The registry records no model family per block today. If a future
-  // registry entry records one (writerFamily or modelFamily), use it.
   return block.writerFamily || block.modelFamily || null;
 }
 
 function hasCrossFamilyVerification(block) {
   const fam = writerFamilyOf(block);
   return (block.verifications || []).some(
-    (v) => v && v.modelFamily && fam && v.modelFamily !== fam && v.crossFamily === true
+    (v) => {
+      const isCrossFamily =
+        v?.layer === "cross-family-judge" ||
+        (fam && v?.modelFamily && v.modelFamily !== fam && v.crossFamily === true);
+      return isCrossFamily && v?.clearsJudgementQueue !== false;
+    }
   );
 }
 
@@ -46,7 +45,7 @@ const out = {
   generatedFrom: "docs/rules-blocks.json",
   generator: "tools/make-judgement-queue.mjs",
   rule:
-    "A block is on the queue while its status is done and no cross-family verification is recorded. Writer and writerFamily are copied as recorded; null family means not recorded.",
+    "A block is on the queue while its status is done and no cross-family verification that clears the queue is recorded. An explicit clearsJudgementQueue: false leaves the block queued for adjudication. Writer and writerFamily are copied as recorded; null family means not recorded.",
   items,
 };
 

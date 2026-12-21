@@ -1,6 +1,6 @@
 # Canada Workers Benefit semantic status
 
-Twenty-two of 42 encoded records have a scoped proof. The latest six cover claimant coordination and bankruptcy under subsections 122.7(5), (10) and (11). Each proof declares its inputs and scope. The table describes the scope of each successful binding and the work left on the other records.
+Twenty-seven of 42 encoded records have a scoped proof. The latest five cover the post-death effects under subsection 122.7(12) and the definition of a return of income in subsection (1). Each proof declares its inputs and scope. The table describes the scope of each successful binding and the work left on the other records.
 
 ## Open interpretation questions
 
@@ -21,7 +21,7 @@ In the eligibility and benefit arithmetic batch, Astra 6.3 Light was requested f
 | `CWB-D-EIND` | Eligible individual predicate over supplied residency, ineligibility, year-end age, partner and parent findings. | Verified at stated scope |
 | `CWB-D-ESPOUSE` | Needs relationship and separation timing, with explicit spouse eligibility. | Unverified |
 | `CWB-D-IIND` | English explicitly totals enrolment weeks. French uses a period formulation. Adjudicate treatment of separated periods. | Open interpretation |
-| `CWB-D-ROI` | Needs an executable filing predicate and excluded return types. | Unverified |
+| `CWB-D-ROI` | The return must be required or would be required if Part I tax were payable, and must fall outside all four listed excluded return categories. | Verified at stated scope |
 | `CWB-D-WI` | Needs executable income construction and cross-reference inputs. | Unverified |
 | `CWB-D-COHAB-1226` | Needs relationship and separation timing, with explicit spouse eligibility. | Unverified |
 | `CWB-D-DEI-1186` | Needs executable institution and student definitions. | Unverified |
@@ -43,10 +43,10 @@ In the eligibility and benefit arithmetic batch, Astra 6.3 Light was requested f
 | `CWB-122.7-10b` | When at least two distinct eligible individuals could count the same child and there is no agreement, the Minister’s designation restricts the child to one claimant. | Verified at stated scope |
 | `CWB-122.7-11a` | Within this subdivision the bankruptcy calendar year replaces the ordinary taxation-year reference, except in subsection (11) itself. | Verified at stated scope |
 | `CWB-122.7-11b` | For the December 31 period, include the January 1 period’s working income and adjusted net income in their respective totals where subsection (11) applies. | Verified at stated scope |
-| `CWB-122.7-12a` | Needs post-death changes to residency, age, partnership and filing facts. | Unverified |
-| `CWB-122.7-12b` | Needs post-death changes to residency, age, partnership and filing facts. | Unverified |
-| `CWB-122.7-12c` | Needs post-death changes to residency, age, partnership and filing facts. | Unverified |
-| `CWB-122.7-12d` | Needs post-death changes to residency, age, partnership and filing facts. | Unverified |
+| `CWB-122.7-12a` | For a death after June 30, Canadian residence is deemed for the period from death to year-end, at the supplied pre-death Canadian place when known. | Verified at stated scope |
+| `CWB-122.7-12b` | For a death after June 30, the year-end age is the age the person would have attained if alive on December 31. | Verified at stated scope |
+| `CWB-122.7-12c` | For a death after June 30, the deceased is deemed to be the surviving person’s year-end cohabiting spouse or common-law partner if the relationship existed immediately before death and the survivor has no other such partner at year-end. | Verified at stated scope |
+| `CWB-122.7-12d` | For a death after June 30, attribute an actual return filed by the deceased’s legal representative to the deceased. | Verified at stated scope |
 | `CWB-122.71` | Needs an agreement input and replacement evaluator. Province-specific amounts depend on the agreement. | Unverified |
 | `CWB-122.72-1` | One sixth of the supplied total of the preceding-year base benefit and disability supplement. | Verified at stated scope |
 | `CWB-122.72-2` | The unconsolidated current payment must be strictly below $33 and the statutory reasonable-expectation finding for all later specified months must hold. | Verified at stated scope |
@@ -84,3 +84,11 @@ GPT-6.2 Sol ran at medium reasoning. The cumulative session counters cover the p
 | New verified rules | Uncached input tokens | Cached input tokens | Output tokens | Estimated USD | USD per new verified rule |
 |---:|---:|---:|---:|---:|---:|
 | 6 | 34,574 | 12,477,671 | 14,734 | $1.4643 | **$0.2440** |
+
+### Post-death and filing batch
+
+GPT-6.2 Sol ran at medium reasoning. The cumulative session counters cover the prior PR check and merge, implementation and local verification through this coverage snapshot. The same Standard API rates apply, with reasoning included in output tokens. The estimate excludes GitHub Actions and subsequent review.
+
+| New verified rules | Uncached input tokens | Cached input tokens | Output tokens | Estimated USD | USD per new verified rule |
+|---:|---:|---:|---:|---:|---:|
+| 5 | 11,891 | 5,207,610 | 7,616 | $0.6207 | **$0.1241** |

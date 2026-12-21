@@ -259,10 +259,12 @@ DATA = [
       "under subsection 245(2) in respect of an undisclosed transaction",
       "If subsection 245(2) applies to determine the tax consequences to a "
       "person for a taxation year in respect of a transaction not disclosed "
-      "to the Minister in accordance with section 237.3 or 237.4, the person "
+      "by the person to the Minister in accordance with section 237.3 or "
+      "237.4, the person "
       "is liable to a penalty equal to (A + B) x 25% - C, "
-      "where A is the increase in tax payable under the Act for the year "
-      "resulting from subsection 245(2), B is the amount by which the total "
+      "where A is the increase in the amount of tax payable by the person "
+      "under the Act for the year resulting from the application of subsection "
+      "245(2) in respect of the transaction, B is the amount by which the total "
       "of amounts that would have been deemed paid on account of the person's "
       "Part I tax payable for the year if subsection 245(2) had not applied "
       "in respect of the transaction exceeds the total of amounts deemed paid "
@@ -275,7 +277,12 @@ DATA = [
       ["Subsection 245(2) applies to determine the person's tax consequences "
        "for the taxation year in respect of a transaction",
        "The transaction was not disclosed by the person to the Minister in "
-       "accordance with section 237.3 or 237.4"],
+       "accordance with section 237.3 or 237.4",
+       "C is limited to a subsection 163(2) penalty payable by the person "
+       "to the extent that it is in respect of the transaction or a series "
+       "that includes the transaction",
+       "The subsection 163(2) penalty did not reduce the person's penalty "
+       "under subsection 245(5.1) in a preceding taxation year"],
       "the person is liable to a penalty for the taxation year equal to the "
       "amount determined by the formula (A + B) × 25% − C",
       formula={"excess": [
@@ -892,8 +899,9 @@ DATA = [
       "obtaining the benefit of a deduction (other than ss. 110.6, 110.61 or "
       "110.62 on shares acquired under s. 85(3) or 98(3)) or undeducted "
       "balance available to a person not affiliated with the taxpayer "
-      "immediately before the series began (reading s. 251.1 without s. "
-      "251.1(3)), or (b) obtaining the benefit of a tax exemption available "
+      "immediately before the series began (reading s. 251.1 without "
+      "reference to the definition 'controlled' in s. 251.1(3)), or (b) "
+      "obtaining the benefit of a tax exemption available "
       "to any person on a subsequent disposition of the property or "
       "substituted property, then notwithstanding any other provision of the "
       "Act, if the subsequent disposition occurs or arrangements for it are "
@@ -1329,32 +1337,52 @@ DATA = [
       "share of the capital stock of a corporation."),
 
     R("ITA-74.4-2", "74.4(2)", "74.4", "definition",
-      "an individual who transferred or lent property to a non-small-business "
-      "corporation to reduce income and benefit a designated person",
+      "an individual who transferred or lent property to a corporation to "
+      "reduce income and benefit a designated person",
       "Where an individual transfers or lends property to a corporation and "
       "one of the main purposes may reasonably be considered to be reducing "
       "the individual's income and benefiting a designated person, then for "
-      "any period throughout which (a) the designated person would be a "
-      "specified shareholder (reading s. 248(1) without paragraphs (a) and "
-      "(d) and excluding small business corporations from related "
-      "corporations), (b) the individual was resident in Canada, and (c) the "
-      "corporation was not a small business corporation, the individual is "
-      "deemed to have received as interest in the year the amount, if any, by "
-      "which (d) interest on the outstanding amount at the prescribed rate "
-      "exceeds the total of (e) actual interest received on the transfer/loan, "
-      "(f) taxable dividends included under s. 82(1) or 90(1) (other than "
-      "s. 84 deemed dividends) on excluded-consideration shares, and (g) "
-      "taxable dividends included in the designated person's split income. "
+      "any period after the loan or transfer throughout which (a) the "
+      "person is a designated person and would be a specified shareholder "
+      "(reading s. 248(1) without paragraphs (a) and (d) and excluding small "
+      "business corporations from related corporations), (b) the individual "
+      "was resident in Canada, and (c) the corporation was not a small "
+      "business corporation, the individual is deemed to have received as "
+      "interest in the year the amount, if any, by which (d) interest on "
+      "the outstanding amount at the prescribed rate exceeds the total of "
+      "(e) actual interest received in the year by the individual on the "
+      "transfer/loan, (f) amounts included in the individual's income for "
+      "the year under s. 82(1) or 90(1) in respect of taxable dividends "
+      "received by the individual in the year (other than s. 84 deemed "
+      "dividends) on shares received from the corporation as transfer "
+      "consideration or loan repayment (or substituted shares) that were "
+      "excluded consideration at receipt, and (g) where the designated "
+      "person is a specified individual in relation to the year, the amount "
+      "required to be included in computing the designated person's income "
+      "for the year in respect of all taxable dividends received by the "
+      "designated person that (i) can reasonably be considered to be part "
+      "of the benefit sought to be conferred and (ii) are included in "
+      "computing the designated person's split income for any taxation year. "
       "The typed formula computes excess(prescribedInterest, interestReceived "
       "+ dividendsIncluded + splitIncomeDividends). 'One of the main "
-      "purposes' is a judgment call; 'specified shareholder', 'small business "
-      "corporation', and 'split income' are named gaps.",
+      "purposes' and 'can reasonably be considered to be part of the "
+      "benefit sought to be conferred' are judgment calls; 'specified "
+      "shareholder', 'small business corporation', 'prescribed rate of "
+      "interest', 'specified individual', and 'split income' are named gaps.",
       ["Individual transferred or lent property to a corporation",
        "One of the main purposes may reasonably be considered to be reducing "
        "the individual's income and benefiting a designated person",
-       "Throughout the period: the designated person is a modified specified "
+       "Throughout a period after the transfer or loan in the year: the "
+       "designated person is a designated person and modified specified "
        "shareholder, the individual is resident in Canada, and the "
-       "corporation is not a small business corporation"],
+       "corporation is not a small business corporation",
+       "Paragraph (g) splitIncomeDividends offset applies only to the "
+       "income-inclusion amount for the year in respect of taxable dividends "
+       "received where the designated person is a specified individual in "
+       "relation to the year and the dividends (i) can reasonably be "
+       "considered to be part of the benefit sought to be conferred and "
+       "(ii) are included in computing the designated person's split income "
+       "for any taxation year"],
       "the individual shall be deemed to have received as interest in the "
       "year the amount, if any, by which",
       overrides=[
@@ -2009,6 +2037,11 @@ GOLDEN = [
     ("golden_74_4_2_positive",
      "amountEq (corpAttribInterest (d 25000) (d 5000) (d 8000) (d 0)) "
      "(d 12000) = true"),
+    # Only the $4,000 satisfying both paragraph (g) tests is passed as the
+    # split-income dividend offset; the remaining deemed interest is $8,000.
+    ("golden_74_4_2_partial_qualifying_dividends",
+     "amountEq (corpAttribInterest (d 25000) (d 5000) (d 8000) (d 4000)) "
+     "(d 8000) = true"),
     ("golden_74_4_2_exact_offset_zero",
      "amountEq (corpAttribInterest (d 25000) (d 5000) (d 10000) (d 10000)) "
      "(d 0) = true"),
@@ -2030,6 +2063,10 @@ INTERACTIONS = [
     ("fp2_corp_attrib_eliminated_by_tosi_dividends",
      "amountEq (corpAttribInterest (d 25000) (d 5000) (d 8000) (d 15000)) "
      "(d 0) = true"),
+    # $15,000 is split income, but only $4,000 also meets paragraph (g)(i).
+    ("fp2_corp_attrib_partial_qualifying_dividends",
+     "amountEq (corpAttribInterest (d 25000) (d 5000) (d 8000) (d 4000)) "
+     "(d 8000) = true"),
 ]
 
 
@@ -2038,7 +2075,7 @@ INTERACTIONS = [
 # Track B Lift: typed ItaAaCond predicates for all 48 conditional rules
 # =====================================================================
 
-ITA_AA_COND = {'ITA-245-2': ('and', ('fact', 'isAvoidanceTransactionS245_3'), ('fact', 'misuseOrAbuseGateSatisfiedS245_4')), 'ITA-245-3': ('and', ('or', ('fact', 'resultsInTaxBenefitAlone'), ('fact', 'partOfSeriesResultingInTaxBenefit')), ('not', ('fact', 'obtainingTaxBenefitNotOneOfMainPurposes'))), 'ITA-245-4': ('or', ('fact', 'resultsInMisuseOfEnactment'), ('fact', 'resultsInAbuseOfProvisionsAsWhole')), 'ITA-245-4-1': ('and', ('fact', 'isAvoidanceTransactionS245_3'), ('fact', 'significantlyLackingEconomicSubstance')), 'ITA-245-4-2': ('or', ('or', ('or', ('fact', 'opportunityForGainAndRiskUnchanged'), ('fact', 'expectedTaxBenefitExceedsNonTaxReturn')), ('fact', 'entireOrAlmostEntirePurposeTaxBenefit')), ('fact', 'otherEconomicSubstanceLackFactor')), 'ITA-245-5': ('fact', 's245_2AppliesToAvoidanceTransaction'), 'ITA-245-5-1': ('and', ('and', ('fact', 's245_2AppliesToAvoidanceTransaction'), ('not', ('fact', 'disclosedUnderS237_3Or237_4'))), ('not', ('fact', 's245_5_2RelianceExceptionApplies'))), 'ITA-245-5-2': ('and', ('fact', 'reasonableToConcludeS245_2WouldNotApply'), ('or', ('fact', 'reliedOnPublishedAdminGuidance'), ('fact', 'reliedOnCourtDecisions'))), 'ITA-245-6': ('and', ('and', ('fact', 'gaarNoticeOrS152_1_11SentToOtherPerson'), ('fact', 'requestMadeInWriting')), ('daysLe', 180)), 'ITA-245-8': ('and', ('fact', 'requestReceivedUnderS245_6'), ('fact', 'reasonablyRelatesToS245_6Transaction')), 'ITA-246-1': ('and', ('and', ('fact', 'personConfersBenefitOnTaxpayer'), ('not', ('fact', 'amountOtherwiseIncludedUnderPartI'))), ('fact', 'wouldBeIncludedIfPaidDirectlyToResident')), 'ITA-246-2': ('and', ('and', ('and', ('fact', 'partiesDealAtArmsLength'), ('fact', 'transactionIsBonaFide')), ('not', ('fact', 'enteredIntoAsPartOfOtherTransaction'))), ('not', ('fact', 'enteredIntoToEffectObligationPayment'))), 'ITA-56-4-1': ('and', ('and', ('fact', 'receivedLoanOrDebtFromNonArmsLengthCreditorOrTrust'), ('fact', 'mainReasonTaxReductionByIncomeSplitting')), ('fact', 'creditorResidentAndNonArmsLengthDuringPeriod')), 'ITA-56-4-2': ('and', ('and', ('fact', 'interestChargedAtLeastPrescribedOrArmsLengthRate'), ('daysLe', 30)), ('fact', 'priorYearsInterestPaidWithin30Days')), 'ITA-56-4-3': ('fact', 'propertyUsedToRepayAcquisitionLoan'), 'ITA-67': ('and', ('fact', 'outlayOrExpenseOtherwiseDeductible'), ('fact', 'exceedsReasonableInCircumstances')), 'ITA-68': ('or', ('or', ('fact', 'considerationForPropertyDisposition'), ('fact', 'considerationForServices')), ('fact', 'considerationForRestrictiveCovenant')), 'ITA-69-1': ('and', ('not', ('fact', 'expressContraryProvisionApplies')), ('or', ('or', ('fact', 'acquiredNonArmsLengthAboveFmv'), ('fact', 'disposedNonArmsLengthGiftOrNoChangeTrustBelowFmv')), ('fact', 'acquiredByGiftBequestInheritanceOrNoChangeTrust'))), 'ITA-69-1-1': ('fact', 'propertyIsS70_3RightOrThing'), 'ITA-69-1-2': ('and', ('fact', 'actualProceedsGeFmv'), ('fact', 'nonArmsLengthBelowMarketUseAgreementExisted')), 'ITA-69-4': ('and', ('fact', 'corporatePropertyAppropriatedToShareholderBelowFmv'), ('fact', 'fmvSaleWouldIncreaseIncomeOrReduceLoss')), 'ITA-69-5': ('fact', 'corporatePropertyAppropriatedToShareholderOnWindingUp'), 'ITA-69-11': ('and', ('and', ('fact', 'disposedBelowFmvAsPartOfSeries'), ('or', ('fact', 'mainPurposeUnaffiliatedDeductionBenefit'), ('fact', 'mainPurposeTaxExemptionOnSubsequentDisposition'))), ('yearsLt', 3)), 'ITA-69-12': ('fact', 'necessaryToGiveEffectToS69_11'), 'ITA-69-13': ('fact', 'corporateAmalgamationOrMergerFormsNewEntity'), 'ITA-69-14': ('fact', 'taxpayerComesIntoExistenceDuringSeries'), 'ITA-74.1-1': ('and', ('and', ('and', ('fact', 'transferredOrLentPropertyToSpouseOrClp'), ('not', ('fact', 'isCppOrProvincialPensionAssignment'))), ('fact', 'individualResidentInCanadaDuringPeriod')), ('fact', 'recipientIsSpouseOrClpDuringPeriod')), 'ITA-74.1-2': ('and', ('and', ('and', ('and', ('fact', 'transferredOrLentPropertyToMinor'), ('not', ('fact', 'isCcbOrUccbAmount'))), ('or', ('fact', 'recipientNonArmsLength'), ('fact', 'recipientIsNieceOrNephew'))), ('fact', 'individualResidentInCanadaDuringPeriod')), ('ageLt', 18)), 'ITA-74.1-3': ('and', ('and', ('fact', 'individualLentTransferredPropertyToPerson'), ('or', ('fact', 'lentOrTransferredPropUsedToRepayOtherPropDebt'), ('fact', 'lentOrTransferredPropUsedToReduceOtherPropPayable'))), ('incomeDerivedAfterUseTime',)), 'ITA-74.2-1': ('and', ('fact', 'transferredOrLentPropertyToSpouseOrClp'), ('fact', 'dispositionsDuringSpousalAttributionPeriod')), 'ITA-74.2-2': ('fact', 'amountDeemedGainOrLossUnderAttributionRule'), 'ITA-74.2-3': ('and', ('fact', 'isEmigrationDispositionS128_1_4b'), ('not', ('fact', 's74_2_3JointElectionFiled'))), 'ITA-74.2-4': ('fact', 's74_2_3JointElectionFiled'), 'ITA-74.3-1': ('and', ('fact', 'transferredOrLentPropertyToTrust'), ('fact', 'designatedPersonBeneficiallyInterestedInTrust')), 'ITA-74.4-2': ('and', ('and', ('and', ('and', ('fact', 'transferredOrLentPropertyToCorporation'), ('fact', 'mainPurposeReduceIncomeAndBenefitDesignatedPerson')), ('fact', 'designatedPersonIsModifiedSpecifiedShareholder')), ('fact', 'individualResidentInCanadaDuringPeriod')), ('not', ('fact', 'corporationIsSmallBusinessCorporation'))), 'ITA-74.4-4': ('and', ('and', ('fact', 'onlyInterestIsBeneficialInterestInTrustShares'), ('fact', 'trustTermsBarReceiptOrUseWhileDesignatedPerson')), ('fact', 'noReceiptUseOrS104_6Or12DeductionOccurred')), 'ITA-74.5-1': ('and', ('and', ('fact', 'transferredFmvLeConsiderationFmv'), ('or', ('not', ('fact', 'considerationIncludesIndebtedness')), ('and', ('and', ('fact', 'interestChargedAtLeastPrescribedOrArmsLengthRate'), ('daysLe', 30)), ('fact', 'priorYearsInterestPaidWithin30Days')))), ('or', ('not', ('fact', 'isSpousalTransfer')), ('fact', 'transferorElectedOutOfS73_1'))), 'ITA-74.5-2': ('and', ('and', ('fact', 'interestChargedAtLeastPrescribedOrArmsLengthRate'), ('daysLe', 30)), ('fact', 'priorYearsInterestPaidWithin30Days')), 'ITA-74.5-3': ('and', ('fact', 'livingSeparateAndApartDueToBreakdown'), ('or', ('fact', 'isS74_1IncomeAttributionContext'), ('and', ('fact', 'isS74_2CapitalGainAttributionContext'), ('fact', 's74_5_3JointElectionFiled')))), 'ITA-74.5-4': ('and', ('fact', 'designatedPersonIsSpouseOrClp'), ('fact', 'livingSeparateAndApartDueToBreakdown')), 'ITA-74.5-6': ('fact', 'backToBackOrConditionalThirdPartyLoanOrTransfer'), 'ITA-74.5-7': ('fact', 'obligatedUnderGuaranteeForThirdPartyLoanToSpecifiedPerson'), 'ITA-74.5-9': ('and', ('fact', 'transferredOrLentPropertyToTrust'), ('fact', 'anotherTaxpayerBeneficiallyInterestedInTrust')), 'ITA-74.5-11': ('fact', 'mainReasonReducePartITaxOnPropertyIncomeAndGains'), 'ITA-74.5-12': ('or', ('or', ('or', ('fact', 'isDeductibleSpousalRrspPremium'), ('fact', 'isRdspContribution')), ('fact', 'isDeductiblePaymentIncludedInRecipientIncome')), ('fact', 'isTfsaOrFhsaTransferWithoutExcessAmount')), 'ITA-74.5-13': ('fact', 'amountIncludedInSpecifiedIndividualSplitIncome'), 'ITA-103-1': ('and', ('fact', 'membersAgreedToShareInSpecifiedProportion'), ('fact', 'principalReasonTaxReductionOrPostponement')), 'ITA-103-1-1': ('and', ('fact', 'nonArmsLengthPartnersAgreedToShare'), ('fact', 'agreedShareNotReasonable'))}
+ITA_AA_COND = {'ITA-245-2': ('and', ('fact', 'isAvoidanceTransactionS245_3'), ('fact', 'misuseOrAbuseGateSatisfiedS245_4')), 'ITA-245-3': ('and', ('or', ('fact', 'resultsInTaxBenefitAlone'), ('fact', 'partOfSeriesResultingInTaxBenefit')), ('not', ('fact', 'obtainingTaxBenefitNotOneOfMainPurposes'))), 'ITA-245-4': ('or', ('fact', 'resultsInMisuseOfEnactment'), ('fact', 'resultsInAbuseOfProvisionsAsWhole')), 'ITA-245-4-1': ('and', ('fact', 'isAvoidanceTransactionS245_3'), ('fact', 'significantlyLackingEconomicSubstance')), 'ITA-245-4-2': ('or', ('or', ('or', ('fact', 'opportunityForGainAndRiskUnchanged'), ('fact', 'expectedTaxBenefitExceedsNonTaxReturn')), ('fact', 'entireOrAlmostEntirePurposeTaxBenefit')), ('fact', 'otherEconomicSubstanceLackFactor')), 'ITA-245-5': ('fact', 's245_2AppliesToAvoidanceTransaction'), 'ITA-245-5-1': ('and', ('fact', 's245_2AppliesToAvoidanceTransaction'), ('not', ('fact', 'personDisclosedUnderS237_3Or237_4'))), 'ITA-245-5-2': ('and', ('fact', 'reasonableToConcludeS245_2WouldNotApply'), ('or', ('fact', 'reliedOnPublishedAdminGuidance'), ('fact', 'reliedOnCourtDecisions'))), 'ITA-245-6': ('and', ('and', ('fact', 'gaarNoticeOrS152_1_11SentToOtherPerson'), ('fact', 'requestMadeInWriting')), ('daysLe', 180)), 'ITA-245-8': ('and', ('fact', 'requestReceivedUnderS245_6'), ('fact', 'reasonablyRelatesToS245_6Transaction')), 'ITA-246-1': ('and', ('and', ('fact', 'personConfersBenefitOnTaxpayer'), ('not', ('fact', 'amountOtherwiseIncludedUnderPartI'))), ('fact', 'wouldBeIncludedIfPaidDirectlyToResident')), 'ITA-246-2': ('and', ('and', ('and', ('fact', 'partiesDealAtArmsLength'), ('fact', 'transactionIsBonaFide')), ('not', ('fact', 'enteredIntoAsPartOfOtherTransaction'))), ('not', ('fact', 'enteredIntoToEffectObligationPayment'))), 'ITA-56-4-1': ('and', ('and', ('fact', 'receivedLoanOrDebtFromNonArmsLengthCreditorOrTrust'), ('fact', 'mainReasonTaxReductionByIncomeSplitting')), ('fact', 'creditorResidentAndNonArmsLengthDuringPeriod')), 'ITA-56-4-2': ('and', ('and', ('fact', 'interestChargedAtLeastPrescribedOrArmsLengthRate'), ('daysLe', 30)), ('fact', 'priorYearsInterestPaidWithin30Days')), 'ITA-56-4-3': ('fact', 'propertyUsedToRepayAcquisitionLoan'), 'ITA-67': ('and', ('fact', 'outlayOrExpenseOtherwiseDeductible'), ('fact', 'exceedsReasonableInCircumstances')), 'ITA-68': ('or', ('or', ('fact', 'considerationForPropertyDisposition'), ('fact', 'considerationForServices')), ('fact', 'considerationForRestrictiveCovenant')), 'ITA-69-1': ('and', ('not', ('fact', 'expressContraryProvisionApplies')), ('or', ('or', ('fact', 'acquiredNonArmsLengthAboveFmv'), ('fact', 'disposedNonArmsLengthGiftOrNoChangeTrustBelowFmv')), ('fact', 'acquiredByGiftBequestInheritanceOrNoChangeTrust'))), 'ITA-69-1-1': ('fact', 'propertyIsS70_3RightOrThing'), 'ITA-69-1-2': ('and', ('fact', 'actualProceedsGeFmv'), ('fact', 'nonArmsLengthBelowMarketUseAgreementExisted')), 'ITA-69-4': ('and', ('fact', 'corporatePropertyAppropriatedToShareholderBelowFmv'), ('fact', 'fmvSaleWouldIncreaseIncomeOrReduceLoss')), 'ITA-69-5': ('fact', 'corporatePropertyAppropriatedToShareholderOnWindingUp'), 'ITA-69-11': ('and', ('and', ('fact', 'disposedBelowFmvAsPartOfSeries'), ('or', ('fact', 'mainPurposeUnaffiliatedDeductionBenefit'), ('fact', 'mainPurposeTaxExemptionOnSubsequentDisposition'))), ('yearsLt', 3)), 'ITA-69-12': ('fact', 'necessaryToGiveEffectToS69_11'), 'ITA-69-13': ('fact', 'corporateAmalgamationOrMergerFormsNewEntity'), 'ITA-69-14': ('fact', 'taxpayerComesIntoExistenceDuringSeries'), 'ITA-74.1-1': ('and', ('and', ('and', ('fact', 'transferredOrLentPropertyToSpouseOrClp'), ('not', ('fact', 'isCppOrProvincialPensionAssignment'))), ('fact', 'individualResidentInCanadaDuringPeriod')), ('fact', 'recipientIsSpouseOrClpDuringPeriod')), 'ITA-74.1-2': ('and', ('and', ('and', ('and', ('fact', 'transferredOrLentPropertyToMinor'), ('not', ('fact', 'isCcbOrUccbAmount'))), ('or', ('fact', 'recipientNonArmsLength'), ('fact', 'recipientIsNieceOrNephew'))), ('fact', 'individualResidentInCanadaDuringPeriod')), ('ageLt', 18)), 'ITA-74.1-3': ('and', ('and', ('fact', 'individualLentTransferredPropertyToPerson'), ('or', ('fact', 'lentOrTransferredPropUsedToRepayOtherPropDebt'), ('fact', 'lentOrTransferredPropUsedToReduceOtherPropPayable'))), ('incomeDerivedAfterUseTime',)), 'ITA-74.2-1': ('and', ('fact', 'transferredOrLentPropertyToSpouseOrClp'), ('fact', 'dispositionsDuringSpousalAttributionPeriod')), 'ITA-74.2-2': ('fact', 'amountDeemedGainOrLossUnderAttributionRule'), 'ITA-74.2-3': ('and', ('fact', 'isEmigrationDispositionS128_1_4b'), ('not', ('fact', 's74_2_3JointElectionFiled'))), 'ITA-74.2-4': ('fact', 's74_2_3JointElectionFiled'), 'ITA-74.3-1': ('and', ('fact', 'transferredOrLentPropertyToTrust'), ('fact', 'designatedPersonBeneficiallyInterestedInTrust')), 'ITA-74.4-2': ('and', ('and', ('and', ('and', ('fact', 'transferredOrLentPropertyToCorporation'), ('fact', 'mainPurposeReduceIncomeAndBenefitDesignatedPerson')), ('fact', 'designatedPersonIsModifiedSpecifiedShareholder')), ('fact', 'individualResidentInCanadaDuringPeriod')), ('not', ('fact', 'corporationIsSmallBusinessCorporation'))), 'ITA-74.4-4': ('and', ('and', ('fact', 'onlyInterestIsBeneficialInterestInTrustShares'), ('fact', 'trustTermsBarReceiptOrUseWhileDesignatedPerson')), ('fact', 'noReceiptUseOrS104_6Or12DeductionOccurred')), 'ITA-74.5-1': ('and', ('and', ('fact', 'transferredFmvLeConsiderationFmv'), ('or', ('not', ('fact', 'considerationIncludesIndebtedness')), ('and', ('and', ('fact', 'interestChargedAtLeastPrescribedOrArmsLengthRate'), ('daysLe', 30)), ('fact', 'priorYearsInterestPaidWithin30Days')))), ('or', ('not', ('fact', 'isSpousalTransfer')), ('fact', 'transferorElectedOutOfS73_1'))), 'ITA-74.5-2': ('and', ('and', ('fact', 'interestChargedAtLeastPrescribedOrArmsLengthRate'), ('daysLe', 30)), ('fact', 'priorYearsInterestPaidWithin30Days')), 'ITA-74.5-3': ('and', ('fact', 'livingSeparateAndApartDueToBreakdown'), ('or', ('fact', 'isS74_1IncomeAttributionContext'), ('and', ('fact', 'isS74_2CapitalGainAttributionContext'), ('fact', 's74_5_3JointElectionFiled')))), 'ITA-74.5-4': ('and', ('fact', 'designatedPersonIsSpouseOrClp'), ('fact', 'livingSeparateAndApartDueToBreakdown')), 'ITA-74.5-6': ('fact', 'backToBackOrConditionalThirdPartyLoanOrTransfer'), 'ITA-74.5-7': ('fact', 'obligatedUnderGuaranteeForThirdPartyLoanToSpecifiedPerson'), 'ITA-74.5-9': ('and', ('fact', 'transferredOrLentPropertyToTrust'), ('fact', 'anotherTaxpayerBeneficiallyInterestedInTrust')), 'ITA-74.5-11': ('fact', 'mainReasonReducePartITaxOnPropertyIncomeAndGains'), 'ITA-74.5-12': ('or', ('or', ('or', ('fact', 'isDeductibleSpousalRrspPremium'), ('fact', 'isRdspContribution')), ('fact', 'isDeductiblePaymentIncludedInRecipientIncome')), ('fact', 'isTfsaOrFhsaTransferWithoutExcessAmount')), 'ITA-74.5-13': ('fact', 'amountIncludedInSpecifiedIndividualSplitIncome'), 'ITA-103-1': ('and', ('fact', 'membersAgreedToShareInSpecifiedProportion'), ('fact', 'principalReasonTaxReductionOrPostponement')), 'ITA-103-1-1': ('and', ('fact', 'nonArmsLengthPartnersAgreedToShare'), ('fact', 'agreedShareNotReasonable'))}
 
 
 def render_ita_aa_cond(e):
@@ -2082,8 +2119,7 @@ ITA_AA_COND_THEOREMS = [
     ('cond_aa_245_5_neg_1', 'evalRuleItaAaCond rule_ITA_245_5 {} = false'),
     ('cond_aa_245_5_1_pos_1', 'evalRuleItaAaCond rule_ITA_245_5_1 { facts := [.s245_2AppliesToAvoidanceTransaction] } = true'),
     ('cond_aa_245_5_1_neg_1', 'evalRuleItaAaCond rule_ITA_245_5_1 {} = false'),
-    ('cond_aa_245_5_1_neg_2', 'evalRuleItaAaCond rule_ITA_245_5_1 { facts := [.disclosedUnderS237_3Or237_4, .s245_2AppliesToAvoidanceTransaction] } = false'),
-    ('cond_aa_245_5_1_neg_3', 'evalRuleItaAaCond rule_ITA_245_5_1 { facts := [.s245_2AppliesToAvoidanceTransaction, .s245_5_2RelianceExceptionApplies] } = false'),
+    ('cond_aa_245_5_1_neg_2', 'evalRuleItaAaCond rule_ITA_245_5_1 { facts := [.personDisclosedUnderS237_3Or237_4, .s245_2AppliesToAvoidanceTransaction] } = false'),
     ('cond_aa_245_5_2_pos_1', 'evalRuleItaAaCond rule_ITA_245_5_2 { facts := [.reasonableToConcludeS245_2WouldNotApply, .reliedOnCourtDecisions] } = true'),
     ('cond_aa_245_5_2_pos_2', 'evalRuleItaAaCond rule_ITA_245_5_2 { facts := [.reasonableToConcludeS245_2WouldNotApply, .reliedOnPublishedAdminGuidance] } = true'),
     ('cond_aa_245_5_2_neg_1', 'evalRuleItaAaCond rule_ITA_245_5_2 { facts := [.reasonableToConcludeS245_2WouldNotApply] } = false'),

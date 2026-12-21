@@ -1,11 +1,11 @@
 # Semantic CI
 
-[The merged pilot run](https://github.com/richardsondx/lean-canadian-law/actions/runs/49599671782)
-verified six bindings, including the original three. The expansion adds
-family arithmetic, indexation with the floor, and the effect of section
-222(6) on each raw finding. All nine require explicit fresh verdicts for
-coverage publication. An operational error and a refutation both fail CI.
+The [workflow](../../.github/workflows/semantic-checks.yml) checks every
+required binding on each PR to main. The migration covers 34 bindings
+and 32 distinct rule records. It requires fresh Lean verification, complete
+v2 certificate replay and equality with committed evidence. An operational
+error, missing verdict or disagreement blocks coverage publication.
 
-See the [replay instructions](../README.md), [coverage by Act and block](../coverage.md)
-and [homicide scope](cc-homicide-causation.md). Historical pilot reports
-use the earlier three-target denominator.
+See the [migration record](../../docs/semantic-integration.md),
+[replay instructions](../README.md) and [coverage by Act](../coverage.md).
+Earlier pilot reports use historical denominators and v1 evidence.

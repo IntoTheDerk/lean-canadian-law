@@ -1,0 +1,67 @@
+{
+  "scope": "Excise Tax Act ss. 285.01, 285.02 and 285.03: ETA-285.01-1-ECR, ETA-285.01-1-ESSD, ETA-285.01-2-a, ETA-285.01-2-b, ETA-285.01-3-a, ETA-285.01-3-b, ETA-285.01-4-a, ETA-285.01-4-b, ETA-285.01-4-c, ETA-285.01-5, ETA-285.01-6, ETA-285.01-7, ETA-285.01-8, ETA-285.02, ETA-285.03-1-GE, ETA-285.03-1-PA, ETA-285.03-1-S325P, ETA-285.03-1-S325T, ETA-285.03-1-TB, ETA-285.03-1-TX, ETA-285.03-2, ETA-285.03-3 (round 1, reader A, same-family, English and French read)",
+  "rules_judged": 22,
+  "fields_judged": 198,
+  "findings": [
+    {
+      "id": "ETA-285.01-3-b",
+      "field": "statement",
+      "verdict": "wrong",
+      "reason": "The statement ends with the sentence '(b) repeats the words of s. 285.01(2)(b).' That is drafting commentary, not part of the operative proposition (error pattern 95). The enacted paragraph only fixes the $50,000 amount for an action after a prior assessment under s. 285.01 or ITA s. 163.3.",
+      "suggested_fix": "Delete the closing sentence: 'The s. 285.01(3) penalty is $50,000 if the person's action occurs after the Minister has assessed a penalty payable by the person under s. 285.01 or s. 163.3 of the Income Tax Act.'"
+    },
+    {
+      "id": "ETA-285.01-6",
+      "field": "conditions",
+      "verdict": "wrong",
+      "reason": "Conditions are empty although the subsection has a scope limit and a carve-out: it applies only 'in relation to a penalty assessed under this section' / 'relativement à une pénalité qui fait l'objet d'une cotisation en vertu du présent article', it removes only the due diligence defence ('by reason that the person exercised due diligence to prevent the action from occurring'), and it yields 'Except as otherwise provided in subsection (7)'. The statement carries these in prose, but the structured field is empty (error patterns 42 and 45).",
+      "suggested_fix": "conditions: ['the penalty is assessed under s. 285.01', 'the defence raised is that the person exercised due diligence to prevent the action from occurring', 's. 285.01(7) does not provide otherwise (it does for penalties under s. 285.01(3) and (4))']"
+    },
+    {
+      "id": "ETA-285.01-6",
+      "field": "kind",
+      "verdict": "defensible",
+      "reason": "A rule that takes away a defence fits none of the kinds exactly. Kind definition with actor 'the Act' is within the house convention for rules of law and scope provisions. A reader could also see it as a prohibition on raising the defence. No change is required.",
+      "suggested_fix": "Keep definition, or note in the statement that the kind is carried by convention (a rule of law excluding a defence)."
+    },
+    {
+      "id": "ETA-285.01-4-b",
+      "field": "quote",
+      "verdict": "defensible",
+      "reason": "The quote covers only paragraph (b), while the rule's conditions ('liable under the opening words of s. 285.01(4)') and its defLink to the suppression device definition rest on the chapeau, which is not quoted. Sibling rules ETA-285.01-2-b and ETA-285.01-3-b quote the chapeau through their paragraph. The paragraph alone is a verbatim run and carries the amount and trigger, so this is acceptable.",
+      "suggested_fix": "Optionally extend the quote to start at 'Every person that designs, develops, ...' and run through the end of paragraph (b), as in ETA-285.01-2-b and ETA-285.01-3-b (no marginal note intervenes)."
+    },
+    {
+      "id": "ETA-285.01-4-c",
+      "field": "quote",
+      "verdict": "defensible",
+      "reason": "The same point as ETA-285.01-4-b: the quote is paragraph (c) only, so the chapeau that the conditions and the defLink to the suppression device definition rely on is outside the quoted text.",
+      "suggested_fix": "Optionally quote from 'Every person that designs, develops, ...' through the end of paragraph (c)."
+    },
+    {
+      "id": "ETA-285.03-1-S325P",
+      "field": "statement",
+      "verdict": "wrong",
+      "reason": "In subparagraph (b)(i) the statement compresses 'an amount, that is or may be relevant in determining any obligations or entitlements under this Part of a person that dealt at arm's length with the transferor or transferee immediately before the transaction or series of transactions' to 'an amount relevant to the Part IX obligations or entitlements of an arm's length person'. That drops 'or may be' (which narrows the test to amounts that are relevant). It also drops the counterparty and the time anchor for arm's length dealing ('with the transferor or transferee immediately before the transaction or series'), so the statement no longer says with whom, or when, the person must deal at arm's length. The French says the same as the English ('servant ou pouvant servir ... d'une personne qui n'a pas de lien de dépendance avec le cédant ou le cessionnaire immédiatement avant l'opération ou la série d'opérations'). Error patterns 23, 33 and 89.",
+      "suggested_fix": "In (b)(i) write: '... but for a transaction or series in which an amount that is or may be relevant in determining any Part IX obligations or entitlements of a person that dealt at arm's length with the transferor or transferee immediately before the transaction or series is used directly or indirectly to provide a tax benefit for the transferor or transferee'."
+    },
+    {
+      "id": "ETA-285.03-1-S325T",
+      "field": "statement",
+      "verdict": "defensible",
+      "reason": "Paragraph (b) follows the English counterfactual ('if subsection 325(5) applied to the transaction or series of transactions, the amount ... would exceed'). The French reads 'lorsque le paragraphe 325(5) s'applique à l'opération ou à la série d'opérations, le montant ... dépasserait': an indicative 'when ... applies' paired with a conditional 'would exceed'. Read with the conditional, the French is most likely the same hypothetical test. Read literally, it could require s. 325(5) to apply in fact, which would make the test narrower. The encoding follows the English without recording the French wording.",
+      "suggested_fix": "Add to the statement: 'French: \"lorsque le paragraphe 325(5) s'applique ... dépasserait\" (indicative trigger with conditional result); read as the same hypothetical test, not decided here.' Alternatively, record it in the block's bilingual notes."
+    }
+  ],
+  "coverage_gaps": [],
+  "french_notes": [
+    "s. 285.03(1) 'section 325 avoidance transaction', para. (b): English 'if subsection 325(5) applied' (counterfactual) against French 'lorsque le paragraphe 325(5) s'applique' with 'dépasserait'. Likely the same meaning, but the wording should be recorded (see the ETA-285.03-1-S325T finding).",
+    "s. 285.03(1) 'section 325 avoidance planning', subpara. (b)(ii): English 'any amount payable or remittable, or that may become payable or remittable'; French 'un montant dû, ou qui peut devenir dû' (no 'à verser'). Subpara. (b)(i) in French keeps 'à payer ou à verser'. 'Dû' plausibly covers both, and no disjoint divergence arises. No change needed.",
+    "s. 285.03(2): French says 'une planification d'évitement en vertu de l'article 325' rather than the defined term 'planification d'évitement de l'article 325'. The English uses the defined term. The shared meaning is clear and the defLink to ETA-285.03-1-S325P stands.",
+    "s. 285.01(2): French places 'relativement à des registres qui doivent être tenus ... en vertu de l'article 286' in the 'utilise' limb, and the participation limb refers back to 'l'utilisation d'un tel appareil ou logiciel'. The English puts the records phrase after both limbs. Read through 'un tel', both versions attach the records nexus to both limbs, and the draft's conditions apply it to both. No change needed.",
+    "s. 285.01(4): the French orders the verbs differently ('conçoit, développe, fabrique, possède ou offre à des fins de vente, vend ou transfère ... qui autrement met ... à la disposition ... ou qui fournit des services'), but the list and the device-capability qualifier match the English. No divergence.",
+    "s. 285.01(5): French uses the passive ('si une cotisation ... a été établie à un moment donné ... ne peut être établie'), without naming the Minister. Same effect, since only the Minister assesses. The actor 'the Minister' is right.",
+    "ss. 285.01(2)(b), (3)(b), (4)(b), (4)(c), 285.01(6), (7), (8), 285.02, 285.03(1) GE/PA/TB/TX, 285.03(2) amounts and comparators, and 285.03(3): French matches the encoding (285.02 'de 250 $ ou, s'il est plus élevé, ... 50 %' = greater of; 285.03(2) 'la moins élevée des sommes suivantes' = lesser of)."
+  ],
+  "summary": "22 rules and 198 fields judged: 3 wrong, 4 defensible, the rest right. Wrong: (1) ETA-285.01-3-b's statement ends with an editorial sentence ('(b) repeats the words of s. 285.01(2)(b).', error pattern 95). (2) ETA-285.01-6 has empty conditions despite its scope ('in relation to a penalty assessed under this section'), the due diligence defence it removes, and the 'Except as otherwise provided in subsection (7)' carve-out (patterns 42 and 45). (3) ETA-285.03-1-S325P's statement drops 'or may be' and the arm's length counterparty and time anchor ('with the transferor or transferee immediately before the transaction or series') from subparagraph (b)(i) (patterns 23, 33 and 89). Defensible: the kind of ETA-285.01-6 (definition for a rule excluding a defence); the quotes of ETA-285.01-4-b and -4-c, which leave out the chapeau the conditions and the suppression device link rely on; and ETA-285.03-1-S325T, which does not record the French 'lorsque ... s'applique ... dépasserait' wording against the English counterfactual 'if ... applied'. Formulas check out: ETA-285.02 is greater(250, 50% of taxEvaded) and ETA-285.03-2 is lesser(50% of amountSoughtToBeAvoided, 100,000 + grossEntitlements). Comparators and literals match English and French, and with no subtraction there is no s. 125 floor issue. Fixed-dollar s. 285.01 penalties correctly carry amounts and no formula. Every quote and edge words string is a verbatim substring of its own provision. Override edges are complete. Coverage of ss. 285.01-285.03 is complete, and definition links are right in both directions."
+}

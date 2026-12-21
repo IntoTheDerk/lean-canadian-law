@@ -1,0 +1,49 @@
+{
+  "interpretation_bundle_id": "interp-oas-3-3-partial-pension-v1",
+  "provision": "Old Age Security Act s. 3(3), read with s. 3(4)",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:O-9:3(3)",
+      "language": "en",
+      "text": "Amount of partial pension(3)Subject to subsection 7.1(3), the amount of a partial monthly pension, for any month, shall bear the same relation to the amount of the full monthly pension for that month as the aggregate period that the applicant has resided in Canada after attaining 18 years of age and before the day on which the application is approved, determined in accordance with subsection (4), bears to 40 years.",
+      "sha256": "2f55fd7939bbf0dfeca5dcc6f2281efe90519211681637597c3f00a3120225fb"
+    },
+    {
+      "source_id": "laws-lois-xml:O-9:3(3)",
+      "language": "fr",
+      "text": "Montant(3)Sous réserve du paragraphe 7.1(3), pour un mois donné, le montant de la pension partielle correspond aux n/40 du montant de la pleine pension, n étant le nombre total — arrondi conformément au paragraphe (4) — d’années de résidence au Canada depuis le dix-huitième anniversaire de naissance jusqu’à la date d’agrément de la demande.",
+      "sha256": "c9ffb5785857282c48dafb103ab19149463cb06cd951bdf0aba3ad5af1cf4bf5"
+    },
+    {
+      "source_id": "laws-lois-xml:O-9:3(4)",
+      "language": "en",
+      "text": "Rounding of aggregate period(4)For the purpose of calculating the amount of a partial monthly pension under subsection (3), the aggregate period described in that subsection shall be rounded to the lower multiple of a year when it is not a multiple of a year.",
+      "sha256": "0b1c00a001f09d5d9b27110257bf627e89e9d39a6370717591ebbbd6ac05bc26"
+    },
+    {
+      "source_id": "laws-lois-xml:O-9:3(4)",
+      "language": "fr",
+      "text": "Arrondissement(4)Le nombre total d’années de résidence au Canada est arrondi au chiffre inférieur.",
+      "sha256": "50f93a4579d6818aab5c52de230dd6d111c47706147fa0e883850985bb2e48b7"
+    }
+  ],
+  "readings": {
+    "en_3_3": "The partial monthly pension for a month stands to the full monthly pension for that month as the aggregate period of residence, determined under subsection (4), stands to 40 years. Formal term, cross-multiplied: partial * 40 = years * full.",
+    "fr_3_3": "The partial pension is n/40 of the full pension ('correspond aux n/40'), n being the total number of years of residence rounded under subsection (4). Formal term: (years * full) / 40.",
+    "rounding_3_4": "Both versions round the aggregate period down to a whole number of years (EN 'rounded to the lower multiple of a year', FR 'arrondi au chiffre inférieur'), so the year count that enters the formula is a natural number.",
+    "joint": "The English proportion and the French fraction fix the same exact amount: an amount satisfies partial * 40 = years * full exactly when its value is (years * full) / 40. The mechanism is stated differently and the amount is the same."
+  },
+  "assumptions": [
+    "years is supplied as the whole number of years that results from applying subsection 3(4) to the aggregate period of residence in Canada after age 18 and before approval.",
+    "full is supplied as the amount of the full monthly pension for the same month within the meaning of subsection 2.1(1), as an exact amount with a positive denominator."
+  ],
+  "unresolved": [
+    "Whether a partial pension is payable at all, including the subsection 3(2) range of at least 10 and fewer than 40 years. The arithmetic is stated for every whole-year count.",
+    "How the aggregate period of residence is found and rounded, including the end of the period (EN 'before the day on which the application is approved', FR 'jusqu'à la date d'agrément de la demande') and residence counted under other provisions or agreements.",
+    "The subsection 7.1(3) greatest-of selection to which subsection 3(3) is subject, and the deferral increases under subsections 7.1(2) and 7.1(6).",
+    "Determination of the full monthly pension for the month under section 7, including indexation and the subsection 7(5) age-75 increase.",
+    "Rounding of the monthly amount to cents for payment. The proof keeps the exact fraction."
+  ],
+  "authorities": []
+}

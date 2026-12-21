@@ -33,13 +33,15 @@ theorem boundary_ITA_96_2_3_2 : amountEq (evalExpr [("taxpayerCostOtherwiseDeter
 theorem boundary_ITA_96_2_3_3 : amountEq (evalExpr [("taxpayerCostOtherwiseDetermined", ⟨0, 1⟩), ("transferorAcb", ⟨1, 1⟩)] (rule_ITA_96_2_3.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
 theorem boundary_ITA_96_2_3_4 : amountEq (evalExpr [("taxpayerCostOtherwiseDetermined", ⟨100000, 1⟩), ("transferorAcb", ⟨1, 1⟩)] (rule_ITA_96_2_3.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨1, 1⟩ = true := by decide
 
--- ITA-96-6-A (96(6)(a)): 2 cases
+-- ITA-96-6-A (96(6)(a)): 3 cases
 theorem boundary_ITA_96_6_A_0 : amountEq (evalExpr [("propertyFmvAtDisposition", ⟨0, 1⟩), ("agreedElectionAmount", ⟨0, 1⟩), ("lateMonths", ⟨0, 1⟩)] (rule_ITA_96_6_A.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
 theorem boundary_ITA_96_6_A_1 : amountEq (evalExpr [("propertyFmvAtDisposition", ⟨180000, 1⟩), ("agreedElectionAmount", ⟨180000, 1⟩), ("lateMonths", ⟨180000, 1⟩)] (rule_ITA_96_6_A.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
+theorem boundary_ITA_96_6_A_2 : amountEq (evalExpr [("propertyFmvAtDisposition", ⟨180000, 1⟩), ("agreedElectionAmount", ⟨0, 1⟩), ("lateMonths", ⟨180000, 1⟩)] (rule_ITA_96_6_A.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨8000, 1⟩ = true := by decide
 
--- ITA-96-6-B (96(6)(b)): 2 cases
+-- ITA-96-6-B (96(6)(b)): 3 cases
 theorem boundary_ITA_96_6_B_0 : amountEq (evalExpr [("totalConsiderationReceivedOnCessation", ⟨0, 1⟩), ("totalProceedsUnder98_3_a", ⟨0, 1⟩), ("lateMonths", ⟨0, 1⟩)] (rule_ITA_96_6_B.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
 theorem boundary_ITA_96_6_B_1 : amountEq (evalExpr [("totalConsiderationReceivedOnCessation", ⟨180000, 1⟩), ("totalProceedsUnder98_3_a", ⟨180000, 1⟩), ("lateMonths", ⟨180000, 1⟩)] (rule_ITA_96_6_B.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
+theorem boundary_ITA_96_6_B_2 : amountEq (evalExpr [("totalConsiderationReceivedOnCessation", ⟨180000, 1⟩), ("totalProceedsUnder98_3_a", ⟨0, 1⟩), ("lateMonths", ⟨180000, 1⟩)] (rule_ITA_96_6_B.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨8000, 1⟩ = true := by decide
 
 -- ITA-96-7-PAY (96(7)): 2 cases
 theorem boundary_ITA_96_7_PAY_0 : amountEq (evalExpr [("assessedElectionPenalty", ⟨0, 1⟩), ("priorElectionPenaltyPayments", ⟨0, 1⟩)] (rule_ITA_96_7_PAY.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide

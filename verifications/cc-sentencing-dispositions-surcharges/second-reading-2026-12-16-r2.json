@@ -1,0 +1,48 @@
+{
+  "scope": "Round 2: the 10 rules revised after the first reading (CC-735-1-a, CC-735-1-b, CC-736-1-a, CC-736-1-b, CC-736-4, CC-737-2.1, CC-737-2.2, CC-737-2.3, CC-737-4, CC-737-7-b), 9 fields each, judged against ss. 735 to 737 in English and French and docs/rule-shape.md.",
+  "rules_judged": 10,
+  "fields_judged": 90,
+  "findings": [
+    {
+      "id": "CC-735-1-a",
+      "field": "overrides",
+      "verdict": "defensible",
+      "reason": "The words 'except where otherwise provided by law' begin with 'except', which the contract lists under the exception kind; the draft uses subjectTo. Their effect is that another law prevails over the fine rule, which is subjectTo in substance, so either kind is a reasonable reading. The target matches the shared meaning: in English the phrase sits after 'to be fined in an amount' and governs the amount, while the French 'Sauf disposition contraire de la loi' opens the subsection and governs the whole liability. 'Other provisions of law fixing an organization's fine' keeps to the narrower shared meaning. The 'in lieu of any imprisonment' exception edge and its target are right. Both words strings are verbatim and sit in the s. 735(1) chapeau.",
+      "suggested_fix": "None needed. If the house prefers to choose the kind from the opening word, change the kind to exception and keep the same target and words."
+    },
+    {
+      "id": "CC-735-1-b",
+      "field": "overrides",
+      "verdict": "defensible",
+      "reason": "Same point as CC-735-1-a: subjectTo versus exception for 'except where otherwise provided by law'. The shared chapeau edges are rightly repeated on this sibling branch (pattern 48).",
+      "suggested_fix": "None needed. Keep it consistent with CC-735-1-a whichever kind is chosen."
+    },
+    {
+      "id": "CC-736-4",
+      "field": "conditions",
+      "verdict": "defensible",
+      "reason": "Condition 3 brings in admissibility and the two-year work period from s. 736(1). The basis is 'pursuant to subsection (1)' (FR 'un programme provincial visé au paragraphe (1)'), and the condition says it comes from s. 736(1), so this is a reasonable reading and not a neighbouring exception imported silently (pattern 66). However, the two texts differ in what they incorporate. The French refers only to the program 'visé au paragraphe (1)', whose own description includes 'auquel il est admissible'. The two-year limit modifies the work in (1), not the program, so the French supports importing it less directly than the English 'pursuant to subsection (1)' does. Both conditions are narrowing, so carrying them does not widen the rule.",
+      "suggested_fix": "None needed. Optionally split condition 3 into two conditions (admissible to the program; credits earned for work performed during a period not greater than two years), each marked 'as s. 736(1) provides'."
+    },
+    {
+      "id": "CC-737-7-b",
+      "field": "overrides",
+      "verdict": "defensible",
+      "reason": "The deeming edge, its words ('is deemed to be an order made under section 734.1', verbatim, in s. 737(7)(b)) and targetEncoded false are right. Its target is the bare provision designation '734.1', but the contract says a deeming edge's target is a subject matter, not a provision (example: 'a trust, deemed an individual in respect of the trust property'). The sibling CC-737-7-a and CC-736-3 follow that form. The flag comes out false here only because s. 734.1 is in the sibling fines slice.",
+      "suggested_fix": "Set the target to the deemed subject matter, for example 'the notice under s. 737(6), deemed an order made under s. 734.1'. Keep the kind, words and note."
+    }
+  ],
+  "coverage_gaps": [],
+  "french_notes": [
+    "s. 735(1): the French 'Sauf disposition contraire de la loi' opens the subsection and so governs the whole liability, including 'au lieu de toute peine d'emprisonnement'. In English, 'except where otherwise provided by law' follows 'to be fined in an amount' and reads as governing the amount. CC-735-1-a and -b encode the narrower shared meaning (another law may fix a different fine), which is correct; record the difference in the verification record, not in the statement.",
+    "s. 735(1)(a): the French 'dont le montant est fixé par le tribunal' and the English 'in the discretion of the court' mean the same. s. 735(1)(b): 'maximale de cent mille dollars' and 'not exceeding one hundred thousand dollars' agree (a cap, inclusive).",
+    "s. 736(1)(b): the French says 'la province où la peine a été infligée' where the English says 'the province in which the fine was imposed'. The penalty in question is the fine, so the meaning is the same. In French, 'auquel il est admissible' attaches to the program and 'sur une période maximale de deux ans' to the work, matching the English. The rules read the same in both languages.",
+    "s. 736(4): the French 'un programme provincial visé au paragraphe (1)' describes the program; the English 'pursuant to subsection (1)' can attach to the discharge. See the CC-736-4 conditions finding.",
+    "s. 737(2.1)(b): the French 'ne serait pas proportionnelle au degré de responsabilité du contrevenant ou à la gravité de l'infraction' puts the two factors in the reverse order and attaches the negation to the comparison. Read with 'dans le cas contraire' and the English 'disproportionate to the gravity of the offence or the degree of responsibility', the ordinary shared reading is disproportion to either factor, which is what CC-737-2.1 encodes. A strict 'ne ... pas ... ou' (neither) reading of the French would be narrower. Worth one line in the verification record; no change to the rule.",
+    "s. 737(2.2): the French 'n'a pas suffisamment d'actifs' (insufficient assets) is slightly wider than the English 'lack of assets', but both sit in an illustrative list ('including' / 'notamment'), so the operative definition is unchanged.",
+    "s. 737(2.3): the French 'il est entendu que' and 'ne constitue pas en soi' match 'For greater certainty' and 'alone'.",
+    "s. 737(4): the French 'à payer à la date prévue' (on the date set) is worded differently from the English 'within the time established'. The shared meaning is payment by the time the lieutenant governor in council sets, otherwise within a reasonable time, which is what CC-737-4 states.",
+    "s. 737(7)(b): the French adds 'rendue par le tribunal' (made by the court) and frames the paragraph 'pour l'application de ces dispositions'; the English has 'in particular'. CC-737-7-b's 'In applying ss. 734(3) to (7), 734.3, 734.5, 734.7, 734.8 and 736 to a victim surcharge' fits both."
+  ],
+  "summary": "10 rules and 90 fields judged: 0 wrong, 4 defensible, 86 right. All quotes and edge words were checked mechanically and are verbatim. Kinds are right: the s. 735(1) paragraphs are penalties with the liable organization as actor; the s. 736(1)(a), (1)(b) and (4) rules are permissions; s. 737(2.1) is a power; ss. 737(2.2), (2.3), (4) and (7)(b) are definitions with actor the Act. The undue hardship definition (CC-737-2.2) is linked from the two in-block rules that use the term, CC-737-2.1 and CC-737-2.3, and from no others. The s. 735(1)(b) $100,000 cap is recorded once as a fixed amount. The two-year period in s. 736(1) is recorded once, on CC-736-1-a, under the shared-chapeau convention. No in-scope rule should carry a formula. The four defensible points: the subjectTo versus exception kind for 'except where otherwise provided by law' (two rules); the conditions CC-736-4 imports from s. 736(1); and the CC-737-7-b deeming target, a bare provision designation where the contract asks for a subject matter. No coverage gaps in scope."
+}

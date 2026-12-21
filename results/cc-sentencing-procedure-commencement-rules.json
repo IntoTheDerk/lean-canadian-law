@@ -1,0 +1,649 @@
+[
+ {
+  "id": "CC-716-ACCUSED",
+  "provision": "716",
+  "section": "716",
+  "kind": "definition",
+  "actor": "the Act",
+  "statement": "For Part XXIII, accused includes a defendant.",
+  "conditions": [],
+  "overrides": [],
+  "quote": "accused includes a defendant",
+  "defLinks": [],
+  "amounts": [],
+  "formula": null
+ },
+ {
+  "id": "CC-716-COURT",
+  "provision": "716",
+  "section": "716",
+  "kind": "definition",
+  "actor": "the Act",
+  "statement": "For Part XXIII, court means a superior court of criminal jurisdiction, a court of criminal jurisdiction, a justice or provincial court judge acting as a summary conviction court under Part XXVII, or a court hearing an appeal. The Code s. 2 definitions of the two criminal courts, justice and provincial court judge are outside this slice.",
+  "conditions": [],
+  "overrides": [],
+  "quote": "a superior court of criminal jurisdiction",
+  "defLinks": [],
+  "amounts": [],
+  "formula": null
+ },
+ {
+  "id": "CC-716-FINE",
+  "provision": "716",
+  "section": "716",
+  "kind": "definition",
+  "actor": "the Act",
+  "statement": "For Part XXIII, fine includes a pecuniary penalty or other sum of money and excludes restitution.",
+  "conditions": [],
+  "overrides": [],
+  "quote": "includes a pecuniary penalty or other sum of money, but does not include restitution",
+  "defLinks": [],
+  "amounts": [],
+  "formula": null
+ },
+ {
+  "id": "CC-716-MANDAT",
+  "provision": "716",
+  "section": "716",
+  "kind": "definition",
+  "actor": "the Act",
+  "statement": "In the French text of Part XXIII, mandat d’incarcération includes mandat de dépôt. The French version alone supplies this express definition.",
+  "conditions": [],
+  "overrides": [],
+  "quote": "Est assimilé au mandat d’incarcération le mandat de dépôt.",
+  "defLinks": [],
+  "amounts": [],
+  "formula": null
+ },
+ {
+  "id": "CC-718.4-1",
+  "provision": "718.4(1)",
+  "section": "718.4",
+  "kind": "duty",
+  "actor": "the court sentencing the offender",
+  "statement": "A sentencing court must impose a term shorter than the specified statutory minimum when the minimum would constitute cruel and unusual punishment for that offender in the circumstances. The assessment depends on case law outside this slice. The English text expressly says a specified term; the French text refers to minimum imprisonment and both exclude life under subsection (2). The s. 2 offender definition is outside this slice.",
+  "conditions": [
+   "The court is imposing sentence for an offence with a specified minimum term of imprisonment.",
+   "The specified minimum would amount to cruel and unusual punishment for the offender in the circumstances."
+  ],
+  "overrides": [],
+  "quote": "a court shall impose a shorter term of imprisonment than the specified term",
+  "defLinks": [
+   "CC-716-COURT"
+  ],
+  "amounts": [],
+  "formula": null
+ },
+ {
+  "id": "CC-718.4-2",
+  "provision": "718.4(2)",
+  "section": "718.4",
+  "kind": "applicationGate",
+  "actor": "the sentencing court",
+  "statement": "The shorter-term rule in subsection (1) does not apply when the offence carries a minimum punishment of life imprisonment.",
+  "conditions": [
+   "The offence carries a minimum punishment of imprisonment for life."
+  ],
+  "overrides": [
+   {
+    "kind": "exception",
+    "target": "718.4(1)",
+    "words": "Subsection (1) does not apply",
+    "note": "",
+    "targetEncoded": true
+   }
+  ],
+  "quote": "Subsection (1) does not apply with respect to an offence for which the minimum punishment is imprisonment for life.",
+  "defLinks": [
+   "CC-716-COURT"
+  ],
+  "amounts": [],
+  "formula": null
+ },
+ {
+  "id": "CC-718.4-3",
+  "provision": "718.4(3)",
+  "section": "718.4",
+  "kind": "saving",
+  "actor": "the sentencing court",
+  "statement": "The shorter-term rule leaves section 320.23, the specific treatment-program provision, operative.",
+  "conditions": [],
+  "overrides": [
+   {
+    "kind": "exception",
+    "target": "320.23",
+    "words": "For greater certainty, subsection (1) does not affect the operation of section 320.23",
+    "note": "The greater-certainty wording preserves both the treatment-program delay and the consequences of successful completion under section 320.23, outside this slice.",
+    "targetEncoded": false
+   }
+  ],
+  "quote": "subsection (1) does not affect the operation of section 320.23",
+  "defLinks": [],
+  "amounts": [],
+  "formula": null
+ },
+ {
+  "id": "CC-718.4-4",
+  "provision": "718.4(4)",
+  "section": "718.4",
+  "kind": "duty",
+  "actor": "the court imposing the shorter term",
+  "statement": "A court imposing the shorter term under subsection (1) must put its reasons in the record. The French text describes a sentence below the minimum without expressly citing subsection (1); the surrounding section supplies the same shorter-term context.",
+  "conditions": [
+   "The court imposes a shorter term in the subsection 718.4(1) context; the French words do not expressly cite subsection (1)."
+  ],
+  "overrides": [],
+  "quote": "shall include in the record a statement of its reasons for doing so",
+  "defLinks": [
+   "CC-716-COURT"
+  ],
+  "amounts": [],
+  "formula": null
+ },
+ {
+  "id": "CC-718.4-5",
+  "provision": "718.4(5)",
+  "section": "718.4",
+  "kind": "definition",
+  "actor": "the Act",
+  "statement": "For Part XXIII, a shorter term imposed under subsection (1) is a minimum term of imprisonment.",
+  "conditions": [
+   "A shorter term was imposed under subsection 718.4(1)."
+  ],
+  "overrides": [
+   {
+    "kind": "deeming",
+    "target": "minimum term of imprisonment for Part XXIII",
+    "words": "is a minimum term of imprisonment",
+    "note": "",
+    "targetEncoded": false
+   }
+  ],
+  "quote": "the shorter term of imprisonment imposed under subsection (1) is a minimum term of imprisonment",
+  "defLinks": [],
+  "amounts": [],
+  "formula": null
+ },
+ {
+  "id": "CC-719-1",
+  "provision": "719(1)",
+  "section": "719",
+  "kind": "definition",
+  "actor": "the Act",
+  "statement": "A sentence starts when it is imposed, subject to a relevant enactment that provides a different start.",
+  "conditions": [
+   "No relevant enactment otherwise provides for commencement."
+  ],
+  "overrides": [
+   {
+    "kind": "exception",
+    "target": "relevant enactment",
+    "words": "except where a relevant enactment otherwise provides",
+    "note": "The applicable enactment depends on the facts.",
+    "targetEncoded": false
+   }
+  ],
+  "quote": "A sentence commences when it is imposed, except where a relevant enactment otherwise provides.",
+  "defLinks": [],
+  "amounts": [],
+  "formula": null
+ },
+ {
+  "id": "CC-719-2",
+  "provision": "719(2)",
+  "section": "719",
+  "kind": "prohibition",
+  "actor": "the authority calculating the term of imprisonment",
+  "statement": "Time unlawfully at large or lawfully at large on interim release granted under the Criminal Code does not count toward the convicted person's term of imprisonment.",
+  "conditions": [
+   "The person has been convicted and a term of imprisonment was imposed.",
+   "During the period the person was unlawfully at large or lawfully at large on interim release granted under the Criminal Code."
+  ],
+  "overrides": [],
+  "quote": "does not count as part of any term of imprisonment imposed on the person",
+  "defLinks": [],
+  "amounts": [],
+  "formula": null
+ },
+ {
+  "id": "CC-719-3A",
+  "provision": "719(3)",
+  "section": "719",
+  "kind": "power",
+  "actor": "the court determining sentence",
+  "statement": "In determining the sentence, the court may credit time the convicted person spent in custody as a result of the offence, within the statutory ceiling.",
+  "conditions": [
+   "The court is determining sentence for a person convicted of the offence.",
+   "The person spent the time in custody as a result of that offence."
+  ],
+  "overrides": [],
+  "quote": "a court may take into account any time spent in custody by the person as a result of the offence",
+  "defLinks": [
+   "CC-716-COURT"
+  ],
+  "amounts": [],
+  "formula": null
+ },
+ {
+  "id": "CC-719-3B",
+  "provision": "719(3)",
+  "section": "719",
+  "kind": "duty",
+  "actor": "the court granting custody credit",
+  "statement": "The sentencing court must limit eligible credit to at most one day per day spent in custody as a result of the offence. The formula gives the ceiling, in days. It leaves the court's actual award and any rounding outside the expression.",
+  "conditions": [
+   "The court is determining sentence for a person convicted of the offence.",
+   "The court grants credit for custody resulting from that offence."
+  ],
+  "overrides": [],
+  "quote": "the court shall limit any credit for that time to a maximum of one day for each day spent in custody",
+  "defLinks": [
+   "CC-716-COURT"
+  ],
+  "amounts": [],
+  "formula": {
+   "rate": [
+    "1",
+    {
+     "var": "eligibleCustodyDays"
+    }
+   ]
+  }
+ },
+ {
+  "id": "CC-719-3.1",
+  "provision": "719(3.1)",
+  "section": "719",
+  "kind": "definition",
+  "actor": "the Act",
+  "statement": "Where the circumstances justify it, the ceiling rises to one and one-half days per day in custody. The formula gives the ceiling, in days. The actual award, rounding and the judicial assessment of justification remain outside the expression.",
+  "conditions": [
+   "The credit concerns custody resulting from the offence under subsection 719(3).",
+   "The circumstances justify the higher ceiling."
+  ],
+  "overrides": [
+   {
+    "kind": "notwithstanding",
+    "target": "719(3)",
+    "words": "Despite subsection (3)",
+    "note": "The higher ceiling displaces the ordinary limit, while the power to give credit remains.",
+    "targetEncoded": true
+   }
+  ],
+  "quote": "if the circumstances justify it, the maximum is one and one-half days for each day spent in custody",
+  "defLinks": [],
+  "amounts": [],
+  "formula": {
+   "rate": [
+    "3/2",
+    {
+     "var": "eligibleCustodyDays"
+    }
+   ]
+  }
+ },
+ {
+  "id": "CC-719-3.2",
+  "provision": "719(3.2)",
+  "section": "719",
+  "kind": "duty",
+  "actor": "the court granting custody credit",
+  "statement": "The court must give reasons for any credit granted and have them entered in the record.",
+  "conditions": [
+   "The court grants custody credit."
+  ],
+  "overrides": [],
+  "quote": "The court shall give reasons for any credit granted and shall cause those reasons to be stated in the record.",
+  "defLinks": [
+   "CC-716-COURT"
+  ],
+  "amounts": [],
+  "formula": null
+ },
+ {
+  "id": "CC-719-3.3",
+  "provision": "719(3.3)",
+  "section": "719",
+  "kind": "duty",
+  "actor": "the sentencing court",
+  "statement": "The court must have the offence, custody time, term before credit, time credited if any, and sentence imposed entered both in the record and on the warrant of committal.",
+  "conditions": [],
+  "overrides": [],
+  "quote": "The court shall cause to be stated in the record and on the warrant of committal",
+  "defLinks": [
+   "CC-716-COURT",
+   "CC-716-MANDAT"
+  ],
+  "amounts": [],
+  "formula": null
+ },
+ {
+  "id": "CC-719-3.4",
+  "provision": "719(3.4)",
+  "section": "719",
+  "kind": "saving",
+  "actor": "the Act",
+  "statement": "Failure to comply with the subsection (3.2) reasons or subsection (3.3) recording requirement leaves the sentence’s validity unaffected.",
+  "conditions": [
+   "The court failed to comply with subsection 719(3.2) or 719(3.3)."
+  ],
+  "overrides": [
+   {
+    "kind": "exception",
+    "target": "validity of the sentence",
+    "words": "Failure to comply with subsection (3.2) or (3.3) does not affect the validity of the sentence imposed by the court",
+    "note": "Preserves the sentence’s legal status despite noncompliance while leaving both duties in place.",
+    "targetEncoded": false
+   }
+  ],
+  "quote": "Failure to comply with subsection (3.2) or (3.3) does not affect the validity of the sentence imposed by the court.",
+  "defLinks": [
+   "CC-716-COURT"
+  ],
+  "amounts": [],
+  "formula": null
+ },
+ {
+  "id": "CC-719-4",
+  "provision": "719(4)",
+  "section": "719",
+  "kind": "definition",
+  "actor": "the Act",
+  "statement": "For imprisonment imposed at trial or on appeal, the term begins or is deemed resumed, as applicable, on the day the convicted person is arrested and taken into custody under the sentence.",
+  "conditions": [
+   "A trial or appeal court imposed a term of imprisonment.",
+   "The convicted person is arrested and taken into custody under the sentence."
+  ],
+  "overrides": [
+   {
+    "kind": "notwithstanding",
+    "target": "719(1)",
+    "words": "Notwithstanding subsection (1)",
+    "note": "",
+    "targetEncoded": true
+   },
+   {
+    "kind": "deeming",
+    "target": "resumption of the term of imprisonment",
+    "words": "shall be deemed to be resumed",
+    "note": "",
+    "targetEncoded": false
+   }
+  ],
+  "quote": "commences or shall be deemed to be resumed, as the case may be",
+  "defLinks": [
+   "CC-716-COURT",
+   "CC-719-6"
+  ],
+  "amounts": [],
+  "formula": null
+ },
+ {
+  "id": "CC-719-5",
+  "provision": "719(5)",
+  "section": "719",
+  "kind": "prohibition",
+  "actor": "the authority calculating imprisonment in default of a fine",
+  "statement": "If a fine carries imprisonment in default of payment, time before the day of execution of the warrant of committal does not count toward that imprisonment. The subsection does not resolve counting within the execution day.",
+  "conditions": [
+   "The sentence imposed is a fine with a term of imprisonment in default of payment.",
+   "The time falls before the day of execution of the warrant of committal."
+  ],
+  "overrides": [
+   {
+    "kind": "notwithstanding",
+    "target": "719(1)",
+    "words": "Notwithstanding subsection (1)",
+    "note": "",
+    "targetEncoded": true
+   }
+  ],
+  "quote": "no time prior to the day of execution of the warrant of committal counts as part of the term of imprisonment",
+  "defLinks": [
+   "CC-716-FINE",
+   "CC-716-MANDAT"
+  ],
+  "amounts": [],
+  "formula": null
+ },
+ {
+  "id": "CC-719-6",
+  "provision": "719(6)",
+  "section": "719",
+  "kind": "definition",
+  "actor": "the Act",
+  "statement": "For section 719, an application for leave to appeal is an appeal.",
+  "conditions": [],
+  "overrides": [
+   {
+    "kind": "deeming",
+    "target": "appeal for purposes of section 719",
+    "words": "is an appeal for the purposes of this section",
+    "note": "",
+    "targetEncoded": false
+   }
+  ],
+  "quote": "An application for leave to appeal is an appeal for the purposes of this section.",
+  "defLinks": [],
+  "amounts": [],
+  "formula": null
+ },
+ {
+  "id": "CC-720-1",
+  "provision": "720(1)",
+  "section": "720",
+  "kind": "duty",
+  "actor": "the sentencing court",
+  "statement": "The court must conduct proceedings to determine the appropriate sentence as soon as practicable after a finding of guilt. The s. 2 offender definition is outside this slice.",
+  "conditions": [
+   "An offender has been found guilty.",
+   "Conduct the proceedings as soon as practicable after that finding."
+  ],
+  "overrides": [],
+  "quote": "as soon as practicable after an offender has been found guilty",
+  "defLinks": [
+   "CC-716-COURT"
+  ],
+  "amounts": [],
+  "formula": null
+ },
+ {
+  "id": "CC-720-2",
+  "provision": "720(2)",
+  "section": "720",
+  "kind": "power",
+  "actor": "the sentencing court",
+  "statement": "With both consents and after considering the interests of justice and of any victim, the court may delay sentencing so the offender can participate under court supervision in a provincially approved treatment program, such as addiction treatment or domestic violence counselling, or in a provincially approved restorative justice process. The s. 2 offender and s. 715.44 restorative justice process definitions are outside this slice. This version applies from July 18, 2026, including to any matter or proceeding ongoing on that day under S.C. 2026, c. 19, s. 111(2).",
+  "conditions": [
+   "The Attorney General and the offender consent.",
+   "The court considers the interests of justice and of any victim of the offence.",
+   "The delay enables court-supervised participation in either a provincially approved treatment program or a provincially approved restorative justice process as defined in s. 715.44."
+  ],
+  "overrides": [],
+  "quote": "The court may, with the consent of the Attorney General and the offender",
+  "defLinks": [
+   "CC-716-COURT",
+   "CC-2-AG",
+   "CC-2-VICTIM"
+  ],
+  "amounts": [],
+  "formula": null
+ },
+ {
+  "id": "CC-721-1",
+  "provision": "721(1)",
+  "section": "721",
+  "kind": "duty",
+  "actor": "the probation officer required to report",
+  "statement": "The probation officer must prepare and file a written report relating to the accused with the court to assist with sentencing or a discharge decision under section 730, subject to regulations under subsection (2).",
+  "conditions": [
+   "The accused is not an organization and has pleaded guilty or been found guilty of an offence.",
+   "The court requires the report.",
+   "Any applicable regulations under subsection 721(2) govern."
+  ],
+  "overrides": [
+   {
+    "kind": "subjectTo",
+    "target": "721(2)",
+    "words": "Subject to regulations made under subsection (2)",
+    "note": "",
+    "targetEncoded": true
+   }
+  ],
+  "quote": "a probation officer shall, if required to do so by a court, prepare and file with the court a report in writing",
+  "defLinks": [
+   "CC-716-COURT",
+   "CC-716-ACCUSED",
+   "CC-2-ORG"
+  ],
+  "amounts": [],
+  "formula": null
+ },
+ {
+  "id": "CC-721-2",
+  "provision": "721(2)",
+  "section": "721",
+  "kind": "power",
+  "actor": "the lieutenant governor in council of a province",
+  "statement": "A provincial lieutenant governor in council may regulate which types of offences the court may require a report for, and the form and content of the report.",
+  "conditions": [],
+  "overrides": [],
+  "quote": "may make regulations respecting the types of offences for which a court may require a report",
+  "defLinks": [
+   "CC-716-COURT"
+  ],
+  "amounts": [],
+  "formula": null
+ },
+ {
+  "id": "CC-721-3A",
+  "provision": "721(3)(a)",
+  "section": "721",
+  "kind": "duty",
+  "actor": "the probation officer preparing the report",
+  "statement": "The report must include the offender's age, maturity, character, behaviour and willingness to make amends, wherever possible and unless the court specifies otherwise. English lists attitude separately from behaviour; French lists comportement without a separate item. The s. 2 offender definition is outside this slice.",
+  "conditions": [
+   "The information is possible to include.",
+   "The court has not otherwise specified."
+  ],
+  "overrides": [],
+  "quote": "age, maturity, character, behaviour, attitude and willingness to make amends",
+  "defLinks": [
+   "CC-716-COURT"
+  ],
+  "amounts": [],
+  "formula": null
+ },
+ {
+  "id": "CC-721-3B",
+  "provision": "721(3)(b)",
+  "section": "721",
+  "kind": "duty",
+  "actor": "the probation officer preparing the report",
+  "statement": "The report must include the offender's prior Young Offenders Act dispositions, Youth Criminal Justice Act sentences and findings of guilt under the Code or any other Act of Parliament, wherever possible and unless the court specifies otherwise. This reporting duty is subject to Youth Criminal Justice Act subsection 119(2). The s. 2 offender definition is outside this slice.",
+  "conditions": [
+   "The information is possible to include and the court has not otherwise specified.",
+   "The history is subject to subsection 119(2) of the Youth Criminal Justice Act."
+  ],
+  "overrides": [
+   {
+    "kind": "subjectTo",
+    "target": "Youth Criminal Justice Act 119(2)",
+    "words": "subject to subsection 119(2) of the Youth Criminal Justice Act",
+    "note": "",
+    "targetEncoded": false
+   }
+  ],
+  "quote": "the history of previous sentences under the Youth Criminal Justice Act",
+  "defLinks": [
+   "CC-716-COURT"
+  ],
+  "amounts": [],
+  "formula": null
+ },
+ {
+  "id": "CC-721-3C",
+  "provision": "721(3)(c)",
+  "section": "721",
+  "kind": "duty",
+  "actor": "the probation officer preparing the report",
+  "statement": "The report must include the history of alternative measures or restorative justice processes actually used in dealing with the offender, wherever possible and unless the court specifies otherwise. English asks for the offender's response; French asks for their effects on the offender. The s. 2 offender and s. 715.44 definitions are outside this slice. The amendment applies from July 18, 2026, including to any matter or proceeding ongoing at commencement under S.C. 2026, c. 19, s. 111(2). Under subsection 111(1), a measure used under former ss. 717 to 717.4 in respect of a person alleged to have committed an offence is deemed, on or after July 18, to be an alternative measure as defined in s. 715.44.",
+  "conditions": [
+   "The information is possible to include.",
+   "The court has not otherwise specified.",
+   "The measure or process was used to deal with the offender."
+  ],
+  "overrides": [],
+  "quote": "the history of any alternative measure or restorative justice process",
+  "defLinks": [
+   "CC-716-COURT"
+  ],
+  "amounts": [],
+  "formula": null
+ },
+ {
+  "id": "CC-721-3D",
+  "provision": "721(3)(d)",
+  "section": "721",
+  "kind": "duty",
+  "actor": "the probation officer preparing the report",
+  "statement": "The report must include any matter required by a subsection (2) regulation, wherever possible and unless the court specifies otherwise.",
+  "conditions": [
+   "A regulation under subsection 721(2) requires the matter.",
+   "The information is possible to include and the court has not otherwise specified."
+  ],
+  "overrides": [],
+  "quote": "any matter required, by any regulation made under subsection (2), to be included in the report.",
+  "defLinks": [
+   "CC-716-COURT"
+  ],
+  "amounts": [],
+  "formula": null
+ },
+ {
+  "id": "CC-721-4",
+  "provision": "721(4)",
+  "section": "721",
+  "kind": "duty",
+  "actor": "the probation officer preparing the report",
+  "statement": "The report must also include any other matter the court requires after hearing argument from the prosecutor and the offender, subject to any contrary regulation under subsection (2). The French text is generally subject to the regulations under subsection (2); both texts give the regulations priority where they affect inclusion. The s. 2 definitions of prosecutor and offender are outside this slice.",
+  "conditions": [
+   "The court requires inclusion after hearing both the prosecutor and the offender.",
+   "No contrary regulation under subsection 721(2) prevents inclusion."
+  ],
+  "overrides": [
+   {
+    "kind": "subjectTo",
+    "target": "721(2)",
+    "words": "subject to any contrary regulation made under subsection (2)",
+    "note": "",
+    "targetEncoded": true
+   }
+  ],
+  "quote": "after hearing argument from the prosecutor and the offender",
+  "defLinks": [
+   "CC-716-COURT"
+  ],
+  "amounts": [],
+  "formula": null
+ },
+ {
+  "id": "CC-721-5",
+  "provision": "721(5)",
+  "section": "721",
+  "kind": "duty",
+  "actor": "the clerk of the court",
+  "statement": "As soon as practicable after filing, the clerk must give a copy to the prosecutor and must give a copy to the offender or the offender's counsel, with the court directing the choice between those two recipients. The s. 2 prosecutor and offender definitions are outside this slice.",
+  "conditions": [
+   "The report has been filed and both deliveries occur as soon as practicable after filing.",
+   "Follow the court’s direction as between the offender and their counsel; delivery to the prosecutor does not depend on that direction."
+  ],
+  "overrides": [],
+  "quote": "as soon as practicable after filing",
+  "defLinks": [
+   "CC-716-COURT"
+  ],
+  "amounts": [],
+  "formula": null
+ }
+]
