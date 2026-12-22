@@ -1,6 +1,6 @@
 # Federal semantic coverage
 
-**2,799 of 10,518 encoded rules** have a proof at the stated scope across 2801 verified bindings. Each block and rule ID counts once. Shared definitions in different modules count separately. Findings alone add no rule.
+**2,850 of 10,518 encoded rules** have a proof at the stated scope across 2852 verified bindings. Each block and rule ID counts once. Shared definitions in different modules count separately. Findings alone add no rule.
 
 Some rules are encoded in **10 of 973 Acts** and **1 of 4,901 regulations**. Each instrument counts once across languages. Presence does not imply complete encoding. PCMLTFR blocks appear under the parent Act and include SOR/2002-184.
 
@@ -17,7 +17,7 @@ Some rules are encoded in **10 of 973 Acts** and **1 of 4,901 regulations**. Eac
 | Criminal Code (C-46) | 2683 | 4211 |
 | Employment Insurance Act (E-5.6) | 22 | 693 |
 | Excise Tax Act (E-15) | 0 | 1599 |
-| Income Tax Act (I-3.3) | 42 | 1966 |
+| Income Tax Act (I-3.3) | 93 | 1966 |
 | Old Age Security Act (O-9) | 48 | 431 |
 | Proceeds of Crime (Money Laundering) and Terrorist Financing Act (P-24.501) | 0 | 65 |
 
@@ -219,7 +219,7 @@ Some rules are encoded in **10 of 973 Acts** and **1 of 4,901 regulations**. Eac
 | ita-corp-basics | 0 | 61 |
 | ita-cwb | 42 | 42 |
 | ita-dividends-integration | 0 | 223 |
-| ita-gst-credit | 0 | 51 |
+| ita-gst-credit | 51 | 51 |
 | ita-income-basics | 0 | 84 |
 | ita-international | 0 | 37 |
 | ita-losses | 0 | 27 |
