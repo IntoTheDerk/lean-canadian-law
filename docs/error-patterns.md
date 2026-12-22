@@ -1718,6 +1718,18 @@ ensure `(i)`/`(ii)` disjunctions keep limb-specific qualifiers (such as
 withholding) attached only to their own limb.
 
 
+### Eligibility conditions dropped from a cross-referenced alternative
+
+A statement preserved a cross-reference to an eligible estate gift
+while omitting two conditions of the alternative carrying it. In
+Income Tax Act clause 39(1)(a)(i.1)(B), the disposition must be
+deemed under section 70 and the institution must meet clause (A)
+at the time of the estate's gift. Instance: [finding #130](https://github.com/richardsondx/lean-canadian-law/issues/130).
+Check: trace each alternative from its chapeau through its own
+conditions and scope. Use a qualifying estate gift without a
+section 70 disposition and a gift made outside the institution's
+period of designation as separate controls.
+
 ### 92. Dollar amounts with scale words missed or matched as numeric prefixes
 
 Comparator checks rendered a statutory amount such as `$60 million` only
