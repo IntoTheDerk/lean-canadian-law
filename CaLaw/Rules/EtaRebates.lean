@@ -1094,7 +1094,7 @@ def rule_ETA_254_2_1_F : Rule :=
       { kind := .subjectTo, target := "254(3)", targetEncoded := true, words := "subject to subsection (3)", note := "" },
     ],
     quote := "in addition to the rebate, if any, payable under subsection (2)",
-    formula := some (Expr.sub (Expr.lesser (Expr.lit ⟨50000, 1⟩) (Expr.var "taxPaid")) (Expr.var "ordinaryEntitlement")),
+    formula := some (Expr.excess (Expr.lesser (Expr.lit ⟨50000, 1⟩) (Expr.var "taxPaid")) (Expr.var "ordinaryEntitlement")),
     amounts := [],
     defLinks := ["ETA-254-SINGLE", "ETA-123-RES-CONDO-UNIT", "ETA-123-FIRST-BUYER", "ETA-123-TAX", "ETA-123-DEF-SUBSTANTIAL-RENOVATION", "ETA-123-CONSIDERATION", "ETA-123-INDIVIDUAL"] }
 
@@ -1279,7 +1279,7 @@ def rule_ETA_254_1_2_1_F : Rule :=
       { kind := .subjectTo, target := "254.1(3)", targetEncoded := true, words := "subject to subsection (3)", note := "" },
     ],
     quote := "the lesser of $50,000 and 4.77% of the total consideration",
-    formula := some (Expr.sub (Expr.lesser (Expr.lit ⟨50000, 1⟩) (Expr.rate ⟨477, 10000⟩ (Expr.var "buildingPrice"))) (Expr.var "ordinaryEntitlement")),
+    formula := some (Expr.excess (Expr.lesser (Expr.lit ⟨50000, 1⟩) (Expr.rate ⟨477, 10000⟩ (Expr.var "buildingPrice"))) (Expr.var "ordinaryEntitlement")),
     amounts := [],
     defLinks := ["ETA-254.1-LEASE", "ETA-254.1-REL", "ETA-254.1-SINGLE", "ETA-254.1-CONS", "ETA-123-FIRST-BUYER", "ETA-123-DEF-SUBSTANTIAL-RENOVATION", "ETA-123-CONSIDERATION", "ETA-123-DEF-FAIR-MARKET-VALUE", "ETA-123-INDIVIDUAL"] }
 
@@ -1486,7 +1486,7 @@ def rule_ETA_255_2_1_F : Rule :=
       { kind := .subjectTo, target := "255(3)", targetEncoded := true, words := "subject to subsection (3)", note := "" },
     ],
     quote := "the lesser of $50,000 and 4.77% of the total consideration",
-    formula := some (Expr.sub (Expr.lesser (Expr.lit ⟨50000, 1⟩) (Expr.rate ⟨477, 10000⟩ (Expr.var "totalConsideration"))) (Expr.var "ordinaryEntitlement")),
+    formula := some (Expr.excess (Expr.lesser (Expr.lit ⟨50000, 1⟩) (Expr.rate ⟨477, 10000⟩ (Expr.var "totalConsideration"))) (Expr.var "ordinaryEntitlement")),
     amounts := [],
     defLinks := ["ETA-123-FIRST-BUYER", "ETA-123-CONSIDERATION", "ETA-123-DEF-SUBSTANTIAL-RENOVATION", "ETA-123-DEF-COOPERATIVE-HOUSING-CORPORATION", "ETA-123-INDIVIDUAL", "ETA-123-RES-COMPLEX"] }
 
@@ -1680,7 +1680,7 @@ def rule_ETA_256_2_1 : Rule :=
       { kind := .subjectTo, target := "256(3)", targetEncoded := true, words := "subject to subsection (3)", note := "" },
     ],
     quote := "the earlier of the time at which the residential complex is first occupied",
-    formula := some (Expr.sub (Expr.mul (Expr.lesser (Expr.lit ⟨50000, 1⟩) (Expr.var "taxPaid")) (Expr.rate ⟨1, 500000⟩ (Expr.sub (Expr.lit ⟨1500000, 1⟩) (Expr.greater (Expr.lit ⟨1000000, 1⟩) (Expr.var "completionValue"))))) (Expr.var "ordinaryEntitlement")),
+    formula := some (Expr.excess (Expr.mul (Expr.lesser (Expr.lit ⟨50000, 1⟩) (Expr.var "taxPaid")) (Expr.rate ⟨1, 500000⟩ (Expr.sub (Expr.lit ⟨1500000, 1⟩) (Expr.greater (Expr.lit ⟨1000000, 1⟩) (Expr.var "completionValue"))))) (Expr.var "ordinaryEntitlement")),
     amounts := [],
     defLinks := ["ETA-123-FIRST-BUYER", "ETA-123-TAX", "ETA-123-DEF-SUBSTANTIAL-RENOVATION", "ETA-123-DEF-FAIR-MARKET-VALUE", "ETA-123-INDIVIDUAL", "ETA-123-MINISTER", "ETA-123-RES-COMPLEX", "ETA-123-RES-CONDO-UNIT", "ETA-256-SINGLE"] }
 
@@ -1910,7 +1910,7 @@ def rule_ETA_256_1_1 : Rule :=
       { kind := .subjectTo, target := "256.1(2)", targetEncoded := true, words := "subject to subsection (2)", note := "" },
     ],
     quote := "each person (in this subsection referred to as the “landlord”)",
-    formula := some (Expr.sub (Expr.add (Expr.var "acquisitionTax") (Expr.var "improvementTax")) (Expr.var "otherEntitlements")),
+    formula := some (Expr.excess (Expr.add (Expr.var "acquisitionTax") (Expr.var "improvementTax")) (Expr.var "otherEntitlements")),
     amounts := [],
     defLinks := ["ETA-123-EXEMPT-SUPPLY", "ETA-123-IMPROVEMENT", "ETA-123-INDIVIDUAL", "ETA-123-MINISTER", "ETA-123-PARTICIPATING-PROV", "ETA-123-PERSON", "ETA-123-PROPERTY", "ETA-123-RES-COMPLEX", "ETA-123-RES-UNIT", "ETA-123-SERVICE", "ETA-123-SUPPLY", "ETA-123-TAX"] }
 
@@ -4780,7 +4780,7 @@ def rule_ETA_261_01_2 : Rule :=
     conditions := [],
     overrides := [],
     quote := "the pension rebate amount of the pension entity",
-    formula := some (Expr.sub (Expr.var "pensionAmount") (Expr.var "employerShares")),
+    formula := some (Expr.excess (Expr.var "pensionAmount") (Expr.var "employerShares")),
     amounts := [],
     defLinks := ["ETA-261.01-QUAL", "ETA-261.01-AMOUNT", "ETA-261.01-CLAIM", "ETA-261.01-QUAL-EMPLOYER", "ETA-123-DEF-EMPLOYER", "ETA-123-DEF-PENSION-ENTITY", "ETA-123-MINISTER"] }
 
@@ -5321,7 +5321,7 @@ def rule_ETA_261_01_REMAINDER : Rule :=
     conditions := [],
     overrides := [],
     quote := "remaining pension rebate amount",
-    formula := some (Expr.sub (Expr.var "pensionAmount") (Expr.var "separateExcess")),
+    formula := some (Expr.excess (Expr.var "pensionAmount") (Expr.var "separateExcess")),
     amounts := [],
     defLinks := ["ETA-261.01-EXCESS", "ETA-261.01-AMOUNT", "ETA-123-DEF-PENSION-ENTITY", "ETA-261.01-CLAIM"] }
 
