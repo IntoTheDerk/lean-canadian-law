@@ -1479,10 +1479,13 @@ DATA += [
       amounts=[("days of notice to the lessor", 30, 1)]),
     R("BIA-65.2-2", "65.2(2)", "65.2", "duty", "the court",
       "Within 15 days after notice of the disclaimer or resiliation, the lessor may apply for a declaration that "
-      "65.2(1) does not apply to the lease, and the court, subject to 65.2(3), must make it.",
-      ["The lessor applies within 15 days after the notice"],
+      "65.2(1) does not apply to the lease, and the court, on notice to any parties that it may direct and "
+      "subject to 65.2(3), must make it.",
+      ["The lessor applies within 15 days after the notice",
+       "On notice to any parties that the court may direct"],
       "the lessor may apply to the court for a declaration that subsection (1) does not apply in respect of "
-      "that lease",
+      "that lease, and the court, on notice to any parties that it may direct, shall, subject to subsection (3), "
+      "make that declaration",
       [E("subjectTo", "65.2(3)", "shall, subject to subsection (3), make that declaration",
          "No declaration where the disclaimer is needed for a viable proposal.")],
       amounts=[("days after the notice to apply", 15, 1)]),
