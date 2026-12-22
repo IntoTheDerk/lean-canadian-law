@@ -2396,3 +2396,26 @@ amounts (`f"${value:,}"`, denominator `1`) and `%` rates
 verify during review that every fine-bearing offence rule records
 every dollar threshold and percentage rate stated in the official
 English and French provisions.
+
+### 124. Prohibition restricting an earlier subsection omits its `exception` override edge
+
+A `.prohibition` rule whose statutory text expressly limits an
+earlier encoded subsection's power or permission (for example,
+`"may not ... under subsection (1) unless ..."` / `"ne peut ... que si ..."`)
+carries `overrides: []` instead of an `exception` override edge
+targeting that encoded subsection, leaving the restriction
+unlinked in the rule graph. Unlike Pattern 19 (replacing or
+displacing amounts) and Pattern 40 (an `applicationGate` omitting
+its edge to the gated rule), this omission occurs on a standalone
+prohibition that carves out a subset of debtors from another
+subsection's power. Instance: Bankruptcy and Insolvency Act
+(`B-3`), s. 65.11(2) (`BIA-65.11-2`, Finding #1941, Claim #1943),
+where `overrides` was empty despite the verbatim limit
+`"they may not disclaim or resiliate an agreement under subsection (1) unless they are carrying on a business"`,
+inconsistent with sibling rules `BIA-50.6-2` (`50.6(1)`) and
+`BIA-64.2-3` (`64.2(1)`). Check: no complete mechanical form;
+during second reading, compare every `.prohibition` rule's
+operative English and French text for `"under subsection (N)"` /
+`"unless"` / `"ne peut ... que si"` restrictions on an encoded
+rule in the same section and verify the matching `exception` edge
+is present with `targetEncoded := true`.
