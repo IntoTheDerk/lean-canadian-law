@@ -2407,3 +2407,23 @@ paragraph letters, resolve rule-prefixed labels, drop relative
 references, and suppress unresolved non-host citations only after the
 existing cross-instrument resolver runs so `results/cross-refs.csv`
 is preserved.
+
+### 124. Statutory monetary fines and percentage fine rates omitted from `amounts` due to narrow unit validation
+
+A generator's local amount-in-quote validator only accepts
+`"{value:,} {unit}"` with denominator `1`, so dollar fines (`$N`)
+and percentage-of-tax fine rates (`N%`, denominator `100`) are
+rejected and omitted from `amounts` while imprisonment terms in the
+same offence and penalty rules are recorded. Instance: Excise Tax
+Act (`E-15`), Part IX, Subdivision F, `eta-admin-offences`
+(`ETA-326-1`, `ETA-327-1`, `ETA-327-2`, `ETA-327.1-2`, `ETA-327.1-3`,
+`ETA-328-1`, `ETA-328-2`, `ETA-329-1`, and `ETA-329-2`, Finding
+#1922, PR #1923), where all 19 statutory fine thresholds and
+percentage fine rates were missing from `amounts` (eight rules kept
+only their imprisonment term and `ETA-329-2` left `amounts` empty).
+Check: extend the block's amount-in-quote check to accept `$`
+amounts (`f"${value:,}"`, denominator `1`) and `%` rates
+(`f"{value}%"` / `f"{value:,} per cent"`, denominator `100`), and
+verify during review that every fine-bearing offence rule records
+every dollar threshold and percentage rate stated in the official
+English and French provisions.
