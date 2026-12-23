@@ -2213,7 +2213,9 @@ def rule_BIA_65_11_2 : Rule :=
     actor := "an individual debtor",
     statement := "An individual may disclaim or resiliate under 65.11(1) only if carrying on a business, and only an agreement relating to the business.",
     conditions := ["The debtor is an individual"],
-    overrides := [],
+    overrides := [
+      { kind := .exception, target := "65.11(1)", targetEncoded := true, words := "they may not disclaim or resiliate an agreement under subsection (1) unless they are carrying on a business", note := "Individual-debtor restriction on the disclaimer or resiliation power in subsection 65.11(1)." },
+    ],
     quote := "they may not disclaim or resiliate an agreement under subsection (1) unless they are carrying on a business",
     formula := none,
     amounts := [],
