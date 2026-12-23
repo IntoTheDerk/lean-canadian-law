@@ -214,7 +214,7 @@ def reference (x : CaseFacts) : Prop :=
     x.premise "the defence relied on is that the person exercised due diligence to prevent the action from occurring" = true ∧
     x.premise "s. 285.01(7) does not provide otherwise" = true ∧
     x.defeats "285.01(7)" = false ∧
-    x.candidate "Except as s. 285.01(7) provides, a person has no defence to a penalty assessed under s. 285.01 by reason of having exercised due diligence to prevent the action from occurring." = true
+    x.performed "Except as s. 285.01(7) provides, a person has no defence to a penalty assessed under s. 285.01 by reason of having exercised due diligence to prevent the action from occurring." = true
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
