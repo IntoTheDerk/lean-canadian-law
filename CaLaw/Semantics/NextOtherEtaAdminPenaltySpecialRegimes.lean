@@ -209,7 +209,7 @@ def evaluate (x : CaseFacts) : Bool :=
   disposition CaLaw.Rules.EtaAdminPenaltySpecialRegimes.rule_ETA_285_01_6 x
 
 def reference (x : CaseFacts) : Prop :=
-  x.actorInScope "the Act" = true ∧
+  x.actorInScope "a person assessed a penalty under s. 285.01" = true ∧
     x.premise "the penalty is assessed under s. 285.01" = true ∧
     x.premise "the defence relied on is that the person exercised due diligence to prevent the action from occurring" = true ∧
     x.premise "s. 285.01(7) does not provide otherwise" = true ∧
