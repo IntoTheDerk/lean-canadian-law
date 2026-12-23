@@ -199,7 +199,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, {rule}, and_assoc]
+  simp [reference, evaluate, disposition, {rule}]
 
 end {n}
 """

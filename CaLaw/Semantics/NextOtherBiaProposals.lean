@@ -22,7 +22,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_50_1, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_50_1]
 
 end rule_BIA_50_1
 
@@ -41,7 +41,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_50_1_1_bar, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_50_1_1_bar]
 
 end rule_BIA_50_1_1_bar
 
@@ -59,7 +59,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_50_1_2_to_whom, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_50_1_2_to_whom]
 
 end rule_BIA_50_1_2_to_whom
 
@@ -77,7 +77,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_50_1_3_class, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_50_1_3_class]
 
 end rule_BIA_50_1_3_class
 
@@ -95,7 +95,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_50_1_4_classes, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_50_1_4_classes]
 
 end rule_BIA_50_1_4_classes
 
@@ -113,7 +113,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_50_1_5_court, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_50_1_5_court]
 
 end rule_BIA_50_1_5_court
 
@@ -133,7 +133,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_50_1_6, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_50_1_6]
 
 end rule_BIA_50_1_6
 
@@ -151,7 +151,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_50_1_7, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_50_1_7]
 
 end rule_BIA_50_1_7
 
@@ -169,7 +169,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_50_1_8, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_50_1_8]
 
 end rule_BIA_50_1_8
 
@@ -187,7 +187,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_50_2, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_50_2]
 
 end rule_BIA_50_2
 
@@ -205,7 +205,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_50_2_1, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_50_2_1]
 
 end rule_BIA_50_2_1
 
@@ -223,7 +223,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_50_3, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_50_3]
 
 end rule_BIA_50_3
 
@@ -241,7 +241,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_50_4, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_50_4]
 
 end rule_BIA_50_4
 
@@ -258,7 +258,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_50_4_1_assign, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_50_4_1_assign]
 
 end rule_BIA_50_4_1_assign
 
@@ -275,7 +275,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_50_5, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_50_5]
 
 end rule_BIA_50_5
 
@@ -293,7 +293,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_50_6, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_50_6]
 
 end rule_BIA_50_6
 
@@ -311,7 +311,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_50_7, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_50_7]
 
 end rule_BIA_50_7
 
@@ -330,7 +330,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_50_8, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_50_8]
 
 end rule_BIA_50_8
 
@@ -349,7 +349,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_50_9, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_50_9]
 
 end rule_BIA_50_9
 
@@ -369,7 +369,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_50_10, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_50_10]
 
 end rule_BIA_50_10
 
@@ -387,7 +387,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_50_11, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_50_11]
 
 end rule_BIA_50_11
 
@@ -406,7 +406,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_50_12, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_50_12]
 
 end rule_BIA_50_12
 
@@ -428,7 +428,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_50_12_1, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_50_12_1]
 
 end rule_BIA_50_12_1
 
@@ -448,7 +448,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_50_13, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_50_13]
 
 end rule_BIA_50_13
 
@@ -466,7 +466,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_50_14, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_50_14]
 
 end rule_BIA_50_14
 
@@ -484,7 +484,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_50_15, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_50_15]
 
 end rule_BIA_50_15
 
@@ -504,7 +504,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_50_16, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_50_16]
 
 end rule_BIA_50_16
 
@@ -522,7 +522,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_50_17, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_50_17]
 
 end rule_BIA_50_17
 
@@ -540,7 +540,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_50_18, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_50_18]
 
 end rule_BIA_50_18
 
@@ -562,7 +562,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_50_1_1, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_50_1_1]
 
 end rule_BIA_50_1_1
 
@@ -580,7 +580,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_50_1_2, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_50_1_2]
 
 end rule_BIA_50_1_2
 
@@ -598,7 +598,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_50_1_3, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_50_1_3]
 
 end rule_BIA_50_1_3
 
@@ -616,7 +616,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_50_1_4, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_50_1_4]
 
 end rule_BIA_50_1_4
 
@@ -634,7 +634,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_50_1_5, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_50_1_5]
 
 end rule_BIA_50_1_5
 
@@ -652,7 +652,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_50_2_excluded, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_50_2_excluded]
 
 end rule_BIA_50_2_excluded
 
@@ -672,7 +672,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_50_3_bankruptcy, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_50_3_bankruptcy]
 
 end rule_BIA_50_3_bankruptcy
 
@@ -691,7 +691,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_50_4_1, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_50_4_1]
 
 end rule_BIA_50_4_1
 
@@ -709,7 +709,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_50_4_2, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_50_4_2]
 
 end rule_BIA_50_4_2
 
@@ -727,7 +727,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_50_4_3, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_50_4_3]
 
 end rule_BIA_50_4_3
 
@@ -746,7 +746,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_50_4_4, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_50_4_4]
 
 end rule_BIA_50_4_4
 
@@ -765,7 +765,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_50_4_5, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_50_4_5]
 
 end rule_BIA_50_4_5
 
@@ -783,7 +783,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_50_4_6, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_50_4_6]
 
 end rule_BIA_50_4_6
 
@@ -802,7 +802,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_50_4_7, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_50_4_7]
 
 end rule_BIA_50_4_7
 
@@ -820,7 +820,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_50_4_8, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_50_4_8]
 
 end rule_BIA_50_4_8
 
@@ -838,7 +838,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_50_4_8_b, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_50_4_8_b]
 
 end rule_BIA_50_4_8_b
 
@@ -856,7 +856,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_50_4_8_b_1, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_50_4_8_b_1]
 
 end rule_BIA_50_4_8_b_1
 
@@ -874,7 +874,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_50_4_8_c, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_50_4_8_c]
 
 end rule_BIA_50_4_8_c
 
@@ -895,7 +895,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_50_4_9, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_50_4_9]
 
 end rule_BIA_50_4_9
 
@@ -913,7 +913,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_50_4_10, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_50_4_10]
 
 end rule_BIA_50_4_10
 
@@ -935,7 +935,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_50_4_11, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_50_4_11]
 
 end rule_BIA_50_4_11
 
@@ -953,7 +953,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_50_5_trustee, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_50_5_trustee]
 
 end rule_BIA_50_5_trustee
 
@@ -973,7 +973,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_50_6_1, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_50_6_1]
 
 end rule_BIA_50_6_1
 
@@ -992,7 +992,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_50_6_2, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_50_6_2]
 
 end rule_BIA_50_6_2
 
@@ -1009,7 +1009,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_50_6_3, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_50_6_3]
 
 end rule_BIA_50_6_3
 
@@ -1027,7 +1027,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_50_6_4, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_50_6_4]
 
 end rule_BIA_50_6_4
 
@@ -1044,7 +1044,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_50_6_5, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_50_6_5]
 
 end rule_BIA_50_6_5
 
@@ -1064,7 +1064,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_51_1, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_51_1]
 
 end rule_BIA_51_1
 
@@ -1084,7 +1084,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_51_2, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_51_2]
 
 end rule_BIA_51_2
 
@@ -1101,7 +1101,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_51_3, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_51_3]
 
 end rule_BIA_51_3
 
@@ -1118,7 +1118,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_51_3_appeal, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_51_3_appeal]
 
 end rule_BIA_51_3_appeal
 
@@ -1136,7 +1136,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_52, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_52]
 
 end rule_BIA_52
 
@@ -1155,7 +1155,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_53, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_53]
 
 end rule_BIA_53
 
@@ -1172,7 +1172,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_54_1, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_54_1]
 
 end rule_BIA_54_1
 
@@ -1190,7 +1190,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_54_2_a, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_54_2_a]
 
 end rule_BIA_54_2_a
 
@@ -1208,7 +1208,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_54_2_b, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_54_2_b]
 
 end rule_BIA_54_2_b
 
@@ -1225,7 +1225,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_54_2_c, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_54_2_c]
 
 end rule_BIA_54_2_c
 
@@ -1245,7 +1245,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_54_2_d, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_54_2_d]
 
 end rule_BIA_54_2_d
 
@@ -1262,7 +1262,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_54_2_1, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_54_2_1]
 
 end rule_BIA_54_2_1
 
@@ -1280,7 +1280,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_54_2_2, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_54_2_2]
 
 end rule_BIA_54_2_2
 
@@ -1298,7 +1298,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_54_3, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_54_3]
 
 end rule_BIA_54_3
 
@@ -1316,7 +1316,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_54_4, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_54_4]
 
 end rule_BIA_54_4
 
@@ -1335,7 +1335,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_54_1_equity, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_54_1_equity]
 
 end rule_BIA_54_1_equity
 
@@ -1353,7 +1353,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_55, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_55]
 
 end rule_BIA_55
 
@@ -1371,7 +1371,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_56, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_56]
 
 end rule_BIA_56
 
@@ -1390,7 +1390,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_57, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_57]
 
 end rule_BIA_57
 
@@ -1408,7 +1408,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_57_b, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_57_b]
 
 end rule_BIA_57_b
 
@@ -1426,7 +1426,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_57_b_1, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_57_b_1]
 
 end rule_BIA_57_b_1
 
@@ -1445,7 +1445,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_57_c, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_57_c]
 
 end rule_BIA_57_c
 
@@ -1464,7 +1464,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_57_1, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_57_1]
 
 end rule_BIA_57_1
 
@@ -1482,7 +1482,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_58, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_58]
 
 end rule_BIA_58
 
@@ -1500,7 +1500,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_59_1, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_59_1]
 
 end rule_BIA_59_1
 
@@ -1518,7 +1518,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_59_2, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_59_2]
 
 end rule_BIA_59_2
 
@@ -1536,7 +1536,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_59_2_offence, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_59_2_offence]
 
 end rule_BIA_59_2_offence
 
@@ -1555,7 +1555,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_59_3, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_59_3]
 
 end rule_BIA_59_3
 
@@ -1573,7 +1573,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_59_4, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_59_4]
 
 end rule_BIA_59_4
 
@@ -1591,7 +1591,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_60_1, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_60_1]
 
 end rule_BIA_60_1
 
@@ -1610,7 +1610,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_60_1_1, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_60_1_1]
 
 end rule_BIA_60_1_1
 
@@ -1628,7 +1628,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_60_1_2, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_60_1_2]
 
 end rule_BIA_60_1_2
 
@@ -1647,7 +1647,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_60_1_3, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_60_1_3]
 
 end rule_BIA_60_1_3
 
@@ -1665,7 +1665,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_60_1_4, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_60_1_4]
 
 end rule_BIA_60_1_4
 
@@ -1684,7 +1684,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_60_1_5, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_60_1_5]
 
 end rule_BIA_60_1_5
 
@@ -1703,7 +1703,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_60_1_6, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_60_1_6]
 
 end rule_BIA_60_1_6
 
@@ -1722,7 +1722,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_60_1_7, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_60_1_7]
 
 end rule_BIA_60_1_7
 
@@ -1739,7 +1739,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_60_2, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_60_2]
 
 end rule_BIA_60_2
 
@@ -1757,7 +1757,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_60_3, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_60_3]
 
 end rule_BIA_60_3
 
@@ -1775,7 +1775,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_60_4, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_60_4]
 
 end rule_BIA_60_4
 
@@ -1800,7 +1800,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_60_5, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_60_5]
 
 end rule_BIA_60_5
 
@@ -1820,7 +1820,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_61_1, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_61_1]
 
 end rule_BIA_61_1
 
@@ -1839,7 +1839,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_61_2, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_61_2]
 
 end rule_BIA_61_2
 
@@ -1857,7 +1857,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_61_2_b, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_61_2_b]
 
 end rule_BIA_61_2_b
 
@@ -1875,7 +1875,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_61_2_b_1, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_61_2_b_1]
 
 end rule_BIA_61_2_b_1
 
@@ -1893,7 +1893,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_61_2_c, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_61_2_c]
 
 end rule_BIA_61_2_c
 
@@ -1912,7 +1912,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_61_4, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_61_4]
 
 end rule_BIA_61_4
 
@@ -1930,7 +1930,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_62_1, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_62_1]
 
 end rule_BIA_62_1
 
@@ -1949,7 +1949,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_62_1_1, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_62_1_1]
 
 end rule_BIA_62_1_1
 
@@ -1968,7 +1968,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_62_1_2, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_62_1_2]
 
 end rule_BIA_62_1_2
 
@@ -1988,7 +1988,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_62_2, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_62_2]
 
 end rule_BIA_62_2
 
@@ -2008,7 +2008,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_62_2_1, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_62_2_1]
 
 end rule_BIA_62_2_1
 
@@ -2026,7 +2026,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_62_3, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_62_3]
 
 end rule_BIA_62_3
 
@@ -2046,7 +2046,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_62_1_default, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_62_1_default]
 
 end rule_BIA_62_1_default
 
@@ -2065,7 +2065,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_63_1, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_63_1]
 
 end rule_BIA_63_1
 
@@ -2084,7 +2084,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_63_2, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_63_2]
 
 end rule_BIA_63_2
 
@@ -2103,7 +2103,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_63_3, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_63_3]
 
 end rule_BIA_63_3
 
@@ -2121,7 +2121,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_63_4, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_63_4]
 
 end rule_BIA_63_4
 
@@ -2139,7 +2139,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_63_5, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_63_5]
 
 end rule_BIA_63_5
 
@@ -2157,7 +2157,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_63_6, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_63_6]
 
 end rule_BIA_63_6
 
@@ -2176,7 +2176,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_64_1, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_64_1]
 
 end rule_BIA_64_1
 
@@ -2194,7 +2194,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_64_2, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_64_2]
 
 end rule_BIA_64_2
 
@@ -2214,7 +2214,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_64_1_1, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_64_1_1]
 
 end rule_BIA_64_1_1
 
@@ -2231,7 +2231,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_64_1_2, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_64_1_2]
 
 end rule_BIA_64_1_2
 
@@ -2250,7 +2250,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_64_1_3, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_64_1_3]
 
 end rule_BIA_64_1_3
 
@@ -2269,7 +2269,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_64_1_4, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_64_1_4]
 
 end rule_BIA_64_1_4
 
@@ -2289,7 +2289,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_64_2_1, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_64_2_1]
 
 end rule_BIA_64_2_1
 
@@ -2306,7 +2306,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_64_2_2, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_64_2_2]
 
 end rule_BIA_64_2_2
 
@@ -2325,7 +2325,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_64_2_3, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_64_2_3]
 
 end rule_BIA_64_2_3
 
@@ -2343,7 +2343,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_65, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_65]
 
 end rule_BIA_65
 
@@ -2362,7 +2362,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_65_1_1, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_65_1_1]
 
 end rule_BIA_65_1_1
 
@@ -2380,7 +2380,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_65_1_2, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_65_1_2]
 
 end rule_BIA_65_1_2
 
@@ -2399,7 +2399,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_65_1_3, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_65_1_3]
 
 end rule_BIA_65_1_3
 
@@ -2419,7 +2419,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_65_1_4, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_65_1_4]
 
 end rule_BIA_65_1_4
 
@@ -2436,7 +2436,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_65_1_5, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_65_1_5]
 
 end rule_BIA_65_1_5
 
@@ -2457,7 +2457,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_65_1_6, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_65_1_6]
 
 end rule_BIA_65_1_6
 
@@ -2475,7 +2475,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_65_1_7, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_65_1_7]
 
 end rule_BIA_65_1_7
 
@@ -2495,7 +2495,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_65_1_9, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_65_1_9]
 
 end rule_BIA_65_1_9
 
@@ -2513,7 +2513,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_65_1_10, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_65_1_10]
 
 end rule_BIA_65_1_10
 
@@ -2535,7 +2535,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_65_11_1, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_65_11_1]
 
 end rule_BIA_65_11_1
 
@@ -2553,7 +2553,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_65_11_2, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_65_11_2]
 
 end rule_BIA_65_11_2
 
@@ -2571,7 +2571,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_65_11_3, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_65_11_3]
 
 end rule_BIA_65_11_3
 
@@ -2589,7 +2589,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_65_11_4, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_65_11_4]
 
 end rule_BIA_65_11_4
 
@@ -2606,7 +2606,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_65_11_5, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_65_11_5]
 
 end rule_BIA_65_11_5
 
@@ -2623,7 +2623,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_65_11_6, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_65_11_6]
 
 end rule_BIA_65_11_6
 
@@ -2643,7 +2643,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_65_11_7, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_65_11_7]
 
 end rule_BIA_65_11_7
 
@@ -2662,7 +2662,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_65_11_8, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_65_11_8]
 
 end rule_BIA_65_11_8
 
@@ -2680,7 +2680,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_65_11_9, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_65_11_9]
 
 end rule_BIA_65_11_9
 
@@ -2698,7 +2698,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_65_11_10, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_65_11_10]
 
 end rule_BIA_65_11_10
 
@@ -2719,7 +2719,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_65_12_1, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_65_12_1]
 
 end rule_BIA_65_12_1
 
@@ -2739,7 +2739,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_65_12_2, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_65_12_2]
 
 end rule_BIA_65_12_2
 
@@ -2756,7 +2756,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_65_12_3, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_65_12_3]
 
 end rule_BIA_65_12_3
 
@@ -2774,7 +2774,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_65_12_4, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_65_12_4]
 
 end rule_BIA_65_12_4
 
@@ -2793,7 +2793,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_65_12_5, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_65_12_5]
 
 end rule_BIA_65_12_5
 
@@ -2810,7 +2810,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_65_12_6, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_65_12_6]
 
 end rule_BIA_65_12_6
 
@@ -2827,7 +2827,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_65_12_7, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_65_12_7]
 
 end rule_BIA_65_12_7
 
@@ -2847,7 +2847,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_65_13_1, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_65_13_1]
 
 end rule_BIA_65_13_1
 
@@ -2865,7 +2865,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_65_13_2, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_65_13_2]
 
 end rule_BIA_65_13_2
 
@@ -2883,7 +2883,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_65_13_3, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_65_13_3]
 
 end rule_BIA_65_13_3
 
@@ -2900,7 +2900,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_65_13_4, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_65_13_4]
 
 end rule_BIA_65_13_4
 
@@ -2919,7 +2919,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_65_13_5, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_65_13_5]
 
 end rule_BIA_65_13_5
 
@@ -2936,7 +2936,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_65_13_6, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_65_13_6]
 
 end rule_BIA_65_13_6
 
@@ -2954,7 +2954,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_65_13_7, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_65_13_7]
 
 end rule_BIA_65_13_7
 
@@ -2972,7 +2972,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_65_13_8, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_65_13_8]
 
 end rule_BIA_65_13_8
 
@@ -2993,7 +2993,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_65_13_9, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_65_13_9]
 
 end rule_BIA_65_13_9
 
@@ -3014,7 +3014,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_65_2_1, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_65_2_1]
 
 end rule_BIA_65_2_1
 
@@ -3034,7 +3034,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_65_2_2, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_65_2_2]
 
 end rule_BIA_65_2_2
 
@@ -3052,7 +3052,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_65_2_3, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_65_2_3]
 
 end rule_BIA_65_2_3
 
@@ -3070,7 +3070,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_65_2_4_a, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_65_2_4_a]
 
 end rule_BIA_65_2_4_a
 
@@ -3088,7 +3088,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_65_2_4_b, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_65_2_4_b]
 
 end rule_BIA_65_2_4_b
 
@@ -3106,7 +3106,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_65_2_4_c, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_65_2_4_c]
 
 end rule_BIA_65_2_4_c
 
@@ -3123,7 +3123,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_65_2_5, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_65_2_5]
 
 end rule_BIA_65_2_5
 
@@ -3140,7 +3140,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_65_2_6, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_65_2_6]
 
 end rule_BIA_65_2_6
 
@@ -3158,7 +3158,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_65_2_7, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_65_2_7]
 
 end rule_BIA_65_2_7
 
@@ -3176,7 +3176,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_65_2_8, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_65_2_8]
 
 end rule_BIA_65_2_8
 
@@ -3202,7 +3202,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_65_21, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_65_21]
 
 end rule_BIA_65_21
 
@@ -3221,7 +3221,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_65_22, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_65_22]
 
 end rule_BIA_65_22
 
@@ -3239,7 +3239,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_65_3, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_65_3]
 
 end rule_BIA_65_3
 
@@ -3258,7 +3258,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_1, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_1]
 
 end rule_BIA_66_1
 
@@ -3276,7 +3276,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_1_1, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_1_1]
 
 end rule_BIA_66_1_1
 
@@ -3294,7 +3294,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_1_2, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_1_2]
 
 end rule_BIA_66_1_2
 
@@ -3312,7 +3312,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_1_3, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_1_3]
 
 end rule_BIA_66_1_3
 
@@ -3329,7 +3329,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_1_4, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_1_4]
 
 end rule_BIA_66_1_4
 
@@ -3347,7 +3347,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_2, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_2]
 
 end rule_BIA_66_2
 
@@ -3364,7 +3364,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_11_a, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_11_a]
 
 end rule_BIA_66_11_a
 
@@ -3384,7 +3384,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_11_cd, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_11_cd]
 
 end rule_BIA_66_11_cd
 
@@ -3401,7 +3401,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_11_cp, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_11_cp]
 
 end rule_BIA_66_11_cp
 
@@ -3420,7 +3420,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_12_1, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_12_1]
 
 end rule_BIA_66_12_1
 
@@ -3439,7 +3439,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_12_1_1, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_12_1_1]
 
 end rule_BIA_66_12_1_1
 
@@ -3458,7 +3458,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_12_2, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_12_2]
 
 end rule_BIA_66_12_2
 
@@ -3475,7 +3475,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_12_3, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_12_3]
 
 end rule_BIA_66_12_3
 
@@ -3493,7 +3493,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_12_4, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_12_4]
 
 end rule_BIA_66_12_4
 
@@ -3510,7 +3510,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_12_5, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_12_5]
 
 end rule_BIA_66_12_5
 
@@ -3527,7 +3527,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_12_6, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_12_6]
 
 end rule_BIA_66_12_6
 
@@ -3545,7 +3545,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_13_1, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_13_1]
 
 end rule_BIA_66_13_1
 
@@ -3564,7 +3564,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_13_2, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_13_2]
 
 end rule_BIA_66_13_2
 
@@ -3582,7 +3582,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_13_3, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_13_3]
 
 end rule_BIA_66_13_3
 
@@ -3600,7 +3600,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_13_4, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_13_4]
 
 end rule_BIA_66_13_4
 
@@ -3619,7 +3619,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_14, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_14]
 
 end rule_BIA_66_14
 
@@ -3637,7 +3637,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_15_1, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_15_1]
 
 end rule_BIA_66_15_1
 
@@ -3655,7 +3655,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_15_2, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_15_2]
 
 end rule_BIA_66_15_2
 
@@ -3673,7 +3673,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_15_3, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_15_3]
 
 end rule_BIA_66_15_3
 
@@ -3690,7 +3690,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_16_1, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_16_1]
 
 end rule_BIA_66_16_1
 
@@ -3708,7 +3708,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_16_2, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_16_2]
 
 end rule_BIA_66_16_2
 
@@ -3726,7 +3726,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_17_1, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_17_1]
 
 end rule_BIA_66_17_1
 
@@ -3745,7 +3745,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_17_2, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_17_2]
 
 end rule_BIA_66_17_2
 
@@ -3764,7 +3764,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_18_1, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_18_1]
 
 end rule_BIA_66_18_1
 
@@ -3782,7 +3782,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_18_2, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_18_2]
 
 end rule_BIA_66_18_2
 
@@ -3800,7 +3800,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_19_1, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_19_1]
 
 end rule_BIA_66_19_1
 
@@ -3818,7 +3818,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_19_2, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_19_2]
 
 end rule_BIA_66_19_2
 
@@ -3836,7 +3836,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_19_3, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_19_3]
 
 end rule_BIA_66_19_3
 
@@ -3854,7 +3854,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_2_supervision, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_2_supervision]
 
 end rule_BIA_66_2_supervision
 
@@ -3872,7 +3872,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_21, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_21]
 
 end rule_BIA_66_21
 
@@ -3891,7 +3891,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_22_1, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_22_1]
 
 end rule_BIA_66_22_1
 
@@ -3910,7 +3910,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_22_2, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_22_2]
 
 end rule_BIA_66_22_2
 
@@ -3928,7 +3928,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_23, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_23]
 
 end rule_BIA_66_23
 
@@ -3946,7 +3946,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_24_1, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_24_1]
 
 end rule_BIA_66_24_1
 
@@ -3964,7 +3964,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_24_2, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_24_2]
 
 end rule_BIA_66_24_2
 
@@ -3982,7 +3982,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_24_2_may, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_24_2_may]
 
 end rule_BIA_66_24_2_may
 
@@ -4000,7 +4000,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_24_3, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_24_3]
 
 end rule_BIA_66_24_3
 
@@ -4020,7 +4020,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_24_4, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_24_4]
 
 end rule_BIA_66_24_4
 
@@ -4038,7 +4038,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_25, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_25]
 
 end rule_BIA_66_25
 
@@ -4058,7 +4058,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_251, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_251]
 
 end rule_BIA_66_251
 
@@ -4075,7 +4075,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_26_1, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_26_1]
 
 end rule_BIA_66_26_1
 
@@ -4094,7 +4094,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_26_2, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_26_2]
 
 end rule_BIA_66_26_2
 
@@ -4112,7 +4112,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_26_3, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_26_3]
 
 end rule_BIA_66_26_3
 
@@ -4130,7 +4130,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_27, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_27]
 
 end rule_BIA_66_27
 
@@ -4147,7 +4147,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_28_1, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_28_1]
 
 end rule_BIA_66_28_1
 
@@ -4166,7 +4166,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_28_2, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_28_2]
 
 end rule_BIA_66_28_2
 
@@ -4186,7 +4186,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_28_2_1, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_28_2_1]
 
 end rule_BIA_66_28_2_1
 
@@ -4204,7 +4204,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_28_3, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_28_3]
 
 end rule_BIA_66_28_3
 
@@ -4223,7 +4223,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_29_1, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_29_1]
 
 end rule_BIA_66_29_1
 
@@ -4242,7 +4242,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_29_2, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_29_2]
 
 end rule_BIA_66_29_2
 
@@ -4261,7 +4261,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_3_1, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_3_1]
 
 end rule_BIA_66_3_1
 
@@ -4280,7 +4280,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_3_2, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_3_2]
 
 end rule_BIA_66_3_2
 
@@ -4299,7 +4299,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_3_3, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_3_3]
 
 end rule_BIA_66_3_3
 
@@ -4318,7 +4318,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_3_4, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_3_4]
 
 end rule_BIA_66_3_4
 
@@ -4337,7 +4337,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_3_5, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_3_5]
 
 end rule_BIA_66_3_5
 
@@ -4361,7 +4361,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_31_1_a, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_31_1_a]
 
 end rule_BIA_66_31_1_a
 
@@ -4385,7 +4385,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_31_1_b, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_31_1_b]
 
 end rule_BIA_66_31_1_b
 
@@ -4407,7 +4407,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_31_2, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_31_2]
 
 end rule_BIA_66_31_2
 
@@ -4428,7 +4428,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_31_3, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_31_3]
 
 end rule_BIA_66_31_3
 
@@ -4450,7 +4450,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_31_4, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_31_4]
 
 end rule_BIA_66_31_4
 
@@ -4472,7 +4472,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_31_5, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_31_5]
 
 end rule_BIA_66_31_5
 
@@ -4494,7 +4494,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_31_6, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_31_6]
 
 end rule_BIA_66_31_6
 
@@ -4516,7 +4516,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_31_7, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_31_7]
 
 end rule_BIA_66_31_7
 
@@ -4537,7 +4537,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_31_8, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_31_8]
 
 end rule_BIA_66_31_8
 
@@ -4559,7 +4559,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_31_9, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_31_9]
 
 end rule_BIA_66_31_9
 
@@ -4580,7 +4580,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_31_10, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_31_10]
 
 end rule_BIA_66_31_10
 
@@ -4602,7 +4602,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_31_11, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_31_11]
 
 end rule_BIA_66_31_11
 
@@ -4628,7 +4628,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_32_1, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_32_1]
 
 end rule_BIA_66_32_1
 
@@ -4649,7 +4649,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_32_2, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_32_2]
 
 end rule_BIA_66_32_2
 
@@ -4672,7 +4672,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_34_1, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_34_1]
 
 end rule_BIA_66_34_1
 
@@ -4693,7 +4693,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_34_2, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_34_2]
 
 end rule_BIA_66_34_2
 
@@ -4716,7 +4716,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_34_3, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_34_3]
 
 end rule_BIA_66_34_3
 
@@ -4736,7 +4736,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_34_4, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_34_4]
 
 end rule_BIA_66_34_4
 
@@ -4753,7 +4753,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_34_5, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_34_5]
 
 end rule_BIA_66_34_5
 
@@ -4777,7 +4777,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_34_6, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_34_6]
 
 end rule_BIA_66_34_6
 
@@ -4795,7 +4795,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_34_7, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_34_7]
 
 end rule_BIA_66_34_7
 
@@ -4818,7 +4818,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_34_8, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_34_8]
 
 end rule_BIA_66_34_8
 
@@ -4839,7 +4839,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_34_9, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_34_9]
 
 end rule_BIA_66_34_9
 
@@ -4861,7 +4861,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_35_1, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_35_1]
 
 end rule_BIA_66_35_1
 
@@ -4883,7 +4883,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_35_2, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_35_2]
 
 end rule_BIA_66_35_2
 
@@ -4904,7 +4904,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_35_3, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_35_3]
 
 end rule_BIA_66_35_3
 
@@ -4928,7 +4928,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_35_4, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_35_4]
 
 end rule_BIA_66_35_4
 
@@ -4949,7 +4949,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_36, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_36]
 
 end rule_BIA_66_36
 
@@ -4970,7 +4970,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_37, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_37]
 
 end rule_BIA_66_37
 
@@ -4991,7 +4991,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_38_1, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_38_1]
 
 end rule_BIA_66_38_1
 
@@ -5013,7 +5013,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_38_2, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_38_2]
 
 end rule_BIA_66_38_2
 
@@ -5030,7 +5030,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_39, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_39]
 
 end rule_BIA_66_39
 
@@ -5049,7 +5049,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_4_1, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_4_1]
 
 end rule_BIA_66_4_1
 
@@ -5071,7 +5071,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_4_2_a, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_4_2_a]
 
 end rule_BIA_66_4_2_a
 
@@ -5092,7 +5092,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_4_2_b, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_4_2_b]
 
 end rule_BIA_66_4_2_b
 
@@ -5114,7 +5114,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_4_2_c, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_4_2_c]
 
 end rule_BIA_66_4_2_c
 
@@ -5137,7 +5137,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_4_2_d, and_assoc]
+  simp [reference, evaluate, disposition, CaLaw.Rules.BiaProposals.rule_BIA_66_4_2_d]
 
 end rule_BIA_66_4_2_d
 
