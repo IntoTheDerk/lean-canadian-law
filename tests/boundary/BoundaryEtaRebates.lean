@@ -2,7 +2,7 @@
 -- in the run record. Do not edit by hand; regenerate.
 -- Test artifact only: not imported by CaLaw.lean, not law.
 import CaLaw.Rules.EtaRebates
-open CaLaw.Rules CaLaw.Rules.EtaRebates
+open CaLaw.Rules
 set_option maxRecDepth 8192
 set_option maxHeartbeats 0
 
