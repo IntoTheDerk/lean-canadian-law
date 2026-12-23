@@ -10579,6 +10579,21 @@ REQUIRED = {
     "calaw-gst-122.5-4.1",
     "calaw-gst-122.5-6.2",
     "calaw-gst-122.5-7",
+    "calaw-cc-345",
+    "calaw-cc-356-1-a-i",
+    "calaw-cc-356-1-a-ii",
+    "calaw-cc-356-1-a-iii",
+    "calaw-cc-356-1-a1-en",
+    "calaw-cc-356-1-a1-fr",
+    "calaw-cc-356-1-b",
+    "calaw-cc-356-1-c",
+    "calaw-cc-356-1-en",
+    "calaw-cc-356-1-fr",
+    "calaw-cc-356-3-a-en",
+    "calaw-cc-356-3-a-fr",
+    "calaw-cc-356-3-b-en",
+    "calaw-cc-356-3-b-fr",
+    "calaw-cc-356-2",
 }
 
 

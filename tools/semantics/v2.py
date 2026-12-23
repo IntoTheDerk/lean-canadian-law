@@ -227,6 +227,7 @@ RULES = ("CanadaWorkersBenefit", "CanadaWorkersBenefitAdvances",
          "RegisteredPlans",
          "SeniorsFamilies",
          "SredCredits",
+         "CcMailProperty",
          )
 
 
