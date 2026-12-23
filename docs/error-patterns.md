@@ -2396,3 +2396,28 @@ amounts (`f"${value:,}"`, denominator `1`) and `%` rates
 verify during review that every fine-bearing offence rule records
 every dollar threshold and percentage rate stated in the official
 English and French provisions.
+
+### 124. A prohibition restricting an encoded subsection's power or permission omits the `exception` edge
+
+A `prohibition` rule that limits an earlier encoded subsection's
+`power` or `permission` (for example, `"may not ... under subsection
+(1) unless ..."` / `"ne peut ... que s’il ..."`) carries `overrides := []`
+even though the target subsection is encoded in the same slice and
+sibling restriction rules record an `exception` edge back to it.
+Because the prohibition's `quote` and `statement` match the limiting
+words verbatim, Layer 0 quote checks and Layer 1 accounting pass
+without flagging the missing edge. Instance: Bankruptcy and Insolvency
+Act s. 65.11(2) (`BIA-65.11-2` in `bia-proposals`, Finding #1941, Fix
+`fix-bia-65.11-2-exception-edge`), where `BIA-65.11-2` had
+`overrides := []` despite EN `"they may not disclaim or resiliate an
+agreement under subsection (1) unless they are carrying on a business"`
+and FR `"Toutefois, lorsque le débiteur est une personne physique, il
+ne peut effectuer la résiliation que s’il exploite une entreprise"`,
+while encoded `BIA-65.11-1` (`65.11(1)`, `kind := .power`) sits in the
+same slice and siblings `BIA-50.6-2` and `BIA-64.2-3` record
+`exception` edges to `50.6(1)` and `64.2(1)`. Check: no complete
+mechanical form; scan `prohibition` rules whose `quote` or `statement`
+cross-references another encoded subsection (`under subsection (N)`,
+`may not ... unless`, or FR `ne peut ... que si`) and verify during
+second reading against both official texts that an `exception` edge
+targets the restricted provision (`docs/rule-shape.md`).
