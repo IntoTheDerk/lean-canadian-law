@@ -242,3 +242,32 @@ class CollectionOrder(unittest.TestCase):
         with patch.object(m, "reconcile", side_effect=reconcile):
             m.collect(None, ["lean-ontario-law"], lambda *_: rows)
         self.assertEqual(accepted, [2, 1])
+
+class SaskatchewanOwnerRound(unittest.TestCase):
+    def test_owner_attestation(self):
+        owner = dict(id=812376)
+        head = "a" * 40
+        pr = dict(user=owner, merged_by=owner, head=dict(sha=head),
+                  merge_commit_sha="b" * 40, number=1, merged_at="2026-12-23T12:00:00Z")
+        key, layer = "sk-s-10-2", "rules"
+        files = [dict(filename=f"contributions/{key}/{layer}.lean", status="added")]
+        comment = dict(user=owner, body=f"Saskatchewan owner approval: {layer} {head}",
+                       created_at="2026-12-23T11:00:00Z", updated_at="2026-12-23T11:00:00Z")
+        def allowed(p=pr, rows=files, comments=None, repo="richardsondx/lean-saskatchewan-law",
+                    block=key, reviews=(), changed=False):
+            def get(path, many=False):
+                if many:
+                    return [comment] if comments is None else comments
+                return dict(sha="c" if changed and path.endswith(head) else "d")
+            return m.saskatchewan_owner_round(get, repo, p, block, layer, rows, reviews)
+        self.assertTrue(allowed())
+        self.assertFalse(allowed(p=dict(pr, user=dict(id=1))))
+        self.assertFalse(allowed(p=dict(pr, merged_by=None)))
+        self.assertFalse(allowed(rows=files * 2))
+        self.assertFalse(allowed(comments=[]))
+        self.assertFalse(allowed(comments=[dict(comment, user=dict(id=1))]))
+        self.assertFalse(allowed(comments=[dict(comment, updated_at="2026-12-24")]))
+        self.assertFalse(allowed(repo=m.CENTRAL))
+        self.assertFalse(allowed(block="sk-other"))
+        self.assertFalse(allowed(changed=True))
+        self.assertFalse(allowed(reviews=[dict(state="CHANGES_REQUESTED")]))
