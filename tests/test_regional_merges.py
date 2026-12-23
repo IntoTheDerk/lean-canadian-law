@@ -153,3 +153,121 @@ class OwnerRound(unittest.TestCase):
             self.assertFalse(allowed(changed=True))
             self.assertFalse(allowed(repo="another/repo"))
             self.assertFalse(allowed(reviews=[dict(state="CHANGES_REQUESTED")]))
+
+class MunicipalRound(unittest.TestCase):
+    def test_only_exact_owner_merges(self):
+        pins = json.loads((m.Path(m.__file__).resolve().parents[1] /
+                           "docs/municipal-owner-round.json").read_text())
+        self.assertEqual(len(pins), 24)
+        for name, head in pins.items():
+            key, layer = name.split("/")
+            full = m.CENTRAL if key.startswith("ott-") else "richardsondx/lean-toronto-law"
+            path = (m.PILOTS[key]+layer.title()+".lean" if key in m.PILOTS
+                    else f"contributions/{key}/{layer}.md")
+            pr = dict(head=dict(sha=head), user=dict(id=812376),
+                      merged_by=dict(id=812376), merge_commit_sha="b"*40)
+            files = [dict(filename=path, status="added")]
+            def check(reviews=(), get=lambda url: dict(sha="a"*40)):
+                return m.municipal_owner_round(get,full,pr,key,layer,files,reviews)
+            self.assertTrue(check())
+            self.assertFalse(check([dict(state="CHANGES_REQUESTED")]))
+            self.assertFalse(check(get=lambda url: dict(sha=url.split("=")[-1])))
+            files.append(files[0])
+            self.assertFalse(check())
+            files.pop()
+            pr["merged_by"]["id"] = 1
+            self.assertFalse(check())
+            pr["merged_by"]["id"] = 812376
+            pr["head"]["sha"] = "0"*40
+            self.assertFalse(check())
+class OntarioRound(unittest.TestCase):
+    def test_pins_are_unique_and_paths_resolve(self):
+        pins = m.ontario_pins()
+        self.assertEqual(len(pins), 31)
+        self.assertEqual(len({p["number"] for p in pins}), 31)
+        registry = m.Registry()
+        for p in pins:
+            files = [dict(filename=p["path"], status="added", additions=1)]
+            self.assertEqual(m.artifact(registry, "lean-ontario-law", files),
+                             (p["key"], p["layer"]))
+
+    def test_waiver_requires_exact_revision_and_unchanged_blob(self):
+        pin = m.ontario_pins()[0]
+        owner = dict(id=812376)
+        pr = dict(number=pin["number"], user=owner, merged_by=owner,
+                  head=dict(sha=pin["head"]), merge_commit_sha="a"*40,
+                  body=f"Regional claim: https://github.com/{m.CENTRAL}/issues/{pin['claim']}")
+        files = [dict(filename=pin["path"], status="added")]
+        def allowed(p=pr, f=files, reviews=(), repo="richardsondx/lean-ontario-law",
+                    changed=False):
+            def get(path):
+                return dict(sha="b"*40 if changed and path.endswith(pin["head"]) else "c"*40)
+            return m.ontario_round(get, repo, p, pin["key"], pin["layer"], f, reviews)
+        self.assertTrue(allowed())
+        self.assertFalse(allowed(dict(pr, head=dict(sha="d"*40))))
+        self.assertFalse(allowed(dict(pr, merged_by=None)))
+        self.assertFalse(allowed(f=files*2))
+        self.assertFalse(allowed(repo=m.CENTRAL))
+        self.assertFalse(allowed(changed=True))
+        self.assertFalse(allowed(reviews=[dict(state="CHANGES_REQUESTED")]))
+
+    def test_bot_rejection_recovery_is_pinned_and_layer_specific(self):
+        pin = next(p for p in m.ontario_pins() if p["number"] == 9)
+        pr = dict(number=pin["number"], head=dict(sha=pin["head"]))
+        claim = dict(number=pin["claim"], closed_by=dict(login="github-actions[bot]"),
+                     state_reason="not_planned")
+        comment = dict(user=dict(login="github-actions[bot]"),
+                       body=f"Claim unavailable. Prerequisite · Complete text for {pin['key']}.")
+        def allowed(c=claim, p=pr, comments=(comment,)):
+            return m.ontario_rejected_claim(lambda *_: comments, "richardsondx/lean-ontario-law",
+                                           p, pin["key"], pin["layer"], c)
+        self.assertTrue(allowed())
+        self.assertFalse(allowed(dict(claim, number=999)))
+        self.assertFalse(allowed(dict(claim, closed_by=dict(login="someone"))))
+        self.assertFalse(allowed(dict(claim, state_reason="completed")))
+        self.assertFalse(allowed(p=dict(pr, head=dict(sha="a"*40))))
+        self.assertFalse(allowed(comments=[dict(comment, body="Claim unavailable.")]))
+        self.assertFalse(allowed(comments=[dict(comment, user=dict(login="someone"))]))
+
+class CollectionOrder(unittest.TestCase):
+    def test_retries_prerequisites_after_progress(self):
+        rows = [dict(merged_at="1", number=1, body="Regional claim: https://github.com/richardsondx/lean-canadian-law/issues/1"),
+                dict(merged_at="2", number=2, body="Regional claim: https://github.com/richardsondx/lean-canadian-law/issues/2")]
+        accepted = []
+        def reconcile(registry, repo, number, get):
+            if number == 1 and 2 not in accepted:
+                return "Prerequisite · Complete text."
+            accepted.append(number)
+            return "accepted"
+        with patch.object(m, "reconcile", side_effect=reconcile):
+            m.collect(None, ["lean-ontario-law"], lambda *_: rows)
+        self.assertEqual(accepted, [2, 1])
+
+class SaskatchewanOwnerRound(unittest.TestCase):
+    def test_owner_attestation(self):
+        owner = dict(id=812376)
+        head = "a" * 40
+        pr = dict(user=owner, merged_by=owner, head=dict(sha=head),
+                  merge_commit_sha="b" * 40, number=1, merged_at="2026-12-23T12:00:00Z")
+        key, layer = "sk-s-10-2", "rules"
+        files = [dict(filename=f"contributions/{key}/{layer}.lean", status="added")]
+        comment = dict(user=owner, body=f"Saskatchewan owner approval: {layer} {head}",
+                       created_at="2026-12-23T11:00:00Z", updated_at="2026-12-23T11:00:00Z")
+        def allowed(p=pr, rows=files, comments=None, repo="richardsondx/lean-saskatchewan-law",
+                    block=key, reviews=(), changed=False):
+            def get(path, many=False):
+                if many:
+                    return [comment] if comments is None else comments
+                return dict(sha="c" if changed and path.endswith(head) else "d")
+            return m.saskatchewan_owner_round(get, repo, p, block, layer, rows, reviews)
+        self.assertTrue(allowed())
+        self.assertFalse(allowed(p=dict(pr, user=dict(id=1))))
+        self.assertFalse(allowed(p=dict(pr, merged_by=None)))
+        self.assertFalse(allowed(rows=files * 2))
+        self.assertFalse(allowed(comments=[]))
+        self.assertFalse(allowed(comments=[dict(comment, user=dict(id=1))]))
+        self.assertFalse(allowed(comments=[dict(comment, updated_at="2026-12-24")]))
+        self.assertFalse(allowed(repo=m.CENTRAL))
+        self.assertFalse(allowed(block="sk-other"))
+        self.assertFalse(allowed(changed=True))
+        self.assertFalse(allowed(reviews=[dict(state="CHANGES_REQUESTED")]))

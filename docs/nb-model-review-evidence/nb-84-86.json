@@ -1,0 +1,103 @@
+{
+  "block": "nb-84-86",
+  "requested_model": "google/gemini-3.1-flash-lite",
+  "returned_model": "google/gemini-3.1-flash-lite",
+  "source_sha256": {
+    "en": "7e288605c7e7778fbd28cc72eb22561bae0519eeb0428218f09ebc1d8cd29b7f",
+    "fr": "08057e73510643b117608512e98a3a1aa04bda7b0b3024a8301c421b9f30e715"
+  },
+  "draft_sha256": {
+    "text.md": "09d6cdc16c1f513e804a38fd9533dba3ae706b309c0d1cbacc973a1150387acc",
+    "rules.lean": "0ac038d9a4806ea34b998e57c1877bba943ad81f7ec66d166dd9206c1cca8a94",
+    "logic.lean": "1f31fec7b3660d42e0465100789f0df4b65b87df5345b30c2c049f3826d57dbd",
+    "meaning.lean": "5b787430bcb663ff603ab8ef6a2aef3876812a9659a251e0ad67fa29852d2bc3"
+  },
+  "usage": {
+    "prompt_tokens": 2577,
+    "completion_tokens": 848,
+    "total_tokens": 3425,
+    "cost": 0.00191625,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.00191625,
+      "upstream_inference_prompt_cost": 0.00064425,
+      "upstream_inference_completions_cost": 0.001272
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 120,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "review": {
+    "text": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "section": "1",
+          "issue": "Citation accuracy",
+          "evidence_en": "1 This Regulation may be cited as the Residential Properties Maintenance and Occupancy Code Approval Regulation - Municipalities Act .",
+          "evidence_fr": "1 Le présent règlement peut être cité sous le titre : Règlement portant approbation du code d’entretien et d’occupation des résidences - Loi sur les municipalités .",
+          "suggested_fix": "None required."
+        },
+        {
+          "section": "2",
+          "issue": "Scope of approval",
+          "evidence_en": "2 Pursuant to section 93 of the Municipalities Act , the Lieutenant-Governor in Council approves the code annexed to this Regulation as Schedule A for adoption by municipalities within New Brunswick.",
+          "evidence_fr": "2 Conformément à l’article 93 de la Loi sur les municipalités , le lieutenant-gouverneur en conseil approuve le code qui figure en annexe A en vue de son adoption par les municipalités du Nouveau-Brunswick.",
+          "suggested_fix": "None required."
+        },
+        {
+          "section": "3",
+          "issue": "Repeal clause",
+          "evidence_en": "3 Regulation 73-71 under the Municipalities Act is repealed.",
+          "evidence_fr": "3 Est abrogé le règlement 73-71 établi en vertu de la Loi sur les municipalités.",
+          "suggested_fix": "None required."
+        }
+      ]
+    },
+    "rules": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "section": "2",
+          "issue": "Modeling of Schedule A",
+          "evidence_en": "The draft defines 'annexedCode' as 'Schedule A'.",
+          "evidence_fr": "Le brouillon définit 'annexedCode' comme 'Schedule A'.",
+          "suggested_fix": "None required."
+        }
+      ]
+    },
+    "logic": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "section": "2",
+          "issue": "Distinction between approval and adoption",
+          "evidence_en": "The logic correctly distinguishes between the Lieutenant-Governor's approval and the subsequent municipal adoption.",
+          "evidence_fr": "La logique distingue correctement entre l'approbation du lieutenant-gouverneur et l'adoption municipale subséquente.",
+          "suggested_fix": "None required."
+        }
+      ]
+    },
+    "meaning": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "section": "2",
+          "issue": "Bilingual equivalence",
+          "evidence_en": "The theorem 'article2_bilingual' correctly asserts equivalence between the English and French interpretations.",
+          "evidence_fr": "Le théorème 'article2_bilingual' affirme correctement l'équivalence entre les interprétations anglaise et française.",
+          "suggested_fix": "None required."
+        }
+      ]
+    }
+  },
+  "status": "Model review only. Human approval and legal validation remain separate."
+}
