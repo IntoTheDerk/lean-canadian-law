@@ -35,3 +35,19 @@ Added Dec 23, 2026, same owner waiver, for the Logic layer of the Toronto zoning
 Added Dec 23, 2026, same owner waiver, for the Meaning layer of the Toronto zoning block. Steward, a separate model check, reviewed the pinned file (work/steward-review-tor-zoning-meaning.md). The entry pins one exact pull request head:
 
 - `tor-zoning-height-setbacks`, meaning, head `e03bfe12ed0bc8bb1be073ac9d1be1abe52a8dc7`, claim #2022.
+
+Added Dec 23, 2026, same owner waiver, for the Toronto trees block. Steward, a separate model check, reviewed the pinned file (work/steward-review-tor-trees-text.md). The entry pins one exact pull request head:
+
+- `tor-trees-ch813`, text, head `fa5f76ec94076e88e67e41afb101cefca822307b`, claim #2081.
+
+Added Dec 23, 2026, same owner waiver, for the Rules layer of the Toronto trees block. Steward, a separate model check, reviewed the pinned file (work/steward-review-tor-trees-rules.md). The entry pins one exact pull request head:
+
+- `tor-trees-ch813`, rules, head `b22785ace1bd412815a5b06e2b72554130e78183`, claim #2083.
+
+Added Dec 23, 2026, same owner waiver, for the Logic layer of the Toronto trees block. Steward, a separate model check, reviewed the pinned file (work/steward-review-tor-trees-logic.md). The entry pins one exact pull request head:
+
+- `tor-trees-ch813`, logic, head `6495acd9f9dbf1255ff85cec1e9200f723b92236`, claim #2085.
+
+Added Dec 23, 2026, same owner waiver, for the Meaning layer of the Toronto trees block. Steward, a separate model check, reviewed the pinned file (work/steward-review-tor-trees-meaning.md). The entry pins one exact pull request head:
+
+- `tor-trees-ch813`, meaning, head `e913877f254dba0d5a7620aeb7fcdd2ee6bd1aff`, claim #2124.
