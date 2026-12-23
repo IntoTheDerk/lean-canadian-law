@@ -2549,6 +2549,7 @@ def evaluate (x : CaseFacts) : Bool :=
 def reference (x : CaseFacts) : Prop :=
   x.actorInScope "an individual debtor" = true ∧
     x.premise "The debtor is an individual" = true ∧
+    x.defeats "65.11(1)" = false ∧
     x.performed "An individual may disclaim or resiliate under 65.11(1) only if carrying on a business, and only an agreement relating to the business." = true
 
 theorem correct (x : CaseFacts) :

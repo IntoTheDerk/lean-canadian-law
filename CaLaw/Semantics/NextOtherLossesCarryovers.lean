@@ -296,9 +296,10 @@ def reference (x : CaseFacts) : Prop :=
   x.actorInScope "a taxpayer subject to a loss restriction event with doubtful debts" = true ∧
     x.premise "Taxpayer is subject to a loss restriction event" = true ∧
     x.premise "Subject to subsection 111(5.5)" = true ∧
+    x.premise "Paragraph 20(1)(l) measure in subparagraph (b)(i) is determined but for subsection 111(5.3), subsection 26(2) of this Act, and subsection 33(1) of the Income Tax Act, chapter 148 of the Revised Statutes of Canada, 1952" = true ∧
     x.defeats "111(5.5)" = false ∧
     x.defeats "20(1)(l)" = false ∧
-    x.candidate "Subject to subsection 111(5.5), on a loss restriction event: (a) no doubtful-debt reserve may be deducted under paragraph 20(1)(l) for the pre-LRE year; and (b) for each debt owing immediately before the LRE, (i) the maximum amount that would have been deductible under paragraph 20(1)(l) is deemed a separate debt and, notwithstanding any other provision, must be deducted as a bad debt under paragraph 20(1)(p) in the pre-LRE year, and (ii) the balance of the debt is deemed a separate debt incurred at the same time and circumstances." = true ∧
+    x.candidate "Subject to subsection 111(5.5), on a loss restriction event: (a) no doubtful-debt reserve may be deducted under paragraph 20(1)(l) for the pre-LRE year; and (b) for each debt owing immediately before the LRE, (i) the greatest amount that would, but for subsection 111(5.3), subsection 26(2) of this Act, and subsection 33(1) of the Income Tax Act, chapter 148 of the Revised Statutes of Canada, 1952, have been deductible under paragraph 20(1)(l) is deemed a separate debt and, notwithstanding any other provision, must be deducted as a bad debt under paragraph 20(1)(p) in the pre-LRE year, and (ii) the balance of the debt is deemed a separate debt incurred at the same time and circumstances." = true ∧
     typedGate x = true
 
 theorem correct (x : CaseFacts) :
