@@ -101,6 +101,14 @@ def owner_round(get, full, pr, key, layer, files, reviews):
 TORONTO_ROUND = {
     ("tor-obc-part3-inherited", "text"): "5cf51a704ed0bd78ffd2e20244271a62ba20f88c",
     ("tor-obc-part9-spatial-separation", "text"): "2c763017a4771148b1a0be7b5a75e436a20b1008",
+    ("tor-obc-part3-inherited", "rules"): "1efe1ad45784cdb94735a8c2f6a382910e10ce34",
+    ("tor-obc-part9-spatial-separation", "rules"): "c460accdbfeba3e28a8e76c5a4323211d4fe6e59",
+    ("tor-obc-part3-inherited", "logic"): "7be28367f97b7c1d8449d23f21e10b4b7863235f",
+    ("tor-obc-part9-spatial-separation", "logic"): "0b6707a42e7fd0a90703624e4b635e7cd07661c7",
+    ("tor-obc-part3-inherited", "meaning"): "5e09b1b1c0d42dbc58b8b01f579c6c9e36356cc9",
+    ("tor-obc-part9-spatial-separation", "meaning"): "12d9ac6c3d69678711bf5f02cfb0b466218d76f3",
+    ("tor-zoning-height-setbacks", "text"): "5152264384d9c40c887e5648a84d97f380755b4b",
+    ("tor-zoning-height-setbacks", "rules"): "b325ae04c13963e88e6447efe6289d8ae21f18a2",
 }
 
 def toronto_round(get, full, pr, key, layer, files, reviews):
