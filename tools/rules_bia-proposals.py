@@ -1276,7 +1276,10 @@ DATA += [
       "agreement relating to the business.",
       ["The debtor is an individual"],
       "they may not disclaim or resiliate an agreement under subsection (1) unless they are carrying on a "
-      "business"),
+      "business",
+      [E("exception", "65.11(1)",
+         "they may not disclaim or resiliate an agreement under subsection (1) unless they are carrying on a business",
+         "Individual-debtor restriction on the disclaimer or resiliation power in subsection 65.11(1).")]),
     R("BIA-65.11-3", "65.11(3)", "65.11", "permission", "a party to the agreement",
       "Within 15 days after the debtor's notice, a party to the agreement may, on notice to the other parties and "
       "the trustee, apply to the court for an order that the agreement not be disclaimed or resiliated.",
