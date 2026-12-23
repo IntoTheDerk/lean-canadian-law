@@ -43,7 +43,7 @@
 
 ### Bilingual pass
 
-32 of 32 rules read in both languages: 19 rules agree, 9 differ in wording with a shared meaning, 4 are escalated (CC-746.1-2-c, CC-746.1-3-c, CC-750-2, CC-751.1-ENTRY).
+32 of 32 rules read in both languages: 20 rules agree, 8 differ in wording with a shared meaning, 4 are escalated (CC-746.1-2-c, CC-746.1-3-c, CC-750-2, CC-751.1-ENTRY).
 
 ### Gap calls
 

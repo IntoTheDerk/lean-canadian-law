@@ -93,6 +93,38 @@ def owner_round(get, full, pr, key, layer, files, reviews):
         return get(f"{CENTRAL}/contents/{path}?ref={ref}")["sha"]
     return blob(pinned) == blob(pr["merge_commit_sha"])
 
+
+# Owner-authorized exception for the Toronto municipal review round.
+# See docs/toronto-review-round.md. The project owner waived the separate
+# GitHub approver requirement for his own Toronto drafts on Dec 23, 2026.
+# Each entry pins one exact PR head. No future revision inherits a pin.
+TORONTO_ROUND = {
+    ("tor-obc-part3-inherited", "text"): "5cf51a704ed0bd78ffd2e20244271a62ba20f88c",
+    ("tor-obc-part9-spatial-separation", "text"): "2c763017a4771148b1a0be7b5a75e436a20b1008",
+    ("tor-obc-part3-inherited", "rules"): "1efe1ad45784cdb94735a8c2f6a382910e10ce34",
+    ("tor-obc-part9-spatial-separation", "rules"): "c460accdbfeba3e28a8e76c5a4323211d4fe6e59",
+    ("tor-obc-part3-inherited", "logic"): "7be28367f97b7c1d8449d23f21e10b4b7863235f",
+    ("tor-obc-part9-spatial-separation", "logic"): "0b6707a42e7fd0a90703624e4b635e7cd07661c7",
+    ("tor-obc-part3-inherited", "meaning"): "5e09b1b1c0d42dbc58b8b01f579c6c9e36356cc9",
+    ("tor-obc-part9-spatial-separation", "meaning"): "12d9ac6c3d69678711bf5f02cfb0b466218d76f3",
+}
+
+def toronto_round(get, full, pr, key, layer, files, reviews):
+    """Check the owner's exact-revision attestation for a Toronto receipt."""
+    pinned = TORONTO_ROUND.get((key, layer))
+    if (not pinned or full not in (CENTRAL, "richardsondx/lean-toronto-law")
+            or pr["head"]["sha"] != pinned
+            or pr["user"]["id"] != 812376 or (pr.get("merged_by") or {}).get("id") != 812376
+            or len(files) != 1 or files[0]["status"] != "added"
+            or any(r["state"] == "CHANGES_REQUESTED" for r in reviews)):
+        return False
+    path = f"contributions/{key}/{layer}.md"
+    if files[0]["filename"] != path:
+        return False
+    def blob(ref):
+        return get(f"{full}/contents/{path}?ref={ref}")["sha"]
+    return blob(pinned) == blob(pr["merge_commit_sha"])
+
 def chapter_363_owner_round(get, full, pr, key, layer, files, reviews):
     """Check the owner's exact-revision attestation for each Chapter 363 receipt."""
     if (full != "richardsondx/lean-toronto-law" or key != "tor-ch363-building-permits"
@@ -152,11 +184,20 @@ def reconcile(registry, repo, number, get=read):
     if review and not task["review"]:
         return "invalid review track"
     reason = registry.regional(key,layer,claim["user"]["login"].lower(),review)
-    if reason:
-        return reason
     reviews = get(path+"/reviews?per_page=100",True)
+    # The Toronto owner round relaxes only the separate-reviewer blockers:
+    # the holder check and the reserved-draft check. Prerequisite and
+    # sequence reasons from regional() still block acceptance.
+    toronto_pinned = (toronto_round(get, full, pr, key, layer, files, reviews)
+                      and reason in (None,
+                                     "The draft needs an independent reviewer.",
+                                     "This draft is already reserved, complete or inherited. Use the independent review track."))
+    if reason and not toronto_pinned:
+        return reason
     if independent(reviews,pr,task.get("holder")):
         pass
+    elif toronto_pinned:
+        print(f"Owner exception for agent-reviewed Toronto source artifact {key}/{layer} at {pr['head']['sha']}")
     elif owner_round(get, full, pr, key, layer, files, reviews):
         print(f"Owner exception for agent-reviewed NBC source artifact {key}/{layer} at {pr['head']['sha']}")
     elif chapter_363_owner_round(get, full, pr, key, layer, files, reviews):
