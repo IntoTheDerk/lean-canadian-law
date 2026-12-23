@@ -2421,3 +2421,16 @@ cross-references another encoded subsection (`under subsection (N)`,
 `may not ... unless`, or FR `ne peut ... que si`) and verify during
 second reading against both official texts that an `exception` edge
 targets the restricted provision (`docs/rule-shape.md`).
+
+### 125. A counterfactual exclusion omitted from both statement and conditions
+
+A rule summarizing a statutory counterfactual omits the provisions
+expressly excluded from the hypothetical calculation in both its
+`statement` and structured `conditions`, leaving the measurement
+baseline broader than the enacted text. Instance: Income Tax Act
+s. 111(5.3)(b)(i) (`ITA-111-5-3` in `ita-losses`, Finding #1944), where the maximum paragraph 20(1)(l) deduction is
+measured but for subsection 111(5.3), subsection 26(2), and 1952 ITA
+subsection 33(1), but neither field preserved those exclusions. Check:
+no complete mechanical form; for every counterfactual calculation,
+compare its full baseline and every named statutory exclusion in both
+official language texts with the rule's `statement` and `conditions`.
