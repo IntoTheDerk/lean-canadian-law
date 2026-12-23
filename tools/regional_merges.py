@@ -1,6 +1,7 @@
 """Reconcile regional PRs using trusted GitHub reads. Dry run unless --apply."""
 import argparse
 import base64
+import hashlib
 import json
 import os
 import re
@@ -49,9 +50,73 @@ def artifact(registry, repo, files):
                 ext = "md" if layer=="text" or task["review"] else "lean"
                 path = f"contributions/{key}/{layer}.{ext}"
             expected[path] = (key,layer)
+    # Ontario uses OnLaw Rules modules and Markdown for Logic and Meaning.
+    if repo == "lean-ontario-law":
+        for pin in ontario_pins():
+            expected[pin["path"]] = (pin["key"], pin["layer"])
     rows = [f for f in files if f["filename"] in expected]
     if len(rows)==1 and rows[0]["status"] in ("added","modified") and rows[0]["additions"]>0:
         return expected[rows[0]["filename"]]
+
+def ontario_pins():
+    path = Path(__file__).resolve().parents[1] / "docs/ontario-review-round.json"
+    return json.loads(path.read_text())
+
+
+def ontario_round(get, full, pr, key, layer, files, reviews):
+    """Recognize only the recorded owner-waived Ontario Steward reviews."""
+    if (full != "richardsondx/lean-ontario-law" or pr["user"]["id"] != 812376
+            or (pr.get("merged_by") or {}).get("id") != 812376
+            or len(files) != 1 or files[0]["status"] != "added"
+            or any(r["state"] == "CHANGES_REQUESTED" for r in reviews)):
+        return False
+    pin = next((p for p in ontario_pins() if p["key"] == key and p["layer"] == layer
+                and p["number"] == pr["number"] and p["head"] == pr["head"]["sha"]), None)
+    if (not pin or files[0]["filename"] != pin["path"]
+            or CLAIM.findall(pr.get("body") or "") != [str(pin["claim"])]):
+        return False
+    if pin.get("authorization"):
+        # The ESA Rules exception was expressly authorized after merge.
+        # Its scope is fixed to this PR, head, path, owner and layer.
+        def blob(ref):
+            return get(f"{full}/contents/{pin['path']}?ref={ref}")["sha"]
+        return blob(pr["head"]["sha"]) == blob(pr["merge_commit_sha"])
+    comments = get(f"{full}/issues/{pr['number']}/comments?per_page=100", True)
+    comment = next((c for c in comments if c["id"] == pin["comment"]), None)
+    if (not comment or (comment.get("user") or {}).get("id") != 812376
+            or not comment.get("created_at") or not comment.get("updated_at")
+            or comment["updated_at"] > pr["merged_at"]
+            or hashlib.sha256(comment["body"].encode()).hexdigest() != pin["commentSha256"]):
+        return False
+    body = comment["body"].replace("\\r", "").replace("\\n", "\n")
+    if (pr["head"]["sha"][:7] not in body or "PASS" not in body
+            or not re.search(r"waiv|skip the separate|skip the independent", body, re.I)):
+        return False
+    def blob(ref):
+        return get(f"{full}/contents/{pin['path']}?ref={ref}")["sha"]
+    return blob(pr["head"]["sha"]) == blob(pr["merge_commit_sha"])
+
+
+def ontario_rejected_claim(get, full, pr, key, layer, claim):
+    """Recover only a pinned claim rejected by the bot for a prerequisite."""
+    if (full != "richardsondx/lean-ontario-law"
+            or (claim.get("closed_by") or {}).get("login") != "github-actions[bot]"
+            or claim.get("state_reason") != "not_planned"):
+        return False
+    pin = next((p for p in ontario_pins() if p["key"] == key and p["layer"] == layer
+                and p["number"] == pr["number"] and p["head"] == pr["head"]["sha"]
+                and p["claim"] == claim["number"]), None)
+    if not pin or layer not in LAYERS or layer == "text":
+        return False
+    # The bot may have reported an earlier missing layer before the
+    # immediately preceding one was reached.
+    prefixes = [f"Claim unavailable. Prerequisite · Complete {prior} for {key}."
+                for prior in LAYERS[:LAYERS.index(layer)]]
+    comments = get(f"{CENTRAL}/issues/{claim['number']}/comments?per_page=100", True)
+    return any((c.get("user") or {}).get("login") == "github-actions[bot]"
+               and any((c.get("body") or "").startswith(prefix) for prefix in prefixes)
+               for c in comments)
+
 
 def independent(reviews, pr, holder):
     decisions = {}
@@ -107,6 +172,12 @@ TORONTO_ROUND = {
     ("tor-obc-part9-spatial-separation", "logic"): "0b6707a42e7fd0a90703624e4b635e7cd07661c7",
     ("tor-obc-part3-inherited", "meaning"): "5e09b1b1c0d42dbc58b8b01f579c6c9e36356cc9",
     ("tor-obc-part9-spatial-separation", "meaning"): "12d9ac6c3d69678711bf5f02cfb0b466218d76f3",
+    ("tor-zoning-height-setbacks", "text"): "5152264384d9c40c887e5648a84d97f380755b4b",
+    ("tor-zoning-height-setbacks", "rules"): "b325ae04c13963e88e6447efe6289d8ae21f18a2",
+    ("tor-zoning-height-setbacks", "logic"): "ba8b91a394f5179e73b4493c88ef4e271483b877",
+    ("tor-zoning-height-setbacks", "meaning"): "e03bfe12ed0bc8bb1be073ac9d1be1abe52a8dc7",
+    ("tor-trees-ch813", "text"): "fa5f76ec94076e88e67e41afb101cefca822307b",
+    ("tor-trees-ch813", "rules"): "b22785ace1bd412815a5b06e2b72554130e78183",
 }
 
 def toronto_round(get, full, pr, key, layer, files, reviews):
@@ -124,6 +195,30 @@ def toronto_round(get, full, pr, key, layer, files, reviews):
     def blob(ref):
         return get(f"{full}/contents/{path}?ref={ref}")["sha"]
     return blob(pinned) == blob(pr["merge_commit_sha"])
+
+def municipal_owner_round(get, full, pr, key, layer, files, reviews):
+    """Owner waiver for the exact Ottawa and Toronto revisions in the manifest."""
+    manifest = Path(__file__).resolve().parents[1] / "docs/municipal-owner-round.json"
+    pinned = json.loads(manifest.read_text()).get(f"{key}/{layer}")
+    repo = CENTRAL if key.startswith("ott-") else "richardsondx/lean-toronto-law"
+    if (not pinned or full != repo or pr["head"]["sha"] != pinned
+            or pr["user"]["id"] != 812376 or (pr.get("merged_by") or {}).get("id") != 812376
+            or len(files) != 1 or files[0]["status"] != "added"
+            or any(r["state"] == "CHANGES_REQUESTED" for r in reviews)):
+        return False
+    path = (PILOTS[key] + layer.title() + ".lean" if key in PILOTS
+            else f"contributions/{key}/{layer}.md")
+    if files[0]["filename"] != path:
+        return False
+    def blob(ref):
+        return get(f"{full}/contents/{path}?ref={ref}")["sha"]
+    return blob(pinned) == blob(pr["merge_commit_sha"])
+
+if __package__:
+    from .manitoba_owner_review import approved as manitoba_owner_round
+else:
+    from manitoba_owner_review import approved as manitoba_owner_round
+
 
 def chapter_363_owner_round(get, full, pr, key, layer, files, reviews):
     """Check the owner's exact-revision attestation for each Chapter 363 receipt."""
@@ -152,6 +247,112 @@ def chapter_363_owner_round(get, full, pr, key, layer, files, reviews):
     return blob(head) == blob(pr["merge_commit_sha"])
 
 
+# The owner explicitly waived a separate approver for his Nova Scotia work.
+# Each revision still requires a fresh, authenticated owner attestation.
+NOVA_OWNER_KEYS = frozenset({
+    "ns-case1-alexander-graham-bell-day-act", "ns-r-s-c-45",
+    "ns-r-s-c-212", "ns-2021-c-22", "ns-r-s-c-305",
+    "ns-r-s-c-353", "ns-n-s-reg-197-2019",
+})
+
+def nova_owner_round(get, full, pr, key, layer, files, reviews):
+    if (full != "richardsondx/lean-nova-scotia-law"
+            or key not in NOVA_OWNER_KEYS or layer not in LAYERS
+            or pr["user"]["id"] != 812376
+            or (pr.get("merged_by") or {}).get("id") != 812376
+            or len(files) != 1 or files[0]["status"] != "added"
+            or any(r["state"] == "CHANGES_REQUESTED" for r in reviews)):
+        return False
+    path = f"contributions/{key}/{layer}." + ("md" if layer == "text" else "lean")
+    if files[0]["filename"] != path:
+        return False
+    head = pr["head"]["sha"]
+    marker = f"Nova Scotia owner approval: {key} {layer} {head}"
+    comments = get(f"{full}/issues/{pr['number']}/comments?per_page=100", True)
+    if not any(
+        (c.get("user") or {}).get("id") == 812376
+        and marker in (c.get("body") or "").splitlines()
+        and c.get("created_at") and c.get("updated_at")
+        and c["created_at"] <= pr["merged_at"] and c["updated_at"] <= pr["merged_at"]
+        for c in comments
+    ):
+        return False
+    def blob(ref):
+        return get(f"{full}/contents/{path}?ref={ref}")["sha"]
+    return blob(head) == blob(pr["merge_commit_sha"])
+
+
+# The owner explicitly waived a separate reviewer for these Saskatchewan blocks.
+# Each merged revision still requires the owner's own exact-head attestation.
+SASKATCHEWAN_OWNER_BLOCKS = frozenset({
+    "sk-s-10-2", "sk-i-2-01-reg-5", "sk-p-37-1-reg-16",
+    "sk-t-20-2-reg-1", "sk-f-8-001-reg-27",
+})
+
+def saskatchewan_owner_round(get, full, pr, key, layer, files, reviews):
+    """Accept only an owner-attested final revision of a listed Saskatchewan block."""
+    if (full != "richardsondx/lean-saskatchewan-law"
+            or key not in SASKATCHEWAN_OWNER_BLOCKS or layer not in LAYERS
+            or pr["user"]["id"] != 812376 or (pr.get("merged_by") or {}).get("id") != 812376
+            or len(files) != 1 or files[0]["status"] != "added"
+            or any(r["state"] == "CHANGES_REQUESTED" for r in reviews)):
+        return False
+    path = f"contributions/{key}/{layer}.{'md' if layer == 'text' else 'lean'}"
+    if files[0]["filename"] != path:
+        return False
+    head = pr["head"]["sha"]
+    marker = f"Saskatchewan owner approval: {layer} {head}"
+    comments = get(f"{full}/issues/{pr['number']}/comments?per_page=100", True)
+    if not any(
+        (c.get("user") or {}).get("id") == 812376
+        and marker in (c.get("body") or "").splitlines()
+        and c.get("created_at") and c.get("updated_at")
+        and c["created_at"] <= pr["merged_at"] and c["updated_at"] <= pr["merged_at"]
+        for c in comments
+    ):
+        return False
+    def blob(ref):
+        return get(f"{full}/contents/{path}?ref={ref}")["sha"]
+    return blob(head) == blob(pr["merge_commit_sha"])
+def nb_model_round(get, full, pr, key, layer, files, reviews):
+    """Owner-authorized, exact-head New Brunswick model review exception."""
+    import hashlib
+    if (full != "richardsondx/lean-new-brunswick-law"
+            or layer not in LAYERS or pr["user"]["id"] != 812376
+            or (pr.get("merged_by") or {}).get("id") != 812376
+            or len(files) != 1 or files[0]["status"] != "added"
+            or any(r["state"] in ("CHANGES_REQUESTED", "DISMISSED") for r in reviews)):
+        return False
+    root = Path(__file__).resolve().parents[1]
+    policy = json.loads((root / "docs/nb-model-round.json").read_text())
+    entry = policy.get(key, {}).get(layer)
+    if not entry or pr["head"]["sha"] != entry:
+        return False
+    report = json.loads((root / "docs/nb-model-review-evidence" / (key + ".json")).read_text())
+    if (report["block"] != key or report["requested_model"] not in ("google/gemini-2.5-flash-lite", "google/gemini-3.1-flash-lite")
+            or report["returned_model"] != report["requested_model"]
+            or report["review"][layer]["verdict"] != "PASS"):
+        return False
+    ext = "md" if layer == "text" else "lean"
+    if files[0]["filename"] != f"contributions/{key}/{layer}.{ext}":
+        return False
+    # Bind the reviewed artifact and all preceding layers to the merged tree.
+    for previous in LAYERS[:LAYERS.index(layer) + 1]:
+        suffix = "md" if previous == "text" else "lean"
+        path = f"contributions/{key}/{previous}.{suffix}"
+        def content(ref):
+            row = get(f"{full}/contents/{path}?ref={ref}")
+            if row["type"] != "file" or row["encoding"] != "base64":
+                raise ValueError("Expected a regular reviewed file")
+            return base64.b64decode(row["content"])
+        merged = content(pr["merge_commit_sha"])
+        if hashlib.sha256(merged).hexdigest() != report["draft_sha256"][f"{previous}.{suffix}"]:
+            return False
+        if previous == layer and content(pr["head"]["sha"]) != merged:
+            return False
+    return True
+
+
 def reconcile(registry, repo, number, get=read):
     full = "richardsondx/"+repo
     path = f"{full}/pulls/{number}"
@@ -177,7 +378,8 @@ def reconcile(registry, repo, number, get=read):
     if ("pull_request" in claim or claim["number"]!=int(refs[0])
             or parse(claim["title"])!=(layer,key) or claim["user"]["id"]!=pr["user"]["id"]
             or claim["created_at"]>pr["merged_at"]
-            or (claim["state"]!="open" and claim.get("state_reason")!="completed")):
+            or (claim["state"]!="open" and claim.get("state_reason")!="completed"
+                and not ontario_rejected_claim(get, full, pr, key, layer, claim))):
         return "claim mismatch"
     review = claim["title"].lower().startswith("review:")
     task = registry.catalog[key]
@@ -192,16 +394,33 @@ def reconcile(registry, repo, number, get=read):
                       and reason in (None,
                                      "The draft needs an independent reviewer.",
                                      "This draft is already reserved, complete or inherited. Use the independent review track."))
+    ontario_pinned = ontario_round(get, full, pr, key, layer, files, reviews)
+    # A historical waiver can remove the owner/reviewer restriction only.
+    # All sequence and prerequisite checks still run.
+    if ontario_pinned:
+        reason = registry.regional(key, layer, "")
     if reason and not toronto_pinned:
         return reason
     if independent(reviews,pr,task.get("holder")):
         pass
+    elif ontario_pinned:
+        print(f"Owner-waived Ontario Steward review {key}/{layer} at {pr['head']['sha']}")
     elif toronto_pinned:
         print(f"Owner exception for agent-reviewed Toronto source artifact {key}/{layer} at {pr['head']['sha']}")
+    elif municipal_owner_round(get, full, pr, key, layer, files, reviews):
+        print(f"Municipal owner waiver {key}/{layer} at {pr['head']['sha']}")
     elif owner_round(get, full, pr, key, layer, files, reviews):
         print(f"Owner exception for agent-reviewed NBC source artifact {key}/{layer} at {pr['head']['sha']}")
+    elif manitoba_owner_round(get, full, pr, key, layer, files, reviews):
+        print(f"Owner-authorized Manitoba model reviews for {key}/{layer} at {pr['head']['sha']}")
+    elif saskatchewan_owner_round(get, full, pr, key, layer, files, reviews):
+        print(f"Owner waiver for Saskatchewan {key}/{layer} at {pr['head']['sha']}")
+    elif nb_model_round(get, full, pr, key, layer, files, reviews):
+        print(f"Owner-authorized OpenRouter review for {key}/{layer} at {pr['head']['sha']}")
     elif chapter_363_owner_round(get, full, pr, key, layer, files, reviews):
         print(f"Owner approval for agent-reviewed Chapter 363 source artifact {layer} at {pr['head']['sha']}")
+    elif nova_owner_round(get, full, pr, key, layer, files, reviews):
+        print(f"Owner waiver for Nova Scotia {key}/{layer} at {pr['head']['sha']}")
     else:
         if __package__:
             from .steward_text import approved
@@ -225,13 +444,27 @@ def collect(registry, repos, get=read):
         for pr in rows:
             if pr.get("merged_at") and CLAIM.search(pr["body"] or ""):
                 pending.append((pr["merged_at"],repo,int(pr["number"])))
-    for _,repo,n in sorted(pending):
-        try:
-            result = reconcile(registry,repo,n,get)
-        except subprocess.CalledProcessError:
-            unavailable.add(repo)
-            continue
-        print(f"{repo}#{n} {result}")
+    # Historical merges can arrive out of layer order. Retry only prerequisite
+    # failures after a pass advances the ledger, and stop at a fixed point.
+    pending.sort()
+    while pending:
+        deferred = []
+        advanced = False
+        for item in pending:
+            _, repo, n = item
+            try:
+                result = reconcile(registry, repo, n, get)
+            except subprocess.CalledProcessError:
+                unavailable.add(repo)
+                continue
+            print(f"{repo}#{n} {result}")
+            if result == "accepted":
+                advanced = True
+            elif result.startswith("Prerequisite"):
+                deferred.append(item)
+        if not advanced:
+            break
+        pending = deferred
     if unavailable:
         print("::warning::Approval scan incomplete, retrying next run for "+", ".join(sorted(unavailable)))
 
