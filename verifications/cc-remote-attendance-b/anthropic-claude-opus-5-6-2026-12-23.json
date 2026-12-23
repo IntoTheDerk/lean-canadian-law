@@ -1,0 +1,1047 @@
+{
+  "runHeader": {
+    "block": "cc-remote-attendance-b",
+    "title": "Remote attendance B",
+    "act": "Criminal Code (C-46)",
+    "role": "independent lawyer agent (one blind reader, adjudicated by the run agent)",
+    "layer": "cross-family-judge",
+    "sameFamilyAsDrafter": "no: the block's registry note on main names the original draft as djennings016's Google Gemini 4 Neon work, and its verifications entries name OpenAI Codex as the corrective author; this run is Anthropic Claude",
+    "modelFamilyAndVersion": "Anthropic Claude Opus 5.6 (claude-opus-5-6), Claude Code, local, for FileBay",
+    "date": "2026-12-23",
+    "sourceVersion": "Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356 (docs/source-commit.txt); Criminal Code (C-46) English (SHA-256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518) and French (SHA-256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679)",
+    "statementHash": "stmt-44141a53",
+    "rulesExportSha256": "3c4ba23a806ffb4495f9a524d7ccad84aa63d0a9b91516549df05f80c2617305",
+    "packet": "results/cc-remote-attendance-b-rules.json; ss. 715.234 to 715.27 EN/FR, the s. 2 definitions, s. 606 and ss. 715.21 to 715.233, from the pinned C-46 XML (full XML available); the typed conditions in CaLaw/Rules.lean; a list of encoded definition records; docs/lawyer-agent.md, docs/rule-shape.md, docs/error-patterns.md, docs/design-plan.md. Readers were blind to earlier verification files, the registry, the generator, the lift files, the mechanical output. The operator's project notes, loaded automatically, describe grading habits from other blocks; they say nothing about this block's verdicts. The reader also looked at override edges in other blocks' published rule records.",
+    "mechanicalLayers": {
+      "checker": "C-46 cc-remote-attendance-b: 18 rules (2 local definitions), 8 edges (0 resolved inside the block), 13 definition links, 46 prose conditions, 5 combination and 8 golden checks. All paired source, repeal, statement quote, override words and section checks passed. exit 0",
+      "lean": "lake build CaLaw.Rules.CcRemoteAttendanceB succeeded; lake env lean on the slice exited 0",
+      "sorryNativeDecide": "0 matches for sorry or native_decide in the slice",
+      "golden": "GOLDEN CHECK PASSED (committed-only): every committed-file golden expectation reproduced (0 fault(s) moved to the table class, listed above)",
+      "counts": "COUNTS CHECK PASSED: counts.json agrees with every recountable CSV (sections, subdivisions and tombstones exist only in counts.json and are unchecked here)",
+      "accounting": "RAB-715.234-2 [overrides/T1] trigger 'despite' in the provision text is not covered by any override edge's words: ...ns for accepting a plea of guilty under subsection 606(1.1) despite the fact that the court would not be able to see the accused.... accounting: 18 rules, 1 unaccounted items Adjudicated: “despite the fact that the court would not be able to see the accused” concedes a fact; it displaces no provision.",
+      "comparators": "comparator accounting: 0 formula rules, 0 unaccounted items"
+    }
+  },
+  "tally": {
+    "ok": 114,
+    "missing": 20,
+    "contestable": 10
+  },
+  "blockNotes": [
+    "The typed condition (remoteProceedingCond) was read with the prose conditions and judged under conditions; 16 of the 17 match the text.",
+    "The edges graded missing on RAB-715.234-2, 715.235-2 and 715.27-3 rest on words that restrict a power encoded in this block (pattern 124: “may ... only if” / « ne peut ... que »). A gate whose words restrict no other encoded rule is not graded missing for having no edge.",
+    "Sentences that reserve an English/French difference are accepted: they state the divergence the rule carries."
+  ],
+  "verdicts": [
+    {
+      "rule": "RAB-715.234-1",
+      "provision": "715.234(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“may … allow” / « peut permettre »: discretionary power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "“The court may” / « le tribunal peut »: the court holds the norm."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries both consents, both modalities and the purpose “of making a plea”; correctly signals s. 715.23 (which covers “any of sections 715.231 to 715.241”) and subsection (2)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Prose and typed condition (plea) match the text: both consents AND s. 715.23 appropriateness AND plea purpose AND (video OR (audio AND court satisfied of (2)(a) AND (2)(b))). The appropriateness call requires all five listed s. 715.23 factors to have been considered, which fits “having regard to all the circumstances, including”."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no dollar amount, percentage, day count or other operative number; section references are not amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The subsection contains no override words."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision uses “audioconference or videoconference”, defined in s. 2 and encoded in other blocks, but the rule does not link: CC-2-AUDIO (“audioconference means any means of telecommunication…”); CC-2-VIDEO (“videoconference means any means of telecommunication…”). CC-2-PROSECUTOR is right."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "agree: « Avec le consentement du poursuivant et de l’accusé … pour enregistrer son plaidoyer » matches the English.",
+      "gapCalls": [
+        {
+          "what": "The s. 715.23 appropriateness test the rule relies on",
+          "where": "Criminal Code s. 715.23, encoded in cc-remote-attendance-a",
+          "limits": "conditions"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [
+        "The s. 715.242 safeguard for an accused without legal advice also applies before permission; it is a separate rule here, not a defect in this one."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "RAB-715.234-2",
+      "provision": "715.234(2)",
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "EN “The court may allow the accused to appear by audioconference only if it is satisfied that”; FR “Toutefois, le tribunal ne peut permettre à l’accusé de comparaître par audioconférence que s’il est convaincu, à la fois, que”. Reading A: the provision fixes when the subsection (1)/(2) power reaches this case, so applicationGate. Reading B: “ne peut … que” directly bars the court from acting unless the test is met, so prohibition (patterns 82, 110). The operative effect is the same either way."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "“The court may” / « le tribunal peut »: the court holds the norm."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Both cumulative limbs, the court-satisfaction standard and “despite the fact that the court would not be able to see the accused” are carried."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Prose and typed condition (pleaAudio) match: subsection (1) requirements AND audio AND court satisfied video not readily available AND court satisfied audio permits the s. 606(1.1) inquiry. FR « à la fois » confirms the conjunction. Satisfaction, not objective fact, is tested, as the text requires."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no dollar amount, percentage, day count or other operative number; section references are not amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; null is right."
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "The provision restricts the power encoded in this slice at 715.234(1) (EN “may allow the accused to appear by audioconference only if it is satisfied that”; FR “Toutefois, le tribunal ne peut permettre … que s’il est convaincu”), and the statement itself presents it as a limit on that power, but overrides is empty, so the limit is disconnected from the power. An exception (or gate subjectTo) edge to 715.234(1), targetEncoded true, is expected (pattern 124; compare 40, 45, 101). The subsection does not cite 715.234(1) by number; the connection is by subject matter and, where present, “Toutefois”."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision uses “audioconference” and “videoconferencing”, defined in s. 2 and encoded in other blocks, but the rule does not link: CC-2-AUDIO (“audioconference means any means of telecommunication…”); CC-2-VIDEO (“videoconference means any means of telecommunication…”). CC-2-PROSECUTOR is not a word of subsection (2); it is tolerable only because the rule imports the subsection (1) consents."
+        }
+      },
+      "patterns": [
+        18,
+        82,
+        110,
+        124
+      ],
+      "bilingualPass": "diverge-shared-meaning: EN “permit the court to inquire into the conditions for accepting a plea of guilty”; FR « vérifier si les conditions pour accepter un plaidoyer de culpabilité … sont remplies ». Same inquiry; no change in result.",
+      "gapCalls": [
+        {
+          "what": "The guilty-plea conditions the audio inquiry must cover",
+          "where": "Criminal Code s. 606(1.1), outside this slice",
+          "limits": "statement, conditions"
+        },
+        {
+          "what": "What makes videoconferencing “not readily available” is not defined",
+          "where": "case law",
+          "limits": "conditions"
+        },
+        {
+          "what": "The s. 715.23 appropriateness test the rule relies on",
+          "where": "Criminal Code s. 715.23, encoded in cc-remote-attendance-a",
+          "limits": "conditions"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "RAB-715.235-1",
+      "provision": "715.235(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“may … allow” / « peut permettre »: power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "“The court may” / « le tribunal peut »: the court holds the norm."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Consents of prosecutor and offender, both modalities, “for sentencing purposes”, s. 715.23 and the subsection (2) limit are all carried."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Prose and typed condition (sentencing) match: both consents AND s. 715.23 AND sentencing purpose AND (video OR (audio AND video not readily available))."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no dollar amount, percentage, day count or other operative number; section references are not amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The subsection contains no override words."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision uses “offender” and “audioconference or videoconference”, defined in s. 2 and encoded in other blocks, but the rule does not link: CC-2-OFFENDER (“offender means a person who has been determined by a court to be guilty of an offence”); CC-2-AUDIO (“audioconference means any means of telecommunication…”); CC-2-VIDEO (“videoconference means any means of telecommunication…”). CC-2-PROSECUTOR is right."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "agree: « Avec le consentement du poursuivant et du contrevenant … pour la détermination de la peine ».",
+      "gapCalls": [
+        {
+          "what": "The s. 715.23 appropriateness test the rule relies on",
+          "where": "Criminal Code s. 715.23, encoded in cc-remote-attendance-a",
+          "limits": "conditions"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "RAB-715.235-2",
+      "provision": "715.235(2)",
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "EN “The court may allow the offender to appear by audioconference only if videoconferencing is not readily available.”; FR “Toutefois, le tribunal ne peut permettre au contrevenant de comparaître par audioconférence que si la vidéoconférence n’est pas facilement accessible.”. Reading A: the provision fixes when the subsection (1)/(2) power reaches this case, so applicationGate. Reading B: “ne peut … que” directly bars the court from acting unless the test is met, so prohibition (patterns 82, 110). The operative effect is the same either way."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "“The court may” / « le tribunal peut »: the court holds the norm."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "States the single limit and keeps the subsection (1) and s. 715.23 requirements."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Prose and typed condition (sentencingAudio) match: subsection (1) requirements AND audio AND video established as not readily available. The objective test (no “satisfied that”) is rightly kept distinct from s. 715.234(2)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no dollar amount, percentage, day count or other operative number; section references are not amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; null is right."
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "The provision restricts the power encoded in this slice at 715.235(1) (EN “may allow the offender to appear by audioconference only if”; FR “Toutefois, le tribunal ne peut permettre … que si”), and the statement itself presents it as a limit on that power, but overrides is empty, so the limit is disconnected from the power. An exception (or gate subjectTo) edge to 715.235(1), targetEncoded true, is expected (pattern 124; compare 40, 45, 101). The subsection does not cite 715.235(1) by number; the connection is by subject matter and, where present, “Toutefois”."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision uses “offender”, “audioconference” and “videoconferencing”, defined in s. 2 and encoded in other blocks, but the rule does not link: CC-2-OFFENDER (“offender means a person who has been determined by a court to be guilty of an offence”); CC-2-AUDIO (“audioconference means any means of telecommunication…”); CC-2-VIDEO (“videoconference means any means of telecommunication…”). CC-2-PROSECUTOR is not a word of subsection (2); it comes in with the imported consents."
+        }
+      },
+      "patterns": [
+        18,
+        82,
+        110,
+        124
+      ],
+      "bilingualPass": "agree: “not readily available” / « n’est pas facilement accessible » carry the same meaning.",
+      "gapCalls": [
+        {
+          "what": "What makes videoconferencing “not readily available” is not defined",
+          "where": "case law",
+          "limits": "conditions"
+        },
+        {
+          "what": "The s. 715.23 appropriateness test the rule relies on",
+          "where": "Criminal Code s. 715.23, encoded in cc-remote-attendance-a",
+          "limits": "conditions"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "RAB-715.24",
+      "provision": "715.24",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“the court may allow” / « peut permettre »: a residual power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "“The court may” / « le tribunal peut »: the court holds the norm."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Keeps “expressly” on the authorization limb only, as both versions do, and keeps limit or prohibit as separate bars; “either of those means” is carried."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Prose and typed condition (residualAppearance) match: NOT expressly authorized AND NOT (limited or prohibited) AND s. 715.23 appropriateness, with audio or video. FR « à la fois, n’autorise pas expressément … ni ne limite ou ne prohibe » confirms the conjunction of negatives."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no dollar amount, percentage, day count or other operative number; section references are not amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision yields where the Act speaks but contains no override phrase; the negative limbs are properly conditions."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision uses “offender” and “audioconference or videoconference”, defined in s. 2 and encoded in other blocks, but the rule does not link: CC-2-OFFENDER (“offender means a person who has been determined by a court to be guilty of an offence”); CC-2-AUDIO (“audioconference means any means of telecommunication…”); CC-2-VIDEO (“videoconference means any means of telecommunication…”)."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "agree: same conjunction of negatives.",
+      "gapCalls": [
+        {
+          "what": "The s. 715.23 appropriateness test the rule relies on",
+          "where": "Criminal Code s. 715.23, encoded in cc-remote-attendance-a",
+          "limits": "conditions"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "RAB-715.241",
+      "provision": "715.241",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“may allow or require” / « peut permettre ou exiger »: power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "“The court may” / « le tribunal peut »: the court holds the norm."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries allow or require, custody, access to legal advice, video only, the named proceedings and the witness-evidence carve-out, and records the French wording of the carve-out."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Prose and typed condition (custodyVideo) match: video AND custody AND access to advice AND a s. 715.231 to 715.233 stage AND no witness evidence AND s. 715.23. No consent is required, rightly, given “Despite”. In a jury trial at a documentary-evidence stage the typed condition is met, which follows the “Despite” clause over the s. 715.233 jury bar. The typed fact excludes evidence being “taken or presented”, wider than the English-only prose limb; it holds the power to the case where both versions agree, as the statement discloses."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no dollar amount, percentage, day count or other operative number; section references are not amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Three notwithstanding edges cover each section in “Despite sections 715.231 to 715.233”; all are in another block, so targetEncoded false is right. The carve-out edge quotes “other than a part in which the evidence of a witness is taken” and targets the rule’s own authority."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision uses “videoconference”, defined in s. 2 and encoded in other blocks, but the rule does not link: CC-2-VIDEO (“videoconference means any means of telecommunication…”)."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "diverge-escalate: EN “other than a part in which the evidence of a witness is taken”; FR « sauf durant la présentation de la preuve testimoniale ». Recorded in the statement and reserved.",
+      "gapCalls": [
+        {
+          "what": "The s. 715.23 appropriateness test the rule relies on",
+          "where": "Criminal Code s. 715.23, encoded in cc-remote-attendance-a",
+          "limits": "conditions"
+        }
+      ],
+      "escalations": [
+        {
+          "question": "Does the custodial video power reach a part of a trial where earlier testimony is presented (for example a transcript read in under s. 715) but no witness is then being heard?",
+          "readingA": "Yes. EN “other than a part in which the evidence of a witness is taken”: nothing is being taken from a witness at that point.",
+          "readingB": "No. FR « sauf durant la présentation de la preuve testimoniale »: testimonial evidence is being presented.",
+          "turnsOn": "Whether the court may require the accused in custody to attend that part by video."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "RAB-715.242",
+      "provision": "715.242",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“the court must be satisfied” / « le tribunal doit être convaincu »: duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "“The court may” / « le tribunal peut »: the court holds the norm."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries the override, the timing (“before allowing”), the lack of access to advice, and both cumulative matters of satisfaction, and records the two French differences."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Prose and typed condition (adviceSafeguard) match the trigger: audio or video AND court considering allowing AND no access to advice. The two findings are the content of the duty and sit in the separate adviceSafeguardComplies test (both required, as in both texts). “in the shared case” in the second condition is drafting shorthand for the case where EN and FR agree; unclear to a reader but it does not change the test."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no dollar amount, percentage, day count or other operative number; section references are not amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "“Despite anything in this Act” is carried as notwithstanding with the Act as target; targetEncoded false is right."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision uses “offender” and “audioconference or videoconference”, defined in s. 2 and encoded in other blocks, but the rule does not link: CC-2-OFFENDER (“offender means a person who has been determined by a court to be guilty of an offence”); CC-2-AUDIO (“audioconference means any means of telecommunication…”); CC-2-VIDEO (“videoconference means any means of telecommunication…”)."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "diverge-escalate: EN “does not have access to legal advice during the proceedings” and “able to understand the proceedings”; FR « qui n’a pas accès à des conseils juridiques de comparaître … au cours de l’instance » and « pourra comprendre la nature de la procédure ». Recorded in the statement and reserved.",
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "What triggers the safeguard, and what must the court be satisfied the person can understand?",
+          "readingA": "EN: lack of access to legal advice “during the proceedings”; the person must be able “to understand the proceedings”.",
+          "readingB": "FR: lack of access to legal advice (« qui n’a pas accès à des conseils juridiques »), with « au cours de l’instance » following the appearance; the person must be able to understand « la nature de la procédure ».",
+          "turnsOn": "A person advised by duty counsel beforehand but unable to reach counsel during the hearing, and a person who grasps the nature of the hearing but not its content."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "RAB-715.243",
+      "provision": "715.243",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“must be given the opportunity” / « doit avoir la possibilité »: an obligation in favour of the person; duty is the fitting kind."
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "EN “must be given the opportunity to communicate privately with counsel”; FR « doit avoir la possibilité de communiquer en privé avec lui ». Neither version names who bears the duty. Reading A: the court, which controls the remote proceeding, is the implied bearer. Reading B: the text leaves the bearer open (it could include a custodial institution), so “court / proceeding authority” is an inference that should be marked as one. “Proceeding authority” is not a statutory term."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "The statement asserts that “The court or authority responsible for the remote proceeding must give” the opportunity; EN “must be given” and FR « doit avoir la possibilité » are silent on the bearer. Reading A: a fair completion of the passive. Reading B: an added element not marked as inferred. Everything else (who, trigger, private communication) is accurate."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Prose and typed condition (privateCounsel) match: appears by audio or video AND represented by counsel."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no dollar amount, percentage, day count or other operative number; section references are not amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision uses “offender”, “audioconference or videoconference” and “counsel”, defined in s. 2 and encoded in other blocks, but the rule does not link: CC-2-OFFENDER (“offender means a person who has been determined by a court to be guilty of an offence”); CC-2-AUDIO (“audioconference means any means of telecommunication…”); CC-2-VIDEO (“videoconference means any means of telecommunication…”); CC-2-COUNSEL (“counsel means a barrister or solicitor”)."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "agree: « représenté par un avocat … communiquer en privé avec lui »; both versions are silent on the duty bearer.",
+      "gapCalls": [
+        {
+          "what": "Who must provide the private channel",
+          "where": "not in the provision; case law or rules of court",
+          "limits": "actor, statement"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "RAB-715.25-1",
+      "provision": "715.25(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“participant means” / « participant s’entend de »: definition."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rules carry “the Act”."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Scope (“In this section”), “may participate in a proceeding” and all six excluded roles are carried; the French role wording is recorded."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Prose and typed condition (participantDefinition) match: may participate AND role checked AND no excluded role. A person holding any one of the six roles is outside, as “other than” requires."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no dollar amount, percentage, day count or other operative number; section references are not amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "“other than” is part of the definition; no provision is overridden."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision uses “offender” and “justice” among the excluded roles, defined in s. 2 and encoded in other blocks, but the rule does not link: CC-2-OFFENDER (“offender means a person who has been determined by a court to be guilty of an offence”); CC-2-JUSTICE (“justice means a justice of the peace or a provincial court judge”). CC-2-PERSON is right (“any person” / « toute personne »)."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "diverge-shared-meaning: EN “a judge or a justice”; FR « du juge ou juge de paix ». The French article may point to the presiding judge; recorded and reserved. EN “may participate” / FR « pourrait participer » agree.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "RAB-715.25-2",
+      "provision": "715.25(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“the court may allow” / « peut permettre »: power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "“The court may” / « le tribunal peut »: the court holds the norm."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The opinion standard and all six factors (a) to (f) are carried, introduced as non-exhaustive (“including”), with the Code-wide exception."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Prose and typed condition (participantPermission) match: audio or video AND participant under (1) AND court finds it appropriate (documented to include all named factors) AND no contrary Code provision."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no dollar amount, percentage, day count or other operative number; section references are not amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; null is right."
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "“Except as otherwise provided in this Act” / « Sauf disposition contraire de la présente loi ». Reading A: an exception edge targets what is cut back, here the rule’s own power under s. 715.25(2), as encoded. Reading B: docs/rule-shape.md asks for “the words that name the target (for example “this Part”)”; the quoted words name “this Act”, whose other provisions prevail, so the target should be the Act and the present edge points the rule at itself (compare pattern 75). targetEncoded false is right on either reading."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision uses “audioconference or videoconference”, defined in s. 2 and encoded in other blocks, but the rule does not link: CC-2-AUDIO (“audioconference means any means of telecommunication…”); CC-2-VIDEO (“videoconference means any means of telecommunication…”). RAB-715.25-1 is right."
+        }
+      },
+      "patterns": [
+        18,
+        75
+      ],
+      "bilingualPass": "diverge-shared-meaning: EN “fair and public hearing”; FR « procès public et équitable ». The factor list is open (“all the circumstances, including” / « eu égard aux circonstances, notamment »), so the difference does not change the test. Recorded.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "RAB-715.25-5",
+      "provision": "715.25(5)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“shall pay” / « supporte les coûts »: duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "“a party who has a participant participate by audioconference or videoconference” is carried in full."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Default duty, technology costs only, and the court-order exception are all carried."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Prose and typed condition (participantCosts) match: audio or video AND participant under (1) AND party has them participate AND no contrary order. The exception is correctly negated."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no dollar amount, percentage, day count or other operative number; section references are not amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "“Unless the court orders otherwise” is an exception to the default duty; no other provision is named, so a descriptive target with targetEncoded false is fair."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision uses “audioconference or videoconference”, defined in s. 2 and encoded in other blocks, but the rule does not link: CC-2-AUDIO (“audioconference means any means of telecommunication…”); CC-2-VIDEO (“videoconference means any means of telecommunication…”). RAB-715.25-1 is right."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "diverge-shared-meaning: EN “any costs associated with the use of that technology”; FR « les coûts ainsi exposés » (costs incurred by that participation). Read together, the costs of the remote means.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "RAB-715.26-1",
+      "provision": "715.26(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“may preside” / « peut présider »: power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "“the judge or justice” / « le juge ou juge de paix »."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Necessity standard (not mere appropriateness), all four factors, the open list and the Code-wide exception are carried; French wording is recorded."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Prose and typed condition (presidePermission) match: audio or video AND judge or justice deciding AND finds it necessary AND no contrary Code provision."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no dollar amount, percentage, day count or other operative number; section references are not amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; null is right."
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "“Except as otherwise provided in this Act” / « Sauf disposition contraire de la présente loi ». Reading A: an exception edge targets what is cut back, here the rule’s own power under s. 715.26(1), as encoded. Reading B: docs/rule-shape.md asks for “the words that name the target (for example “this Part”)”; the quoted words name “this Act”, whose other provisions prevail, so the target should be the Act and the present edge points the rule at itself (compare pattern 75). targetEncoded false is right on either reading."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision uses “justice” and “audioconference or videoconference”, defined in s. 2 and encoded in other blocks, but the rule does not link: CC-2-JUSTICE (“justice means a justice of the peace or a provincial court judge”); CC-2-AUDIO (“audioconference means any means of telecommunication…”); CC-2-VIDEO (“videoconference means any means of telecommunication…”)."
+        }
+      },
+      "patterns": [
+        18,
+        75
+      ],
+      "bilingualPass": "diverge-shared-meaning: EN “fair and public hearing” and “the witness’ anticipated evidence”; FR « procès public et équitable » and « la nature de la déposition des témoins ». Both are factors in an open list, so the test is unchanged. Recorded.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "RAB-715.26-2",
+      "provision": "715.26(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“shall include in the record” / « porte au dossier »: duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "“The judge or justice”."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurate, close to verbatim; the subject is supplied by the actor field."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Prose and typed condition (presideReasons) match: a decision to preside by audio or video. The duty attaches to a decision to preside remotely, not to a refusal, as the text says."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no dollar amount, percentage, day count or other operative number; section references are not amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision uses “justice” and “audioconference or videoconference”, defined in s. 2 and encoded in other blocks, but the rule does not link: CC-2-JUSTICE (“justice means a justice of the peace or a provincial court judge”); CC-2-AUDIO (“audioconference means any means of telecommunication…”); CC-2-VIDEO (“videoconference means any means of telecommunication…”)."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "agree: « porte au dossier les motifs de sa décision de présider la procédure par audioconférence ou par vidéoconférence ».",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "RAB-715.26-3",
+      "provision": "715.26(3)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“may, at any time, cease … and take any measure” / « peut, en tout temps »: power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "“The judge or justice”."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Both parts of the power, “at any time” and the purpose (“to preside at the proceeding”) are carried."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Prose and typed condition (presideDiscontinue) match: the judge or justice is presiding by the subsection (1) means. No reasons or necessity test is added."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no dollar amount, percentage, day count or other operative number; section references are not amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision uses “justice” (and, through “the technological means referred to in subsection (1)”, audioconference and videoconference), defined in s. 2 and encoded in other blocks, but the rule does not link: CC-2-JUSTICE (“justice means a justice of the peace or a provincial court judge”). CC-2-AUDIO and CC-2-VIDEO are optional here, since the terms come in only by reference."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "agree: « mettre fin à l’utilisation du moyen visé au paragraphe (1) … afin qu’il puisse présider la procédure ».",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "RAB-715.27-1",
+      "provision": "715.27(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“prospective juror means” / « candidat-juré s’entend de »: definition."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rules carry “the Act”."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Section scope and both elements (summoned; not yet sworn under Part XX) are carried."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "Empty, though the text has a scope limit and two cumulative elements: “In this section”, “has been summoned as a juror and who has not yet been sworn in accordance with Part XX” / « a été assignée à titre de juré, mais qui n’a pas encore été assermentée ». Reading A: these are the content of the definition, fully stated in the statement, with no separate trigger. Reading B: patterns 36 and 89 want definitional limits in conditions, and the sibling definition RAB-715.25-1 records its own elements there. The rule has no typed condition; the summoned-and-not-sworn test is folded into the prospectiveJurorSelection fact used by the other s. 715.27 rules."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no dollar amount, percentage, day count or other operative number; section references are not amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words."
+        },
+        "defLinks": {
+          "verdict": "contestable",
+          "reason": "CC-2-PERSON: “a person who has been summoned as a juror” / « toute personne qui a été assignée à titre de juré ». Reading A: “person” is a s. 2 term that applies throughout the Act. Reading B: the s. 2 entry only adds “Her Majesty and an organization”, neither of which can be summoned or sworn as a juror, so the defined sense is not used and the link is surplus (pattern 20)."
+        }
+      },
+      "patterns": [
+        20,
+        36,
+        89
+      ],
+      "bilingualPass": "agree: “and who has not yet been sworn” / « mais qui n’a pas encore été assermentée ».",
+      "gapCalls": [
+        {
+          "what": "Swearing of jurors under Part XX",
+          "where": "Criminal Code Part XX",
+          "limits": "statement"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "RAB-715.27-2",
+      "provision": "715.27(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“may … allow or require” / « peut permettre ou exiger »: power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "“The court may” / « le tribunal peut »: the court holds the norm."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Consents, allow or require, any or all prospective jurors, video only, opinion standard and all six factors are carried, plus the pointer to subsection (3)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Prose and typed condition (juryVideo) match: jury selection AND video AND both consents AND appropriateness AND (allow OR (require AND approved location with technology)). Allowing without a location is rightly possible, leaving subsection (4) to apply."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no dollar amount, percentage, day count or other operative number; section references are not amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words in this subsection."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision uses “videoconference”, defined in s. 2 and encoded in other blocks, but the rule does not link: CC-2-VIDEO (“videoconference means any means of telecommunication…”). RAB-715.27-1 and CC-2-PROSECUTOR are right."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "diverge-shared-meaning: EN “fair and public hearing”; FR « procès public et équitable »; a factor in an open list, recorded. “jury selection process” / « constitution du jury » agree.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "RAB-715.27-3",
+      "provision": "715.27(3)",
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "EN “The court may require prospective jurors to participate by videoconference only if the court has approved a location”; FR “Le tribunal ne peut exiger la participation des candidats-jurés par vidéoconférence que s’il a approuvé un lieu”. Reading A: the provision fixes when the subsection (1)/(2) power reaches this case, so applicationGate. Reading B: “ne peut … que” directly bars the court from acting unless the test is met, so prohibition (patterns 82, 110). The operative effect is the same either way."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "“The court may” / « le tribunal peut »: the court holds the norm."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Limits only the “require” branch, as the text does, and carries approval, provision of the location and availability of the technology there."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Prose and typed condition (requireJuryVideo) match: subsection (2) requirements AND require AND approved location will be provided AND technology available there."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no dollar amount, percentage, day count or other operative number; section references are not amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; null is right."
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "The provision restricts the power encoded in this slice at 715.27(2) (EN “may require prospective jurors to participate by videoconference only if”; FR “ne peut exiger … que s’il a approuvé un lieu”), and the statement itself presents it as a limit on that power, but overrides is empty, so the limit is disconnected from the power. An exception (or gate subjectTo) edge to 715.27(2), targetEncoded true, is expected (pattern 124; compare 40, 45, 101). The subsection does not cite 715.27(2) by number; the connection is by subject matter and, where present, “Toutefois”."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision uses “videoconference”, defined in s. 2 and encoded in other blocks, but the rule does not link: CC-2-VIDEO (“videoconference means any means of telecommunication…”). RAB-715.27-1 is right; CC-2-PROSECUTOR is not a word of subsection (3) and comes in with the imported consents."
+        }
+      },
+      "patterns": [
+        18,
+        82,
+        110,
+        124
+      ],
+      "bilingualPass": "agree: « un lieu qui sera mis à leur disposition pour leur participation et dans lequel la technologie de vidéoconférence est disponible ».",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "RAB-715.27-4",
+      "provision": "715.27(4)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“shall give … the option” / « leur donne la possibilité »: duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "“The court may” / « le tribunal peut »: the court holds the norm."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurate, close to verbatim, including “for their participation by those means”."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "The prose conditions match the text; the typed condition (juryInPersonOption) may not. It tests jury selection AND video AND allow AND NOT approvedJuryLocationWillBeProvided, and ignores the separate fact videoTechnologyAvailableAtApprovedLocation. Text: “no location approved by the court is provided for their participation by those means” / « aucun lieu approuvé par lui n’est mis à leur disposition à cette fin ». Fact pattern: the court allows video and approves a room that is provided to the jurors, but the room has no video equipment. Reading A: an approved location is provided, so no duty (typed result: false). Reading B: a room without the technology is not provided “for their participation by those means”, so the in-person option must be given."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no dollar amount, percentage, day count or other operative number; section references are not amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words; the duty follows from subsection (2) without displacing it."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision uses “videoconference”, defined in s. 2 and encoded in other blocks, but the rule does not link: CC-2-VIDEO (“videoconference means any means of telecommunication…”). RAB-715.27-1 is right."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "agree: “by those means” / « à cette fin » and “option to participate in person” / « possibilité de participer à la constitution du jury en personne » carry the same meaning.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    }
+  ]
+}
