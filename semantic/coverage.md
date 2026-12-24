@@ -1,6 +1,6 @@
 # Federal semantic coverage
 
-**10,518 of 10,595 encoded rules** have a proof at the stated scope across 10571 verified bindings. Each block and rule ID counts once. Shared definitions in different modules count separately. Findings alone add no rule.
+**10,529 of 10,595 encoded rules** have a proof at the stated scope across 10586 verified bindings. Each block and rule ID counts once. Shared definitions in different modules count separately. Findings alone add no rule.
 
 Some rules are encoded in **10 of 973 Acts** and **1 of 4,901 regulations**. Each instrument counts once across languages. Presence does not imply complete encoding. PCMLTFR blocks appear under the parent Act and include SOR/2002-184.
 
@@ -14,7 +14,7 @@ Some rules are encoded in **10 of 973 Acts** and **1 of 4,901 regulations**. Eac
 | Canada Labour Code (L-2) | 4 | 4 |
 | Canada Pension Plan (C-8) | 582 | 582 |
 | Canada Student Financial Assistance Act (S-22.7) | 161 | 161 |
-| Criminal Code (C-46) | 4211 | 4288 |
+| Criminal Code (C-46) | 4222 | 4288 |
 | Employment Insurance Act (E-5.6) | 693 | 693 |
 | Excise Tax Act (E-15) | 1599 | 1599 |
 | Income Tax Act (I-3.3) | 1966 | 1966 |
@@ -87,7 +87,7 @@ Some rules are encoded in **10 of 973 Acts** and **1 of 4,901 regulations**. Eac
 | cc-jury-verdicts | 18 | 18 |
 | cc-kidnapping-trafficking-abduction | 40 | 40 |
 | cc-maid-suicide-organs | 70 | 70 |
-| cc-mail-property | 0 | 11 |
+| cc-mail-property | 11 | 11 |
 | cc-maritime-property-boundaries | 24 | 24 |
 | cc-mental-disorder-appeals | 28 | 28 |
 | cc-mental-disorder-assessment-orders | 41 | 41 |
