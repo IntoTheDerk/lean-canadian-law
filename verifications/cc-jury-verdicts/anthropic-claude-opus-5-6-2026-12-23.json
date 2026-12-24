@@ -1,0 +1,987 @@
+{
+  "runHeader": {
+    "block": "cc-jury-verdicts",
+    "title": "Jury trial verdicts",
+    "act": "Criminal Code (C-46)",
+    "role": "independent lawyer agent (one blind reader, adjudicated by the run agent)",
+    "layer": "cross-family-judge",
+    "sameFamilyAsDrafter": "no: the block's registry entry on main names OpenAI Codex GPT-6 as the reviewer in its first 17 December second reading and calls that reviewer the \"same model family\"; this run is Anthropic Claude",
+    "modelFamilyAndVersion": "Anthropic Claude Opus 5.6 (claude-opus-5-6), Claude Code, local, for FileBay",
+    "date": "2026-12-23",
+    "sourceVersion": "Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356 (docs/source-commit.txt); Criminal Code (C-46) English (SHA-256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518) and French (SHA-256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679)",
+    "statementHash": "stmt-a7d095f6",
+    "rulesExportSha256": "7a687d48638e0fd0c9cf99ccdd3ccec9026bc02f0c63652f363bc294c8417393",
+    "packet": "results/cc-jury-verdicts-rules.json; ss. 660 to 663 EN/FR, the s. 2 definitions and ss. 24, 98, 220, 221, 229 to 236, 243, 263.1, 320.11, 320.13, 320.1001 and 348, from the pinned C-46 XML (full XML available); a list of encoded definition records; docs/lawyer-agent.md, docs/rule-shape.md, docs/error-patterns.md, docs/design-plan.md. The reader was blind to earlier verification files, the registry, the generator, the lift files and the mechanical output, and looked at other blocks' published rule records for how actors and certainty edges are recorded. The run agent had read the registry note, but no earlier findings, before adjudicating. The operator's project notes, loaded automatically, describe grading habits from other blocks; they say nothing about this block's verdicts.",
+    "mechanicalLayers": {
+      "checker": "C-46 cc-jury-verdicts: 18 rules {'definition': 1, 'permission': 13, 'power': 1, 'prohibition': 3}; 4 edges with 3 internal; 35 definition links; 39 prose conditions; 2 combination and 19 Lean golden checks all bilingual designation, commencement, repeal, quote, override-words and section checks pass exit 0",
+      "lean": "lake build CaLaw.Rules.CcJuryVerdicts succeeded; lake env lean on the slice exited 0",
+      "sorryNativeDecide": "0 matches for sorry or native_decide in the slice",
+      "golden": "GOLDEN CHECK PASSED (committed-only): every committed-file golden expectation reproduced (0 fault(s) moved to the table class, listed above)",
+      "counts": "COUNTS CHECK PASSED: counts.json agrees with every recountable CSV (sections, subdivisions and tombstones exist only in counts.json and are unchecked here)",
+      "accounting": "CC-662-1 [overrides/T1] trigger 'notwithstanding' in the provision text is not covered by any override edge's words: ... be convicted (a) of an offence so included that is proved, notwithstanding that the whole offence that is charged is not proved; or (b) of ... accounting: 18 rules, 1 unaccounted items Adjudicated: the words are in paragraph 662(1)(a), whose own rule (CC-662-1-a) carries the notwithstanding edge; the flag is on the chapeau rule.",
+      "comparators": "comparator accounting: 0 formula rules, 0 unaccounted items"
+    }
+  },
+  "tally": {
+    "ok": 123,
+    "contestable": 5,
+    "missing": 16
+  },
+  "blockNotes": [
+    "Section 662 was amended by 2026, c. 12, s. 5 and 2026, c. 15, s. 10. The clauses from those Acts reproduced after the Act put no timing limit on s. 662, so no commencement condition is missing.",
+    "Pattern number 80 is used twice in docs/error-patterns.md; CC-662-3-BAR cites the second (an exclusion's object dropped from the statement)."
+  ],
+  "verdicts": [
+    {
+      "rule": "CC-660",
+      "provision": "660",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"may be convicted\" (FR \"peut être déclaré coupable\") allows a verdict; permission fits."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The accused is the grammatical subject (\"the accused may be convicted\"); the text names no trier of fact."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries the operative words \"the accused may be convicted of the attempt\"; the trigger is in the conditions."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Both limbs are kept and are cumulative: \"the complete commission of an offence charged is not proved\" and \"the evidence establishes an attempt to commit the offence\"."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No dollar amount, percentage, term or day count in the provision; the only figures are section references or the degree of murder."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision computes nothing; no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision contains no override words."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "\"attempt\" is linked to CC-24-1, which encodes s. 24(1). No other defined term is used; the provision says \"offence charged\", not count or indictment."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: \"the evidence establishes an attempt to commit the offence\" and \"la preuve établit une tentative de commettre l’infraction\" say the same thing; \"the accused may be convicted of the attempt\" matches \"l’accusé peut être déclaré coupable de la tentative\".",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-661-1-ACQUIT",
+      "provision": "661(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"is not entitled to be acquitted\" denies a result; prohibition (something may not happen) is the closest of the nine kinds."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The accused is the person the clause speaks of: \"the accused is not entitled to be acquitted\"."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "States the denial of a right to acquittal and nothing more. It does not say conviction must follow, which is right because the jury only \"may convict him of the attempt\"."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Both triggers present: \"an attempt to commit an offence is charged\" and \"the evidence establishes the commission of the complete offence\". The unless clause attaches to the jury's permission, not to this denial."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No dollar amount, percentage, term or day count in the provision; the only figures are section references or the degree of murder."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision computes nothing; no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision contains no override words."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "\"attempt\" is linked to CC-24-1. No other defined term is used in this clause."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: \"the accused is not entitled to be acquitted\" and \"l’accusé n’a pas le droit d’être acquitté\".",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-661-1-VERDICT",
+      "provision": "661(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"the jury may convict him of the attempt\" is a permission."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "\"the jury\" is the subject."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Keeps the permission and its unless clause; both judicial acts are joined by and, as in the text."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The third condition correctly negates the conjunction \"discharges the jury from giving a verdict and directs that the accused be indicted for the complete offence\" (not both). Both triggers are present."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No dollar amount, percentage, term or day count in the provision; the only figures are section references or the degree of murder."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision computes nothing; no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The \"unless\" carve-out sits inside the same sentence of s. 661(1) and is carried as a condition, which rule-shape.md allows for carve-outs written inside the provision's own text."
+        },
+        "defLinks": {
+          "verdict": "contestable",
+          "reason": "The record carries the carve-out \"directs that the accused be indicted for the complete offence\" and its own statement speaks of a fresh indictment, but it does not link CC-2-IND, while the sibling CC-661-1-DIRECT links it for the same words. Reading A: missing link, since s. 2 defines indictment (\"indictment includes\"). Reading B: the text uses only the verb \"indicted\" (FR \"mis en accusation\"), not the defined noun, so no link is required here (and the sibling link is optional). CC-24-1 is right."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "agree: \"discharges the jury from giving a verdict and directs that the accused be indicted\" and \"ne dispense le jury de rendre un verdict et n’ordonne que le prévenu soit mis en accusation\" both join the two judicial acts with and / et.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-661-1-DIRECT",
+      "provision": "661(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The judge is authorized to act (\"in his discretion, discharges the jury from giving a verdict and directs\"); power fits."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "\"the judge presiding at the trial\" (FR \"le juge qui préside le procès\")."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Keeps the discretion, both acts and the and between them."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Both triggers of the subsection chapeau are carried: \"an attempt to commit an offence is charged\" and \"the evidence establishes the commission of the complete offence\"."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No dollar amount, percentage, term or day count in the provision; the only figures are section references or the degree of murder."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision computes nothing; no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The displacement of the jury's permission is carried as a condition on CC-661-1-VERDICT; both rules sit in s. 661(1), so no edge to another provision is lost."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "CC-24-1 supports \"attempt\". CC-2-IND supports \"indicted\"; the text uses the verb, so the link is acceptable rather than essential."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: \"in his discretion\" and \"à sa discrétion\"; both versions require the discharge and the direction together.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-661-2",
+      "provision": "661(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "A bar on a further proceeding (\"is not liable to be tried again\"; FR \"ne peut pas être poursuivi de nouveau\"); prohibition fits."
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "Adjudicated from ok. The record names \"the prosecution\". The text names only the accused: \"is not liable to be tried again\" (FR \"ne peut pas être poursuivi de nouveau\"). Reading A: the bar can only bind whoever would prosecute, so the inference is sound. Reading B: neither version names who is bound, a court would also have to refuse the trial, and the record does not mark the inference."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries the bar and its object, \"the offence that he was charged with attempting to commit\"."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The single trigger is present: \"convicted under this section\"."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No dollar amount, percentage, term or day count in the provision; the only figures are section references or the degree of murder."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision computes nothing; no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision contains no override words."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "CC-24-1 supports \"attempting to commit\". Prosecutor is not a term the provision uses, so no link is needed for the actor."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "diverge-shared-meaning: EN \"is not liable to be tried again\" bars a second trial; FR \"ne peut pas être poursuivi de nouveau\" bars being prosecuted again, which literally reaches the start of a prosecution. The shared meaning is that the person cannot be put on trial again for that offence; the end result is the same under both.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [
+        "A reader wanting the French scope would add that a new prosecution, not only a new trial, is barred."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-662-1",
+      "provision": "662(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "A principle or characterization with no deontic verb; rule-shape.md puts principle and scope statements under definition."
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "Adjudicated from wrong. The clause \"A count in an indictment is divisible\" (FR \"Un chef dans un acte d’accusation est divisible\") names no person who bears a norm. Reading A: docs/rule-shape.md says definition rules carry \"the Act\", so \"the court\" departs from the convention. Reading B: the court is the one that applies divisibility, the same field asks who bears the norm, and nothing in the result turns on it. Graded as this judge graded the same point on the s. 667 definition rules."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Verbatim statement of the opening clause; the conviction consequences are split into CC-662-1-a and CC-662-1-b."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The divisibility clause is unconditional; the \"where the commission of the offence charged\" clause governs the conviction limbs only."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No dollar amount, percentage, term or day count in the provision; the only figures are section references or the degree of murder."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision computes nothing; no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words in this clause."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision turns on a \"count\" (FR \"chef d’accusation\"), a term s. 2 defines: \"charge in an information or indictment\". The encoded record CC-2-COUNT (cc-jury-qualifications-empanelling) is not linked. CC-2-IND is right for \"indictment\"."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "agree: \"A count in an indictment is divisible\" and \"Un chef dans un acte d’accusation est divisible\".",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-662-1-a",
+      "provision": "662(1)(a)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"may be convicted\" (FR \"peut être déclaré coupable\") allows a verdict; permission fits."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The accused is the grammatical subject (\"the accused may be convicted\"); the text names no trier of fact."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries the included offence that is proved, the \"whether punishable by indictment or on summary conviction\" extension and the \"notwithstanding that the whole offence that is charged is not proved\" clause."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The divisible-count test keeps its or: \"as described in the enactment creating it or as charged in the count, includes the commission of another offence\". \"that is proved\" is the second condition."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No dollar amount, percentage, term or day count in the provision; the only figures are section references or the degree of murder."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision computes nothing; no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The words \"notwithstanding that the whole offence that is charged is not proved\" aim at a fact, not a provision, so a worded target with targetEncoded false is right."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision turns on a \"count\" (FR \"chef d’accusation\"), a term s. 2 defines: \"charge in an information or indictment\". The encoded record CC-2-COUNT (cc-jury-qualifications-empanelling) is not linked. CC-2-IND is right for the chapeau words \"count in an indictment\"."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "agree: \"as described in the enactment creating it or as charged in the count\" matches \"telle qu’elle est décrite dans la disposition qui la crée ou telle qu’elle est portée dans le chef d’accusation\", and \"that is proved\" matches \"qui est prouvée\".",
+      "gapCalls": [
+        {
+          "what": "Which offences are included in a given charge (the tests for inclusion by enactment or by the wording of the count)",
+          "where": "case law",
+          "limits": "conditions"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-662-1-b",
+      "provision": "662(1)(b)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"may be convicted\" (FR \"peut être déclaré coupable\") allows a verdict; permission fits."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The accused is the grammatical subject (\"the accused may be convicted\"); the text names no trier of fact."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries \"of an attempt to commit an offence so included\" and the \"whether punishable by indictment or on summary conviction\" extension."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The divisible-count test keeps its or: \"as described in the enactment creating it or as charged in the count, includes the commission of another offence\". The second condition says the attempt is proved; paragraph (b) does not repeat the words \"that is proved\" found in (a), but a conviction for an attempt presupposes proof of it, so nothing is narrowed."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No dollar amount, percentage, term or day count in the provision; the only figures are section references or the degree of murder."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision computes nothing; no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The \"notwithstanding\" clause belongs to paragraph (a) only; none is needed here."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision turns on a \"count\" (FR \"chef d’accusation\"), a term s. 2 defines: \"charge in an information or indictment\". The encoded record CC-2-COUNT (cc-jury-qualifications-empanelling) is not linked. CC-2-IND and CC-24-1 are right for \"indictment\" and \"attempt\"."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "agree: \"of an attempt to commit an offence so included\" and \"d’une tentative de commettre une infraction ainsi comprise\".",
+      "gapCalls": [
+        {
+          "what": "Which offences are included in a given charge (the tests for inclusion by enactment or by the wording of the count)",
+          "where": "case law",
+          "limits": "conditions"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-662-2",
+      "provision": "662(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"the jury may find\" (FR \"le jury peut déclarer\") allows a verdict; permission fits."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "\"the jury\" is the subject."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Keeps both alternative verdicts, second degree murder or an attempt to commit it, and \"as the case may be\"."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "All limbs kept: \"a count charges first degree murder\", \"does not prove first degree murder\", and \"proves second degree murder or an attempt to commit second degree murder\" as one disjunctive condition."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No dollar amount, percentage, term or day count in the provision; the only figures are section references or the degree of murder."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision computes nothing; no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The forGreaterCertainty edge quotes \"For greater certainty and without limiting the generality of subsection (1)\" and points to 662(1), which is encoded in this slice (CC-662-1), so targetEncoded true is right."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision turns on a \"count\" (FR \"chef d’accusation\"), a term s. 2 defines: \"charge in an information or indictment\". The encoded record CC-2-COUNT (cc-jury-qualifications-empanelling) is not linked. Also missing: the records that say what \"first degree murder\" is, CC-231-2, CC-231-3, CC-231-4, CC-231-5, CC-231-5.1, CC-231-6, CC-231-6.01, CC-231-6.1 and CC-231-6.2 (cc-murder-manslaughter). The rule links only the two-way classification CC-231-1 and the residual CC-231-7 (\"All murder that is not first degree murder is second degree murder.\"), which cannot be applied without them. The linked CC-229 records and CC-24-1 are right."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "diverge-shared-meaning: EN \"the evidence\" is rendered by FR \"les témoignages\", literally testimony. Ss. 660, 661 and 663 use \"la preuve\" for the same idea and nothing suggests only oral testimony counts, so the shared meaning is the evidence as a whole. The verdict limbs otherwise match: \"as the case may be\" and \"selon le cas\".",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-662-3-VERDICT",
+      "provision": "662(3)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"the jury may find\" (FR \"le jury peut déclarer\") allows a verdict; permission fits."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "\"the jury\" is the subject."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries the acquittal of murder with a finding of manslaughter or infanticide, and the limit \"Subject to subsection (4)\"."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "All three limbs kept, with the or: \"a count charges murder\", \"proves manslaughter or infanticide\", \"does not prove murder\"."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No dollar amount, percentage, term or day count in the provision; the only figures are section references or the degree of murder."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision computes nothing; no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The subjectTo edge quotes \"Subject to subsection (4)\", sits on the provision that contains the words, and points to 662(4), which is encoded here."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision turns on a \"count\" (FR \"chef d’accusation\"), a term s. 2 defines: \"charge in an information or indictment\". The encoded record CC-2-COUNT (cc-jury-qualifications-empanelling) is not linked. The links to CC-229 (murder), CC-233 (infanticide) and CC-234 (manslaughter) are right."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "diverge-shared-meaning: EN \"the evidence\" is rendered by FR \"les témoignages\", literally testimony. Ss. 660, 661 and 663 use \"la preuve\" for the same idea and nothing suggests only oral testimony counts, so the shared meaning is the evidence as a whole. The verdict options are the same: \"guilty of manslaughter or infanticide\" and \"coupable d’homicide involontaire coupable ou d’infanticide\".",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-662-3-BAR",
+      "provision": "662(3)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"shall not on that count find the accused guilty\" (FR \"il ne peut\") is a prohibition."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "\"the jury\" is the subject of the bar."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "The statement bars a finding of guilt for another offence without saying other than what. The text is \"guilty of manslaughter or infanticide, but shall not on that count find the accused guilty of any other offence\" (FR \"d’une autre infraction\"). Reading A: the record stands alone, the only offence named as charged is murder, and so another offence could take in manslaughter or infanticide, which the text allows. Reading B: the third condition names manslaughter or infanticide, so the reference is clear enough in context."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Follows the English sentence: \"a count charges murder\", \"proves manslaughter or infanticide\", \"does not prove murder\" all govern the bar. Whether the French makes the third condition unnecessary is escalated."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No dollar amount, percentage, term or day count in the provision; the only figures are section references or the degree of murder."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision computes nothing; no formula is needed."
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "The subjectTo edge to 662(4) is right (\"Subject to subsection (4)\"; target encoded). The open point is an exception edge to 662(1): \"shall not on that count find the accused guilty of any other offence\" cuts back the permission in s. 662(1) to convict of included offences, which is encoded here. Reading A (pattern 124): a prohibition that restricts an encoded permission needs an exception edge to it. Reading B: the bar never names subsection (1), so there are no override words aimed at it and none is required."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision turns on a \"count\" (FR \"chef d’accusation\"), a term s. 2 defines: \"charge in an information or indictment\". The encoded record CC-2-COUNT (cc-jury-qualifications-empanelling) is not linked. The links to CC-229, CC-233 and CC-234 are right."
+        }
+      },
+      "patterns": [
+        18,
+        80,
+        124
+      ],
+      "bilingualPass": "diverge-escalate: in EN the bar is the end of one sentence governed by \"where a count charges murder and the evidence proves manslaughter or infanticide but does not prove murder\", so it applies only in that case. In FR it is a separate sentence, \"Cependant, il ne peut sur ce chef d’accusation le déclarer coupable d’une autre infraction.\", which can be read as applying to any murder count. The FR bar sentence also does not repeat \"Sous réserve du paragraphe (4)\".",
+      "gapCalls": [
+        {
+          "what": "How courts have applied the bar to offences other than manslaughter, infanticide and s. 243 on a murder count",
+          "where": "case law",
+          "limits": "conditions, statement"
+        }
+      ],
+      "escalations": [
+        {
+          "question": "On a murder count, does the bar on convicting of any other offence apply only where the evidence proves manslaughter or infanticide, or on every murder count where murder is not proved?",
+          "readingA": "Only where manslaughter or infanticide is proved. Basis: the English is one sentence under \"where a count charges murder and the evidence proves manslaughter or infanticide but does not prove murder\", ending \"but shall not on that count find the accused guilty of any other offence\"; the French \"Cependant, il\" picks up the jury in the situation just described.",
+          "readingB": "On every murder count. Basis: the French bar is its own sentence, \"Cependant, il ne peut sur ce chef d’accusation le déclarer coupable d’une autre infraction.\", tied only to \"ce chef d’accusation\", with no reference to what the evidence proves.",
+          "turnsOn": "Where the evidence on a murder count proves neither murder, manslaughter nor infanticide but does prove some other included offence, reading A leaves s. 662(1)(a) available and reading B closes it. The record follows reading A (third condition)."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-662-4",
+      "provision": "662(4)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"the jury may find\" (FR \"le jury peut déclarer\") allows a verdict; permission fits."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "\"the jury\" is the subject."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries the acquittal \"as the case may be\" and the finding of \"guilty of an offence under section 243\"."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "All limbs kept: \"charges the murder of a child or infanticide\", \"proves the commission of an offence under section 243\", and neither murder nor infanticide proved."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No dollar amount, percentage, term or day count in the provision; the only figures are section references or the degree of murder."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision computes nothing; no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words in subsection (4); the words \"Subject to subsection (4)\" are in subsection (3), whose rules carry the edges to 662(4)."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision turns on a \"count\" (FR \"chef d’accusation\"), a term s. 2 defines: \"charge in an information or indictment\". The encoded record CC-2-COUNT (cc-jury-qualifications-empanelling) is not linked. The links to CC-229 (murder) and CC-233 (infanticide) are right; manslaughter is not mentioned."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "diverge-shared-meaning: EN \"the evidence\" is rendered by FR \"les témoignages\", literally testimony. Ss. 660, 661 and 663 use \"la preuve\" for the same idea and nothing suggests only oral testimony counts, so the shared meaning is the evidence as a whole. FR \"mais non le meurtre ou l’infanticide\" and EN \"does not prove murder or infanticide\" both mean neither is proved.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-662-5",
+      "provision": "662(5)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"may be convicted\" (FR \"peut être déclaré coupable\") allows a verdict; permission fits."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The accused is the grammatical subject (\"the accused may be convicted\"); the text names no trier of fact."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries \"the accused may be convicted of an offence under that section\", naming s. 320.13."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "All limbs kept: \"section 220, 221 or 236\" with the or, the link to \"the operation of a conveyance\", failure of proof of the charged offence and proof of the s. 320.13 offence."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No dollar amount, percentage, term or day count in the provision; the only figures are section references or the degree of murder."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision computes nothing; no formula is needed."
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "The subsection opens with \"For greater certainty\" (FR \"Il est entendu que\") and no field carries those words: overrides is empty. A forGreaterCertainty edge to 662(1) (encoded, so targetEncoded true) is missing. The subsection names no target, but it can only be clarifying the included-offence rule in s. 662(1), and the sibling CC-662-2 records the same phrase as an edge to 662(1). "
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision turns on a \"count\" (FR \"chef d’accusation\"), a term s. 2 defines: \"charge in an information or indictment\". The encoded record CC-2-COUNT (cc-jury-qualifications-empanelling) is not linked. Conveyance and operate are defined in s. 320.11, but no encoded record exists, and that section is limited to its own Part."
+        }
+      },
+      "patterns": [
+        18,
+        19
+      ],
+      "bilingualPass": "agree: \"arising out of the operation of a conveyance\" and \"découle de la conduite d’un moyen de transport\"; \"proves an offence under section 320.13\" and \"celle d’une infraction prévue à l’article 320.13\".",
+      "gapCalls": [
+        {
+          "what": "Meaning of conveyance and operate: defined in s. 320.11 for Part VIII.1 only and not encoded",
+          "where": "Criminal Code s. 320.11",
+          "limits": "conditions, defLinks"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-662-5.1",
+      "provision": "662(5.1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"the accused may be found guilty\" (FR \"peut être déclaré coupable\") allows a verdict; permission fits."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The accused is the subject: \"the accused may be found guilty of the offence that is proved\"."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries \"the accused may be found guilty of the offence that is proved\"."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "All limbs kept: a charge \"under subsection 263.1(1)\", \"does not prove that offence\" and \"proves an included offence\"."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No dollar amount, percentage, term or day count in the provision; the only figures are section references or the degree of murder."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision computes nothing; no formula is needed."
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "The subsection opens with \"For greater certainty\" (FR \"Il est entendu que\") and no field carries those words: overrides is empty. A forGreaterCertainty edge to 662(1) (encoded, so targetEncoded true) is missing. The subsection names no target, but it can only be clarifying the included-offence rule in s. 662(1), and the sibling CC-662-2 records the same phrase as an edge to 662(1). "
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision turns on a \"count\" (FR \"chef d’accusation\"), a term s. 2 defines: \"charge in an information or indictment\". The encoded record CC-2-COUNT (cc-jury-qualifications-empanelling) is not linked. \"included offence\" is a label set in s. 263.1(1) for that section only (\"referred to in this section as the “included offence”\"), so a link to CC-263.1-1 would be helpful but is not required."
+        }
+      },
+      "patterns": [
+        18,
+        19
+      ],
+      "bilingualPass": "diverge-shared-meaning: EN \"proves an included offence\" is indefinite; FR \"celle de l’infraction incluse\" is definite and points to the offence s. 263.1(1) calls \"infraction incluse\". A lesser offence contained in that underlying offence is within the English words and arguably outside the French, but s. 662(1)(a) allows that conviction in any event, so the result does not change.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [
+        "The French of (5.1) uses the definite article where the French of (7) says \"une infraction incluse\"; the English is the same in both."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-662-6-98",
+      "provision": "662(6)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"may be convicted\" (FR \"peut être déclaré coupable\") allows a verdict; permission fits."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The accused is the grammatical subject (\"the accused may be convicted\"); the text names no trier of fact."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "States conviction under 98(1)(a) on an unproved 98(1)(b) charge, the pairing required by \"respectively\"."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Limbs for the s. 98 branch kept: a charge under \"paragraph 98(1)(b)\", that offence not proved, an offence under \"paragraph 98(1)(a)\" proved."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No dollar amount, percentage, term or day count in the provision; the only figures are section references or the degree of murder."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision computes nothing; no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Subsection (6) has no \"For greater certainty\" opening and no other override words."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision turns on a \"count\" (FR \"chef d’accusation\"), a term s. 2 defines: \"charge in an information or indictment\". The encoded record CC-2-COUNT (cc-jury-qualifications-empanelling) is not linked. No other defined term is used; place and break appear in s. 98, not here."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "agree: \"respectively\" and \"respectivement\" pair 98(1)(b) with 98(1)(a); \"the accused may be convicted of an offence under that latter paragraph\" matches \"l’accusé peut être déclaré coupable de cette dernière\".",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-662-6-348",
+      "provision": "662(6)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"may be convicted\" (FR \"peut être déclaré coupable\") allows a verdict; permission fits."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The accused is the grammatical subject (\"the accused may be convicted\"); the text names no trier of fact."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "States conviction under 348(1)(a) on an unproved 348(1)(b) charge, the pairing required by \"respectively\"."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Limbs for the s. 348 branch kept: a charge under paragraph \"348(1)(b)\", that offence not proved, an offence under \"348(1)(a)\" proved."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No dollar amount, percentage, term or day count in the provision; the only figures are section references or the degree of murder."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision computes nothing; no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Subsection (6) has no \"For greater certainty\" opening and no other override words."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision turns on a \"count\" (FR \"chef d’accusation\"), a term s. 2 defines: \"charge in an information or indictment\". The encoded record CC-2-COUNT (cc-jury-qualifications-empanelling) is not linked. No other defined term is used; place (CC-348-3) appears in s. 348, not here."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "agree: \"respectively\" and \"respectivement\" pair 348(1)(b) with 348(1)(a); the verdict clause is the same in both versions.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-662-7",
+      "provision": "662(7)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"the accused may be found guilty\" (FR \"peut être déclaré coupable\") allows a verdict; permission fits."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The accused is the subject: \"the accused may be found guilty of the offence that is proved\"."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries \"the accused may be found guilty of the offence that is proved\"."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "All limbs kept: a charge \"under subsection 320.1001(1)\", \"does not prove that offence\" and \"proves an included offence\"."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No dollar amount, percentage, term or day count in the provision; the only figures are section references or the degree of murder."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision computes nothing; no formula is needed."
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "The subsection opens with \"For greater certainty\" (FR \"Il est entendu que\") and no field carries those words: overrides is empty. A forGreaterCertainty edge to 662(1) (encoded, so targetEncoded true) is missing. The subsection names no target, but it can only be clarifying the included-offence rule in s. 662(1), and the sibling CC-662-2 records the same phrase as an edge to 662(1). "
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision turns on a \"count\" (FR \"chef d’accusation\"), a term s. 2 defines: \"charge in an information or indictment\". The encoded record CC-2-COUNT (cc-jury-qualifications-empanelling) is not linked. \"included offence\" is a label set in s. 320.1001(1) for that section only, so a link to CC-320.1001-1 would be helpful but is not required."
+        }
+      },
+      "patterns": [
+        18,
+        19
+      ],
+      "bilingualPass": "agree: \"proves an included offence\" and \"celle d’une infraction incluse\"; \"guilty of the offence that is proved\" and \"coupable de l’infraction incluse\".",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-663",
+      "provision": "663",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"she may be convicted\" (FR \"elle peut être déclarée coupable\") allows a verdict; permission fits."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches \"a female person is charged with infanticide\" (FR \"une personne du sexe féminin est accusée d’infanticide\")."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries \"she may be convicted unless the evidence establishes that the act or omission was not wilful\"."
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "The first trigger, \"a female person is charged with infanticide\" (FR \"est accusée d’infanticide\"), is not in the conditions; it appears only in the actor field, while the block's other charge-specific rules (s. 661(1) and s. 662(2) to (7)) list the charge as a condition. Patterns 34 and 35: a trigger carried by another field does not supply the structured condition. The rest is right: causing the death of her child, failure to establish the conjunction of (a) and (b), and the \"unless\" clause."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No dollar amount, percentage, term or day count in the provision; the only figures are section references or the degree of murder."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision computes nothing; no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words; the \"unless\" clause is a carve-out in the provision's own text and is carried as a condition."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "\"infanticide\" is linked to CC-233. The provision says \"her child\", not newly-born child, and does not use count or indictment."
+        }
+      },
+      "patterns": [
+        34,
+        35
+      ],
+      "bilingualPass": "diverge-shared-meaning: EN joins (a) and (b) with \"and\"; FR lists them with a semicolon and no connective (\"consécutive à la naissance de l’enfant; b) son esprit était alors déséquilibré\"). Both are the two elements of infanticide in s. 233 (FR \"et si, de ce fait\"), so the shared meaning is that the pair is not established. \"was not wilful\" and \"n’était pas volontaire\" agree.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    }
+  ]
+}
