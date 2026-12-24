@@ -196,6 +196,7 @@ import CaLaw.Semantics.SexualActivityEvidenceMeaning
 import CaLaw.Semantics.SexualCommodificationMeaning
 import CaLaw.Semantics.CcSexualOffencesMeaning
 import CaLaw.Semantics.CcSpecialTheftRulesMeaning
+import CaLaw.Semantics.CcMailPropertyMeaning
 import CaLaw.Semantics.TheftDevicesMisappropriationMeaning
 import CaLaw.Semantics.TheftRobberyMeaning
 import CaLaw.Semantics.UndertakingsContinuityMeaning
