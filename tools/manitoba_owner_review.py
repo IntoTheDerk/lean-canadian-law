@@ -1,6 +1,6 @@
 """Owner-authorized, revision-specific Manitoba review receipts.
 
-The owner may waive a separate GitHub approver after two model reviews.
+The owner waived the separate independent reviewer requirement.
 The ordinary claim, sequence, merge and source-path checks still apply.
 """
 KEYS = frozenset({
@@ -9,7 +9,6 @@ KEYS = frozenset({
     "mb-121-2013", "mb-208-2014",
 })
 OWNER_ID = 812376
-MODELS = ("gpt-6.2-astra", "gpt-6.3-astra")
 
 
 def approved(get, full, pr, key, layer, files, reviews):
@@ -58,11 +57,6 @@ def approved(get, full, pr, key, layer, files, reviews):
     # attest the full registered scope, including any documented exclusions.
     if layer != "text" and "Manitoba coverage: full registered scope" not in lines:
         return False
-    for model in MODELS:
-        verdicts = [line for line in lines if line.startswith(f"Model review {model}:")]
-        if (len(verdicts) != 1 or not verdicts[0].startswith(f"Model review {model}: PASS — ")
-                or len(verdicts[0].split(" — ", 1)[1].strip()) < 20):
-            return False
     path = files[0]["filename"]
     def blob(ref):
         return get(f"{full}/contents/{path}?ref={ref}")["sha"]

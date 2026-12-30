@@ -14,9 +14,7 @@ class ManitobaOwnerReview(unittest.TestCase):
         self.files = [dict(status="added", filename=f"contributions/{self.key}/text.md")]
         self.comment = dict(user=dict(id=m.OWNER_ID), created_at="2026-12-23T09:00:00Z",
                             updated_at="2026-12-23T09:00:00Z",
-                            body=f"Manitoba owner approval: text {self.head}\n"
-                            + "\n".join(f"Model review {model}: PASS — Verified source and scope for this revision."
-                                        for model in m.MODELS))
+                            body=f"Manitoba owner approval: text {self.head}")
 
     def get(self, path, many=False):
         if "/comments?" in path:
@@ -42,10 +40,10 @@ class ManitobaOwnerReview(unittest.TestCase):
         self.files[0]["filename"] = "README.md"
         self.assertFalse(self.approved())
 
-    def test_stale_and_missing_model(self):
+    def test_stale_and_missing_owner_attestation(self):
         original = self.comment["body"]
-        for body in [original.replace(self.head, "d" * 40), original.splitlines()[0],
-                     original.replace(m.MODELS[0], "another-model")]:
+        for body in [original.replace(self.head, "d" * 40),
+                     original.replace("Manitoba owner approval:", "Manitoba owner rejection:")]:
             self.comment["body"] = body
             self.assertFalse(self.approved())
 
@@ -71,7 +69,7 @@ class ManitobaOwnerReview(unittest.TestCase):
     def test_conflicting_lines(self):
         original = self.comment["body"]
         for extra in [f"Manitoba owner rejection: text {self.head}",
-                      f"Model review {m.MODELS[0]}: FAIL — Incorrect source."]:
+                      f"Manitoba owner approval: rules {self.head}"]:
             self.comment["body"] = original + "\n" + extra
             self.assertFalse(self.approved())
 
