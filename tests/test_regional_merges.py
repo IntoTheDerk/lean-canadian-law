@@ -158,7 +158,7 @@ class MunicipalRound(unittest.TestCase):
     def test_only_exact_owner_merges(self):
         pins = json.loads((m.Path(m.__file__).resolve().parents[1] /
                            "docs/municipal-owner-round.json").read_text())
-        self.assertEqual(len(pins), 26)
+        self.assertEqual(len(pins), 28)
         for name, head in pins.items():
             key, layer = name.split("/")
             full = m.municipal_repo(key)
